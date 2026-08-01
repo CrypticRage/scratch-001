@@ -1,0 +1,77 @@
+(footprint "L_LQH44PN_4x4mm"
+	(version 20260206)
+	(generator "inkwell")
+	(layer "F.Cu")
+	(descr "Murata LQH44PN series wire-wound power inductor, 4.0x4.0x1.8mm. Land per Murata JELF243A recommended pattern: pads 1.45x3.3mm, 1.50mm gap, 2.95mm pitch, 4.40mm overall.")
+	(tags "inductor wirewound power LQH44PN 4x4")
+	(property "Reference" "REF**"
+		(at 0 -2.95 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "L_LQH44PN_4x4mm"
+		(at 0 2.95 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.11 -2.11)
+		(end 2.11 -2.11)
+		(stroke (width 0.12) (type solid))
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 2.11 2.11)
+		(end -2.11 2.11)
+		(stroke (width 0.12) (type solid))
+		(layer "F.SilkS")
+	)
+	(fp_rect
+		(start -2.35 -2.3)
+		(end 2.35 2.3)
+		(stroke (width 0.05) (type solid))
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_rect
+		(start -2 -2)
+		(end 2 2)
+		(stroke (width 0.1) (type solid))
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -1.475 0)
+		(size 1.45 3.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.172414)
+	)
+	(pad "2" smd roundrect
+		(at 1.475 0)
+		(size 1.45 3.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.172414)
+	)
+	(embedded_fonts no)
+)

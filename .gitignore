@@ -1,0 +1,19 @@
+# KiCad runtime noise
+~*.lck
+*.lck
+_autosave-*
+\#auto_saved_files\#
+fp-info-cache
+*.kicad_prl
+
+# KiCad autosave archive (git supersedes)
+scratch-001-backups/
+
+# session edit backups (git supersedes; lib/*.bak convention retired with git)
+*.bak
+*.bak-*
+*.bak?
+*.csv.bak*
+
+# generated reports
+DRC.rpt

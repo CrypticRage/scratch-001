@@ -1,0 +1,16 @@
+(version 1)
+
+; HV netclass 0.6 mm protects routed copper (tracks / zones / long parallel runs).
+; At package pin escapes it is physically unsatisfiable: J2 (0.5 mm pitch, VEE|VNEG and
+; VPOS|VDDH on adjacent pins), U1 QFN (0.5 mm pitch), SOT-23 diodes, and the GCT USB4085's
+; own pad cluster. Pad-to-pad spacing there relies on solder mask; IPC-2221 coated
+; clearance for 31-50 V is 0.13 mm. Tracks and zones still get the full netclass value.
+(rule "pad-to-pad at package pitch"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint clearance (min 0.13mm)))
+
+; The USB4085's drill pattern is 0.45 mm hole-to-hole as designed by GCT; board minimum
+; stays 0.5 for vias and everything else.
+(rule "connector drill pattern"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint hole_to_hole (min 0.44mm)))

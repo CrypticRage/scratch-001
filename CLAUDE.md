@@ -1,0 +1,194 @@
+# CLAUDE.md — scratch-001
+
+> **Last structural change: 2026-07-31 — selectable EPD logic rail (`J4` / `VDD_BUFF`).**
+> If your context predates this and believes the board is hard-committed to 1.8 V, or that
+> `+3V3_BUFF` is retired, **it is stale — re-read this file and `DECISIONS.md` 2026-07-31.**
+> Forked sessions share these files; they do not share context.
+
+Coupon / test PCB for validating EPD power delivery. Drives an **E Ink ED060KC1**
+(6", 1072×1448, 300 ppi, parallel) via a **TI TPS65186 PMIC**. Power-only USB-C input.
+Part of the **Inkwell** project (purpose-built EPD UI framework + hardware).
+
+**Panel note.** The board was captured against the **Soldered ED060XC3** (6", 758×1024,
+212 ppi). The KC1 is **mechanically** pin-compatible on the same 34-pin 0.5 mm FPC, but the
+"drops in without a schematic change" claim is **retired** — it came from `vroland/epdiy`
+("should work as ED060XC3") and the real datasheet
+(`datasheets/epd/ED060KC1-V2.pdf`) contradicts it. Rework is tracked in
+[`KC1_REWORK.md`](KC1_REWORK.md); decision record is `DECISIONS.md` 2026-07-29.
+
+Ground truth from the datasheet, superseding earlier estimates:
+- **`XCL` (source clock) is 40 MHz** nominal in mode 3, `tcy` min 22.22 ns → 45 MHz ceiling.
+  Supersedes the earlier ~37 MHz figure. Source = 1448, gate = 1072.
+- **Panel `VDD` is 1.8 V** (1.7 / 1.8 / **2.1 max**) — *not* 3.3 V. Drives the 1.8 V rail work.
+- **`VGG` is 24 / 25 / 26 V**, which the TPS65186 reaches only with the VDDH divider reset
+  from TI's 22 V values to its 25 V values.
+- **`VCOM` is panel-specific** (window −1.5 to −3.5 V, ±0.1 V of the assigned value); read it
+  off the physical panel flex.
+- **Pin 31 `Border` is a VCOM-referenced supply**, not a ground.
+
+This is a **learning exercise**. Symbols are placed and wired manually, by hand, in the
+KiCad GUI — *not* by generating s-expr. Do not hand-place or wire components by editing
+`.kicad_sch` directly. Your schematic scope is surgical: field/value edits, symbol-library
+(`.kicad_sym`) work, BOM generation, and doc maintenance.
+
+## Environment & concurrency
+
+- **KiCad 10.0** on Kubuntu 25.10. Emit only KiCad-10-compatible s-expr; do not downgrade
+  the file format version.
+- KiCad and Claude Code operate on the **same files**. KiCad rewrites the entire
+  `.kicad_sch` on save and will clobber external edits made while it holds unsaved changes.
+  **Never co-edit.** Workflow: user saves/closes in KiCad → you read/write → user reloads.
+- Fab/assembly target: **JLCPCB**. Solder: **SAC305** reflow.
+
+## Two hard rules
+
+1. **Net connectivity is derived from raw `.kicad_sch` geometry** — union-find over pin
+   coordinates + wire segments + power-symbol positions. **Never infer nets from a PDF
+   render.** PDF-rendered schematics are unreliable for connectivity analysis; the s-expr
+   is ground truth.
+2. **Every logic pull-up/pull-down goes to `+3V3`, never `VBUS`.** The TPS65186 digital
+   pins have a **3.6 V absolute-maximum**; a 5 V pull would exceed it.
+
+## Rail naming
+
+As actually present in the schematics: **`VBUS`** (connector side of `F1`), `VBUS_IN`,
+`VBUS_SW`, `+3V3`, `+3V3_EPD`, **`+3V3_BUFF`**,
+**`+1V8_EPD`**, **`+1V8_BUFF`**, **`VDD_BUFF`**, `VB`, `VN`, `VDDH`, `VEE`, `VPOS`, `VNEG`,
+`VCOM`.
+
+**Panel-name mapping.** Our rail names follow the TPS65186, the panel datasheet does not.
+`VDDH` (PMIC, gate positive) is the panel's **`VGG`**; **`VDD_BUFF` feeds the panel's `VDD`**.
+`VEE`, `VPOS`, `VNEG` and `VCOM` are the same word on both sides. Use the PMIC name for rails
+and the E Ink name for connector signals — see `KC1_REWORK.md` §2.
+
+**The EPD logic rail is selectable (as-built 2026-07-31).** `J4` is a 3-pin header that
+picks the panel-family logic voltage. This supersedes the 2026-07-29 hard-commit to 1.8 V.
+
+```
++3V3 → PMIC VIN3P3/V3P3 → +3V3_EPD ─┬─ R53 0R0 → +3V3_BUFF → J4.1 ┐
+                                     │                              ├ shunt ─ J4.2
+                                     └─ U5 TPS7A2618 → +1V8_EPD    │
+                                            └ R52 0R0 → +1V8_BUFF → J4.3 ┘
+                                                                     │
+                                              J4.2 → R54 0R0 → VDD_BUFF
+                                                       ├── J2.6  panel VDD
+                                                       ├── U3 VCC ×4 (pins 7/18/31/42)
+                                                       └── C23/C25/C26/C27 100n + C29 1u
+```
+
+**The invariant that matters: panel `VDD` and buffer `VCC` are the same node, `VDD_BUFF`.**
+Not "two nets that happen to agree" — physically one net, in both jumper positions. That is
+what makes buffer output levels and panel input thresholds track structurally rather than by
+inspection, and it is why there is no power-sequencing gap in either position: the two cannot
+skew because there is nothing between them to skew.
+
+**Do not re-separate them.** An earlier revision fed `J2.6` from `+1V8_EPD` while the buffer
+rail was selectable. That silently created (a) a steady-state absolute-max violation in the
+3.3 V position — 3.3 V logic into a panel whose `VDD` max is 2.1 V — and (b) a *guaranteed*
+back-powering window, because `+3V3_EPD` is U5's input and is necessarily up before
+`+1V8_EPD`. All four `~{OE}` pins on `U3` are strapped to GND, so the outputs cannot be held
+Hi-Z through that window; there was no firmware mitigation. Both faults disappeared the moment
+`J2.6` moved to `VDD_BUFF`. See `DECISIONS.md` 2026-07-31.
+
+⚠ **Setting `J4` wrong destroys the panel.** `3V3` = ED060XC3, `1V8` = ED060KC1. The KC1's
+`VDD` absolute max is **2.1 V**. This is the feature working as designed, mis-set — not a bug
+any check will catch. **Set the jumper before fitting a panel.**
+
+⚠ **`J4` can bridge both rails.** Two shunts fitted shorts `+3V3_EPD` to `+1V8_EPD` through
+`R53`+`R52` (both `0R0`) with no current limit, putting ~3.3 V on the panel. `R54` sits on the
+`J4.2` branch and is **not** in that loop — it does not limit this fault. Series resistance
+cannot fix it either: `R52`/`R53` carry the whole panel+buffer supply and the droop budget from
+U5's 1.8 V down to the panel's 1.7 V minimum is only ~60 mV. Mitigation is procedural — one
+shunt only, silkscreened at the header.
+
+⚠ **In the `3V3` position the panel is fed through the PMIC's 10 Ω `V3P3` switch.**
+`U1` pin 46 (`V3P3`, power_out) is `+3V3_EPD`, and `V3P3` is **a switch, not a regulator**.
+In the `1V8` position this is harmless — `+3V3_EPD` only feeds U5's input and U5 regulates the
+drop away. In the `3V3` position it feeds `VDD_BUFF` directly, so ~30–50 mA (panel ~8 mA +
+buffer) drops **300–500 mV** straight onto panel `VDD` and buffer `VCC`, and **the sag tracks
+bus activity** — a pattern-dependent logic rail. `C29` covers the switching edge, not sustained
+draw. Measure `VDD_BUFF` under worst-case pattern at bring-up. If it is a problem, moving `R53`
+to `+3V3` (upstream of the switch) removes the 10 Ω, at the cost of the PMIC no longer being
+able to gate panel `VDD`. See `DECISIONS.md` 2026-07-31.
+
+`R52`/`R53`/`R54` also keep the rails as separate nets for layout (quiet ~8 mA panel rail vs.
+pulsed 40 MHz buffer rail). Do not delete them, and do not add a second link between rails.
+
+## Library structure
+
+- Project-local libraries under `lib/`, registered in `sym-lib-table` and referenced
+  portably via `${KIPRJMOD}`:
+  - `lib/inkwell_ic.kicad_sym` — lib nickname **`Inkwell IC`**; 4 symbols:
+    `TPS65186RGZR` (PMIC), `TPS7A2633DRVR` (fixed 3.3 V LDO), `SN74AUC16244`,
+    plus **`TPS7A2618DRVR`** (fixed 1.8 V LDO, added 2026-07-29 as a derived symbol,
+    `extends "TPS7A2633DRVR"`) for the 1.8 V rail. All *fixed* TPS7A26 variants share one
+    pinout; only the *adjustable* `TPS7A2601` differs, in exactly one pin — **pin 2 is `FB` on
+    the adjustable and `NC` on the fixed; pin 4 is `EN` on both.** The adjustable part is
+    **not** the one to use here.
+    ⚠ 3.3 V and 1.8 V are visually identical — marking `1WRP` vs `1X8P`. **Both symbols carry
+    an explicit `MPN` field** (added to the 3.3 V parent at the same time, so a fresh placement
+    of either is unambiguous); never let the Value field alone distinguish them.
+  - `lib/inkwell_power.kicad_sym` — lib nickname **`Inkwell Power`**; 10 flat-bar power
+    symbols: `+3V3`, `+3V3_BUFF`, `+3V3_EPD`, `VBUS_IN`, `VBUS_SW`, `VCOM`, `VDDH`, `VEE`,
+    `VNEG`, `VPOS`; comments stripped for parser compatibility; pin numbers/names hidden
+  - `lib/inkwell_conn.kicad_sym` — lib nickname **`Inkwell Conn`**; the EPD FPC connector,
+    symbol name **`FH34-34S`** (Hirose FH34SRJ-34S, 34-pin 0.5 mm; generic `P1…P34` pins).
+    Plain 0.1" headers use stock `Connector_Generic:Conn_01xNN` + net labels — not custom symbols.
+  - `lib/footprints.pretty/` — footprints, registered in `fp-lib-table` as lib nickname
+    **`Inkwell`**: `RGZ48_4P1X4P1` (PMIC), `DRV0006A` / `DRV0006A_NV` (LDO),
+    `FH34SRJ-34S-0.5SH_1x34-2MP_P0.50mm` (EPD FPC). Symbol Footprint fields use the
+    `Inkwell:` prefix; 0.1" headers use stock `Connector_PinHeader_2.54mm` footprints.
+  - each `.kicad_sym` keeps a sibling `.bak` from its last edit
+- Stock symbols/footprints are fine where they fit (e.g. USB-C uses stock
+  `Connector:USB_C_Receptacle_PowerOnly_6P`; passives use `Device:*`, ground `power:GND`).
+
+## Field / value conventions
+
+⚠ **`Tools → Update Symbols from Library` will silently delete every custom field.**
+The option **"Remove fields if not in library symbol"** removes any *instance* field the
+library symbol does not define. Stock `Device:R` / `Device:C` / `Device:Polyfuse` and the stock
+connectors define only Reference / Value / Footprint / Datasheet / Description — so **`MPN`,
+`Voltage`, `Dielectric`, `Tolerance` and `TCR` are wiped from every stock-symbol instance.**
+Parts from the `Inkwell` libraries survive, because those symbols *do* define `MPN`. This
+happened on 2026-07-31 and cost ~200 fields.
+
+- **Untick "Remove fields if not in library symbol".** It is incompatible with this project.
+- Also leave **"Reset fields if empty in library symbol"** unticked — library `Footprint`
+  fields are usually empty, so ticking it wipes all footprint assignments too.
+- To refresh one symbol (e.g. after editing the PMIC geometry), scope it with
+  **"Update symbols matching library identifier"**, not "Update all symbols in schematic".
+
+**`MPN` on stock symbols is inherently per-instance** — one `Device:R` covers 47 different
+values — so it can never live in a library and will always be vulnerable to a resync.
+**`scratch-001-BOM.csv` and `PASSIVES.md` are the source of truth; the schematic fields are a
+convenience copy.** Restore from the BOM, matching on Value so a repurposed designator cannot
+inherit a stale part number.
+
+
+- **Value field:** RKM / IEC 60062 notation — `4K7`, `47R5`, `2u2`. No concatenated
+  value+MPN strings.
+- Ratings, tolerance, and dielectric live in **dedicated fields**, not the Value.
+- **Diodes / semiconductors:** base part number as Value, full ordering code in **MPN**.
+- **Inductors:** RKM Value + saturation current / DCR / MPN in separate fields.
+- Netclass **`HV`** for elevated rails (VDDH, VEE, VPOS, VNEG, VB).
+- **PWR_FLAG** required on `VIN`, `VB`, `VN`, `GND` (single-ground approach → four flags).
+- All five TPS65186 ground pins (DGND, AGND1/2, PGND1/2) collapse to a **single `GND`** net.
+
+## Symbol library status
+
+- **TPS65186RGZR** — fully audited. Pin types corrected (VCOM→input, PBKG/EPAD→passive,
+  PWR_GOOD/nINT→open_collector, VIN pins→power_in, NC→no_connect); geometry reworked per
+  KLC S4.1; pins distributed across all four sides. *Open:* pin 2 `~{INT}` overbar not yet
+  applied.
+- **TPS7A2633DRVR** — imported and corrected.
+
+## Power front-end (as-built)
+
+USB-C `USB_C_Receptacle_PowerOnly_6P` → dual 5.1 kΩ CC Rd → `VBUS` → **TPS7A2633DRVR**
+fixed-3.3 V LDO. LDO: EN hard-tied to VIN; PG/NC tied to GND (thermal); CIN/COUT =
+10 µF + 100 nF each. **VBUS inrush cap ≤ 10 µF** at the connector.
+
+## Design log
+
+Every significant decision is recorded in `DECISIONS.md` for traceability. Append to it;
+don't rewrite history. Volatile working state lives in `STATUS.md`.

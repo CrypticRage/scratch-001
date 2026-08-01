@@ -1,0 +1,1897 @@
+# DECISIONS — scratch-001
+
+Append-only design log for traceability. **Don't rewrite history** — to reverse a past
+decision, add a new dated entry that references and supersedes it. Newest entries at the
+bottom. Volatile, still-open working state (open questions, pending change list) lives in
+`STATUS.md`, not here; move an item here only once it has closed.
+
+Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the rationale.
+
+---
+
+## 2026-07-01 — Backfilled baseline
+
+The entries below consolidate decisions that were already settled and recorded in
+`CLAUDE.md` / `STATUS.md` before this log existed. Individual original dates were not
+tracked, so they are grouped here as the project baseline as of 2026-07-01.
+
+### Board scope & target
+scratch-001 is a **coupon / test PCB** to validate EPD power delivery for the **Inkwell**
+project. It drives a **Soldered ED060XC3** (6", 758×1024, parallel EPD) from a **TI
+TPS65186 PMIC**, over a **power-only USB-C** input (no data downstream).
+**Why:** De-risk the PMIC power tree in isolation before committing it to the full Inkwell
+hardware.
+
+### Manual schematic capture
+Symbols are placed and wired **by hand in the KiCad GUI** — never by generating or
+hand-editing `.kicad_sch` s-expr. Automated/assistant scope is limited to field/value
+edits, symbol-library (`.kicad_sym`) work, BOM generation, and doc maintenance.
+**Why:** This is a learning exercise; keep a human in the loop for placement and
+connectivity.
+
+### KiCad 10.0 file format
+Tooling is **KiCad 10.0 on Kubuntu 25.10**. Emit only KiCad-10-compatible s-expr; never
+downgrade the file-format version.
+
+### No co-editing of project files
+Never write `.kicad_sch` while KiCad holds unsaved changes. Workflow: user saves/closes in
+KiCad → external read/write → user reloads.
+**Why:** KiCad rewrites the entire `.kicad_sch` on save and would clobber external edits.
+
+### Connectivity from geometry, not renders
+Nets are derived by **union-find over raw `.kicad_sch` geometry** (pin coordinates + wire
+segments + power-symbol positions). Never infer nets from a PDF render.
+**Why:** PDF-rendered schematics are unreliable for connectivity analysis; the s-expr is
+ground truth.
+
+### Fab / assembly
+Fab and assembly target is **JLCPCB**; solder process is **SAC305** reflow.
+
+### Logic pulls go to +3V3, never VBUS
+Every logic pull-up / pull-down ties to **`+3V3`**, never `VBUS`.
+**Why:** The TPS65186 digital pins are **3.6 V absolute-maximum**; a 5 V (VBUS) pull would
+exceed it.
+
+### Rail naming
+Rails are `VBUS`, `+3V3`, `+3V3_EPD`, `VDDH`, `VEE`, `VPOS`, `VNEG`, `VCOM` — provided as
+eight flat-bar power symbols.
+
+### Single ground net
+All five TPS65186 ground pins (**DGND, AGND1/2, PGND1/2**) collapse to a **single `GND`**
+net. `PWR_FLAG` is placed on **`VIN`, `VB`, `VN`, `GND`** (four flags, single-ground
+approach).
+
+### HV netclass for elevated rails
+Elevated rails (**VDDH, VEE, VPOS, VNEG, VB**) are assigned netclass **`HV`**.
+
+### Field / value conventions
+- **Value:** RKM / IEC 60062 notation (`4K7`, `47R5`, `2u2`) — no concatenated value+MPN
+  strings.
+- Ratings, tolerance, and dielectric live in **dedicated fields**, not the Value.
+- **Diodes / semiconductors:** base part number as Value, full ordering code in **MPN**.
+- **Inductors:** RKM Value with saturation current / DCR / MPN in separate fields.
+
+**Why:** Keeps the grouped BOM clean and machine-sortable.
+
+### Project-local libraries
+Libraries live under `lib/`, registered in `sym-lib-table` and referenced portably via
+`${KIPRJMOD}`: symbol libs `TPS65186RGZR`, `TPS7A26`, and `Inkwell Power`
+(`inkwell_power_hidden.kicad_sym`). The power library is **8 flat-bar symbols** with
+comments stripped (parser compatibility) and pin numbers/names hidden. Stock KiCad
+symbols/footprints are used where they fit.
+**Why:** `${KIPRJMOD}` keeps the project relocatable; a project-local set keeps the coupon
+self-contained.
+
+### TPS65186RGZR symbol audit
+Symbol fully audited: pin types corrected (VCOM→input, PBKG/EPAD→passive,
+PWR_GOOD/nINT→open_collector, VIN pins→power_in, NC→no_connect); geometry reworked per
+KLC S4.1; pins distributed across all four sides. *(Open: pin 2 `~{INT}` overbar — tracked
+in `STATUS.md`.)*
+
+### TPS7A2633DRVR symbol
+Imported and corrected.
+
+### Power front-end (as-built)
+USB-C `USB_C_Receptacle_PowerOnly_6P` → dual **5.1 kΩ** CC Rd pulldowns → **`VBUS`** →
+**TPS7A2633DRVR** fixed **3.3 V** LDO producing `+3V3`. LDO **EN** hard-tied to **VIN**
+(always-on); **PG/NC** tied to **GND** (thermal relief); **CIN/COUT = 10 µF + 100 nF**
+each. VBUS **inrush cap ≤ 10 µF** at the connector.
+**Why:** The ≤ 10 µF inrush limit keeps USB-C hot-plug inrush within spec.
+
+### USBLC6-2SC6 (U3) removed — no data-line ESD part
+The USBLC6-2SC6 ESD-protection device was **removed**; the USB-C data pins carry no ESD
+part. Leave the data pads unrouted; **do not re-add** U3.
+**Why:** This is a power-only connector with nothing downstream of D+/D−, so data-line ESD
+protection buys nothing.
+
+---
+
+## 2026-07-01 — Symbol library reorganization
+
+Consolidated the project symbol libraries into three role-based libs (replacing the
+per-part files), all under `lib/` and referenced via `${KIPRJMOD}`:
+- **Inkwell IC** (`lib/inkwell_ic.kicad_sym`) — merged the former `TPS65186RGZR` and
+  `TPS7A26` libraries; holds `TPS65186RGZR`, `TPS7A2633DRVR`, `TPS7A2601DRVR`.
+- **Inkwell Power** (`lib/inkwell_power.kicad_sym`) — renamed from `inkwell_power_hidden`
+  (nickname unchanged); the 8 flat-bar rail symbols.
+- **Inkwell Conn** (`lib/inkwell_conn.kicad_sym`) — new; holds the EPD FPC connector
+  (below). The panel SPI bus is tapped to a plain 0.1" header placed as stock
+  `Connector_Generic:Conn_01x06` + net labels — no custom header symbol (see convention below).
+
+Placed U1/U2 `lib_id` links were remapped to `Inkwell IC:` (cache + instances) and the
+schematic re-validated — `kicad-cli sch erc` loads clean with both parts resolved.
+**Why:** Role-based libraries (IC / Power / Conn) navigate better than one file per part.
+
+### EPD connector — 34 contacts, no shield pin
+`EPD_ED060XC3_FH34-34S` models the Hirose **FH34SRJ-34S-0.5SH(50)**'s **34 electrical
+contacts** (pins 1–34, VNEG…VDDH), per `ref/epd-34-pin.png` and the Hirose 2D drawing
+(`datasheets/FH34SRJ-34S-…`). The reference sheet's "pin 35 → GND" is the connector's
+mechanical hold-down fitting, **not a contact** — it is handled in the footprint (optional
+GND tie), not modeled as a symbol pin. Pins 4 and 5 are the panel's `NC` contacts.
+**Why:** The Hirose `-34S` part number = 34 contacts, and the connector is unshielded;
+modeling a 35th "shield" pin would misrepresent the part.
+
+### Plain 0.1" headers use stock generic connectors
+Ordinary pin headers are placed as stock `Connector_Generic:Conn_01xNN`, with pin functions
+defined by net labels — not authored as custom symbols. Custom connector symbols are reserved
+for parts with a fixed, named pinout (e.g. the EPD FPC). A custom `SPI_Header_1x6` was briefly
+created for the SPI-bus breakout, then dropped in favor of stock `Conn_01x06`.
+**Why:** The generic connector family (`Conn_01x01…01x40+`) covers every pin count with zero
+symbol maintenance.
+
+---
+
+## 2026-07-01 — Footprints & fp-lib-table
+
+- Added a project `fp-lib-table` registering `lib/footprints.pretty` as nickname **`Inkwell`**
+  (stock libs stay available via the global table). Symbol and placed-instance Footprint
+  fields were given the `Inkwell:` nickname so they resolve — previously bare
+  `RGZ48_4P1X4P1` / `DRV0006A`, which would not have loaded.
+- **EPD FPC footprint** `FH34SRJ-34S-0.5SH_1x34-2MP_P0.50mm` (project-local; not in KiCad
+  stock). Contact row exact per datasheet: 34 pads, 0.3 × 1.2 mm, 0.5 mm pitch, 16.5 mm
+  span. Two mechanical hold-down pads at ±9.25 mm, derived from datasheet E=18.1 / F=18.9.
+  *Contact pad length, hold-down pad size, and body/silk outline are best reads of the 2D
+  drawing — verify against the datasheet before fab.*
+- **0.1" headers** use stock footprints (`Connector_PinHeader_2.54mm:PinHeader_1x0N_…`),
+  matching the stock `Conn_01xNN` symbol convention.
+**Why:** Footprints must resolve for the netlist/PCB; the FH34SRJ is not in KiCad's stock
+libraries, so its land pattern lives in the project.
+
+### EPD symbol made generic (P1…P34)
+The EPD connector symbol's pins were relabeled to generic `P1…P34` (all passive), dropping
+the baked-in panel signal names. The panel pinout above (VNEG…VDDH, NC on 4/5, etc.) is now
+applied via **net labels in the schematic**, not by the symbol. The two hold-down pads stay
+mechanical (empty pad numbers, no symbol pins).
+**Why:** Keeps the symbol reusable and matches the project convention of generic connectors
+with functions defined by labels; the authoritative pinout lives in the datasheet + this log.
+
+---
+
+## 2026-07-01 — EPD bus test-bench front end (FPGA drive + logic-analyzer tap)
+
+Extends the coupon to drive/observe the ED060XC3 parallel bus from a Lattice **ECP5**
+(LVCMOS33) dev board, with two analyzer taps (Saleae Logic Pro 8, DSLogic U3Pro16). Bus
+speed (Modos Glider reference): 1024×758 @ 85 Hz ≈ 74 MP/s; at 2 bpp / 4 px per `SPH` clock
+that's **~18–19 MHz `SPH`** (~37 MHz for larger modes) — a moderate-speed 3.3 V bus, so no
+controlled-impedance stackup, but stub/termination discipline matters.
+
+**Architecture:**
+- **Buffer/isolate:** 1× **SN74AVC16244** (16-bit buffer/driver, single-supply, VCC =
+  `+3V3_EPD`) between the FPGA input header (J2) and the bus — one chip covers all 15
+  host→panel lines (1 input/output pair spare → tie the spare input to GND). The ECP5 drives
+  only the light buffer inputs; the buffer re-drives panel + tap and isolates the dev-board
+  cable. All lines are outputs → a '244 buffer (not a '245); the four `OE` pins tied low.
+  AVC's controlled edge rate is easier on a probed bus than LVC. *(A plain 8-bit
+  single-supply "74AVC244" isn't a catalog part — AVC 8-bit is the dual-supply '245
+  translator; the 8-bit alternative is 2× `SN74AVC8T245` fixed-direction. `74LVC244A` also
+  meets the 18–37 MHz spec if a simpler stock part is preferred.)*
+- **Source termination:** 33 Ω series (populatable) at each buffer output — `SPH` first, then
+  `D0–D7`, `LE`, `OE`, `CKV`.
+- **Analyzer tap (J3):** at the connector/panel end via 150 Ω populatable isolation resistors
+  onto one shared, ground-interleaved header (each signal has an adjacent GND). Iso-R
+  decouples the analyzers' input capacitance from the live bus so the taps don't ring it.
+- **No level translation** — ECP5 3.3 V = panel logic. The panel **SPI is 1.8 V** and stays
+  separate (its own header + a 1.8 V translator later); out of scope for this block.
+
+Reference designators (suggested): buffer U4, headers J2 (FPGA in, `Conn_02x20`) / J3
+(tap, `Conn_02x16`). Headers + 0402 passives are stock; the **`SN74AVC16244`** symbol
+(2 units: A = buffer, B = power block) was authored into `Inkwell IC` (no stock AVC symbol
+exists) on the stock footprint
+`Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm` (DGG). Pinout verified against
+`datasheets/sn74avc16244.pdf` (logic diagram + terminal table).
+**Why:** A buffered, source-terminated, iso-tapped bus is the standard way to share a
+moderate-speed CMOS bus between a driver, a load, and probes without the taps ringing it.
+This expands the coupon's scope from pure power validation to a driver test bench — an
+intentional choice.
+
+---
+
+## 2026-07-04 — VBUS inrush soft-start (USB-C ≤10 µF compliance)
+
+**Problem:** VBUS carries **34.8 µF** of bulk (`C4 10µ + C16 10µ + C19 10µ + C22 4µ7 +
+C24 100n`) directly on the USB-C connector with no series element — ~3.5× the USB-C sink
+inrush guideline (≤10 µF). With nothing in series the source sees *all* 34.8 µF at attach;
+placement alone can't satisfy the "≤10 µF at the connector" note — it needs a series switch.
+
+**Decision:** Add a high-side **soft-start P-FET** between connector VBUS (`VBUS_IN`) and the
+downstream bulk (`VBUS_SW`). A Miller cap controls the turn-on dV/dt so the source only ever
+sees the small `C_in` at attach, then the bulk charges in a controlled ramp.
+
+Topology (add + wire by hand in KiCad — not yet placed):
+- **Q3** — `AO3401A` P-ch (reuse the Q2 part): source = `VBUS_IN`, drain = `VBUS_SW`.
+- **R1 100 kΩ** gate→source — pull-up; FET off at plug-in; sets steady Vgs with R2.
+- **R2 10 kΩ** gate→GND — pull-down; turns FET on; sets gate-drive current.
+- **C1 100 nF** gate→drain — Miller cap; sets dV/dt (the ramp knob).
+- **C_in 1 µF** `VBUS_IN`→GND — the only cap the source sees at attach (≤10 µF ✓).
+- *(optional)* **Rg 22 Ω** series at the gate for oscillation damping.
+- Move the existing 34.8 µF bulk + TPS65186 `VIN` + LDO `IN` onto `VBUS_SW`. The CC Rd
+  (R7/R8 5.1 kΩ) stay on CC1/CC2 — unaffected by the split.
+
+Sizing / behavior:
+- Steady Vgs = −5 × R1/(R1+R2) = **−4.5 V** → AO3401A fully enhanced (~50 mΩ, ~50 mV drop).
+- Gate-plateau current I_g ≈ (5 − 1.5)/R2 ≈ 350 µA → dV/dt = I_g/C1 ≈ 3.3 kV/s.
+- **Ramp ≈ 1.4 ms; peak inrush = C_bulk·dV/dt ≈ 34.8 µF × 3.3 kV/s ≈ ~120 mA.**
+- Tuning (one knob): `t_ramp ∝ C1`, `I_inrush ∝ 1/C1`. e.g. **C1 = 220 nF → ~3 ms, ~55 mA.**
+  Keep R1 ≥ ~9·R2 so |Vgs| stays ≥ ~4.5 V.
+- FET SOA during ramp: ~½·C·V² ≈ 0.44 mJ over ~1.4 ms, ~0.6 W peak — SOT-23 AO3401A
+  handles it. Vgs max ±12 V vs −5 V worst case → no gate zener needed.
+
+**Why:** A slew-controlled high-side FET is the standard way to run a >10 µF USB-C sink —
+the source sees only `C_in` at attach, then the bulk ramps in ~1–3 ms, keeping inrush
+~100 mA instead of an uncontrolled surge that a strict source could fault on. Reuses the
+AO3401A already on the BOM. Deferrable if bench-powered; required before plugging into a
+real USB-C port.
+
+**As-built (2026-07-07):** placed as **Q5** (P-FET) · **R50** 100 kΩ gate→source · **R51**
+10 kΩ gate→GND · **C31** 100 nF Miller · **C32** 1 µF `C_in`. An earlier *duplicate* parallel
+stage (Q4/R9/R10/C30) was removed — one FET handles the <1 A load. Vgs = −4.5 V, ERC 0/0.
+
+---
+
+## 2026-07-05 — Schematic complete: review closed + as-built reconciliation
+
+Design review (opened 2026-07-02) is closed — all findings resolved, **ERC 0/0**, netlist
+verified, **100 % footprint coverage**. Method throughout: connectivity from KiCad's own
+netlist engine (`kicad-cli sch export netlist`) + `kicad-cli sch erc` over the saved
+`.kicad_sch`, never from a PDF render. Board is layout-ready.
+
+**As-built deltas from the 2026-07-01 front-end plan:**
+- **Buffer supply is a switched rail, `+3V3_BUFF`** (not `+3V3_EPD` as first planned): `+3V3`
+  → P-FET load switch (**Q2** `AO3401A`, gate driven by **Q1** `2N7002` off `+3V3_EPD`) →
+  `+3V3_BUFF`, feeding U3/U4 VCC. Lets the buffer bus be powered/sequenced independently.
+- **Buffer OE:** the four `SN74AVC16244` `~OE` pins are hard-tied to **GND** (always enabled).
+  **NWE** is buffered separately by **U4 `SN74AVC1G125`** with its own output-enable
+  (`CONN-NWE-OE`) so it can be independently tri-stated.
+- **Designators (as-built):** buffer = **U3** `SN74AVC16244`; single-gate = **U4**
+  `SN74AVC1G125` (SOT-23-5); USB-C = **J1** GCT `USB_C_Receptacle_GCT_USB4085`; FPGA input =
+  **J4** `Conn_01x16`; SPI break-out = **J6** `Conn_01x06`; analyzer/probe tap = **J7**
+  `Conn_02x16` (right-angle `PinHeader_2x16_Horizontal`, edge-mount); PMIC control break-out =
+  **J3** `Conn_01x08`.
+- **Net naming:** `CONN-*` = FPGA-side into the buffer; `EPD-*` = buffered panel-side outputs;
+  `PRB-*` = analyzer tap; `+3V3_BUFF` = switched buffer rail.
+
+**Pending-change list — all applied & verified:**
+- R3 = **47K5** (VDDH feedback divider).
+- HV-rail caps (C1/C3/C6/C7/C8/C11/C12/C13/C17) tagged **50 V / X7R**.
+- D3/D6 = **PMEG4010CEH** 40 V/1 A Schottky on `Diode_SMD:D_SOD-123F` — chose 40 V over
+  Soldered's 30 V CUS10F30 (30 V is tight on the inverting rail, ~V_in+|V_neg|≈21 V + ringing).
+- TH1 = **NCP18XH103F03RB** 10 kΩ NTC ∥ **R4 43K0** linearization.
+- All digital control pulls to **+3V3** (verified none land on VBUS; 3.6 V abs-max respected).
+- No ESD part on the USB-C data pins — intentional (power-only connector, nothing downstream
+  of D+/D−; leave pads unrouted). *(Formerly the "USBLC6-2SC6 removed" STATUS note.)*
+
+**Footprints (all assigned):** passives **0603**, with 10 µF / 4µ7 bulk → **0805** and the nine
+HV caps → **1206**; inductors on custom `Inkwell` footprints **`L_NR4012_4x4mm`** (L1
+NR4012T2R2M) / **`L_LQH44PN_4x4mm`** (L2 LQH44PN4R7MPOL, land per Murata JELF243A); USB-C
+GCT USB4085; headers vertical except the J7 probe tap (right-angle, edge-mount).
+
+**Why:** records the finished, verified schematic so the transient review scratchpad can be
+retired. Front-end designators/rails drifted from the original plan during build — captured
+here as the authoritative as-built.
+
+---
+
+## 2026-07-27 — SPH/NWE role correction (supersedes the 2026-07-01 clock characterization)
+
+The 2026-07-01 front-end entry characterized **`SPH` as the "source/pixel clock at
+~18–19 MHz"** and gave it first priority in the 33 Ω termination order. That role
+assignment was wrong — the two signals were swapped:
+
+- **`NWE` (= panel `XCL`, aka SDCLK/CL/CKH) is the source shift clock** — one pulse per
+  data byte, ~18–19 MHz at the Glider reference rate (up to ~37 MHz larger modes, and
+  40–47 MHz on the inkwell-fmc KC1 driver). It is the fastest-toggling line and the timing
+  reference the data byte is captured against.
+- **`SPH` (= panel `XSTL`) is the row start pulse** — held low across the row's data burst,
+  2 edges per row (~21 µs row period). Not a clock.
+
+The ~18–19 MHz *number* in the original entry was correct (74 MP/s ÷ 4 px/byte = byte
+rate); only the signal name attached to it was wrong. No schematic change results: `NWE`
+already has its own buffer (U4 '1G125) and its own 33 Ω. What changes is doc wording and
+layout intent:
+
+- **Termination/routing priority: `NWE` first**, then `D0–D7`, then `SPH`/`LE`/`OE`/`CKV`.
+- **Length-match rule: `D0–D7` matched to `NWE`** (< ~3 cm over ground), not to `SPH`.
+- **Analyzer silk: Saleae 8-channel = `NWE` + 7** (e.g. `NWE`, `SPH`, `D0–D5`);
+  DSLogic = full 16 unchanged.
+
+`SIGNAL_CONDITIONING.md` and the `STATUS.md` layout carry-overs are corrected to match.
+Naming cross-reference: `inkwell-fmc/docs/architecture/epd/signal_naming.md`.
+**Why:** the mislabeled clock would have steered layout priority and probe channel
+allocation toward a once-per-row envelope signal while the real 40 MHz line took whatever
+route was left. Caught during the ESP32-S31 HAT evaluation (2026-07-27), before layout —
+the rule matters most for the `D0–D7`+clock matching about to be routed.
+
+---
+
+## 2026-07-28 — HAT rev: host socket J8 defined (Pi-HAT header template)
+
+scratch-001 gains a **2×20 0.1" host socket, J8**, in the Raspberry Pi header format, so the
+coupon doubles as an **EPD HAT for ESP32 PARLIO hosts**. First host: Waveshare
+**ESP32-P4-WIFI6-DEV-KIT** (header P6). The full pin-for-pin spec — the wiring table, the
+KiCad entry sequence, and the rationale — is **`HOST_HEADER.md`**; only the decisions are
+recorded here.
+
+- **Designator/symbol:** `J8`, stock `Connector_Generic:Conn_02x20_Odd_Even`, **female,
+  bottom side**, mating upward. Placed on `connectors.kicad_sch` (Buffers).
+- **Numbering convention: Raspberry Pi**, binding on symbol, footprint and silk.
+  Waveshare's schematic mirrors the columns (**their odd `N` → Pi `N+1`; their even `N` →
+  Pi `N−1`**, verified from the P6 geometry in `ref/ESP32-P4-WIFI6-DEV-KIT-datasheet.pdf`).
+  Same physical arrangement, so a Pi footprint mates — but the two numberings must never
+  be mixed. A schematic note states the convention at J8.
+- **Only signals + GND cross.** Pi pins 1/2/4/17 (3V3, 5V) are **NC** — scratch-001 stays
+  self-powered from its own USB-C. All **eight** GND pins connect.
+- **Signal budget closes exactly at 20** clean host GPIO: 14 buffered bus lines + `NWE` +
+  `CONN-NWE-OE` + 4 PMIC control. `SDA`/`SCL` reuse the host's pulled-up I2C on Pi 3/5.
+  **`~{INT}` does not cross** — the PMIC interrupt is polled over I2C; the line stays on J3.
+- **J3 and J4 stay** as parallel footprints so the ECP5 bench role survives. **J4 and J8 are
+  mutually exclusive** — both drive `CONN-*`, so populating both is output contention; noted
+  on the schematic and to be silked.
+- **Six nets promoted to global labels** (`SDA`, `SCL`, `WAKEUP`, `PWRUP`, `VCOM_CTRL`,
+  `PWR_GOOD`) so J8 on the Buffers sheet can reach the PMIC sheet. The project previously
+  had no global or hierarchical labels; six crossings is the cheapest option — siting J8 on
+  the PMIC sheet would have required promoting sixteen.
+- **Pin assignment is for signal integrity, not GPIO order.** Both P4 and S31 route PARLIO
+  through the GPIO matrix, so firmware follows the board. `NWE` (the clock) sits at Pi 13
+  with GND at Pi 14 beside it; `D0–D7` form a compact block at Pi 11–22 flanked by GND at
+  9/14/20/25; PMIC control is banished to Pi 33–38, away from the bus.
+
+**Two questions closed while specifying this:**
+- **No I2C address collision.** TPS65186 = **0x48** (7-bit, per `datasheets/tps65186.pdf`);
+  the only other device on the host's GPIO7/8 bus is the **ES8311** codec at **0x18/0x19**.
+  Reusing the host bus for the PMIC is safe. *(Supersedes the "verify first" caveat in
+  `PIHAT_LAYOUT_BRIEF.md` §5.)*
+- **No back-powering hazard.** `SN74AVC16244` and `SN74AVC1G125` are both fully specified
+  for partial-power-down via **Ioff** (±10 µA at VI = 3.6 V, VCC = 0), so a host driving
+  `CONN-*` while `+3V3_BUFF` is off cannot back-feed the switched buffer rail. Relevant on a
+  HAT in a way it was not on a bench cable.
+
+**Why:** the schematic is ERC 0/0 with layout not started, so adding the host interface now
+costs one connector and six label promotions instead of a respin. Keeping scratch-001
+self-powered and crossing only signals + GND avoids contending with the host regulator, and
+the Pi header template covers every P4 host audited (the S31 CoreBoard keeps its own
+footprint). Mechanical outline remains blocked on measuring the host board.
+
+---
+
+## 2026-07-29 — Project renamed `halo-one` → `scratch-001`
+
+The project, its KiCad files, and its docs are renamed from **`halo-one`** to
+**`scratch-001`**. Entries above this line were written while the project was named
+`halo-one`; the name was substituted throughout for readability, but **this entry is the
+record that the two names denote the same project.** Nothing electrical changed — no net,
+designator, symbol, or footprint carries the project name.
+
+**Why:** the numbering scheme is the Nine Inch Nails **Halo** cataloging method (sequential
+release numbers), and it is being kept — only the prefix moves onto the owner's own brand:
+**scratches.io**, with **Scratch Labs** as the eventual LLC. `halo-` was borrowed from NIN;
+`scratch-` is ours. Successor boards continue the sequence (`scratch-002`, …).
+
+**Numbering convention — binding on all future projects:**
+- **Three digits, zero-padded**, always: `scratch-001`, not `scratch-1` and not
+  `scratch-one`. NIN catalogs as numerals (*Halo 1*, *Halo 17*), so digits are the faithful
+  form; spelled-out words stop enumerating past about ten.
+- **Zero-padding is the load-bearing part.** Unpadded, `scratch-1 / scratch-10 / scratch-2`
+  mis-sorts in every directory listing, branch list and BOM filename. Padded,
+  lexicographic order *is* numeric order permanently. Three digits allows 999 — NIN reached
+  ~Halo 40 in 35 years, so the ceiling is not a real constraint.
+- **The number identifies the *project*, not the spin.** A respin of this board is
+  `scratch-001 rev B`, never `scratch-002`. A new number means a new design.
+- Short form for part numbers / silk, where space is tight: **`SCR-001`**.
+
+**Carried out as:**
+- Docs renamed in place, here and in the sibling repo (`inkwell-fmc/docs/architecture/epd/`
+  `signal_naming.md`, `epd_platform_comparison.md`).
+- `halo-one-BOM.csv` → `scratch-001-BOM.csv`; stale `~halo-one.kicad_sch.lck` removed.
+- **KiCad project files renamed via KiCad's own File → Save As**, not by hand. The sheets
+  carry ~180 `(project "halo-one" …)` symbol-instance blocks; a filename-only rename would
+  orphan them and can drop per-instance reference/footprint data. Save As rewrites them.
+- `halo-one-backups/` deliberately **left under its old name** — it holds backups of the
+  project *as `halo-one`*, so the name is accurate and it is the rollback path until the
+  rename is verified.
+
+---
+
+## 2026-07-29 — Front light deferred: no driver on scratch-001
+
+The front-light **driver is not going on scratch-001**. No driver IC is nominated, no
+connector footprint is placed, and no front-light net enters either sheet. Verified as the
+starting state, not just the intent: a grep for `FL*` / `LED*` / `BL*` nets across
+`pmic.kicad_sch` and `connectors.kicad_sch` returns nothing, so this is a deferral with no
+rip-out cost.
+
+**Why:** scratch-001's job is validating EPD power delivery. The front light contributes
+nothing to that, and carrying it would have cost placement area during a layout phase that
+already has two unresolved mechanical blockers (the Waveshare host outline, and the
+dual-target host-socket question). The driver also could not have been spec'd on this
+board's schedule — see the open unknowns below.
+
+**What does not change.** The topology decision of 2026-07-28 stands and is not reopened:
+when the front light is built it is an **I²C constant-current driver**, because there is no
+spare GPIO for PWM — the HAT budget in `HOST_HEADER.md` closes at exactly 20 of the host's
+20 clean pins. Deferring the part does not un-decide the class.
+
+**Where it lands is deliberately left open.** The natural home is the HAT rev, since the
+driver's I²C address must clear both TPS65186 (0x48) and the host ES8311 (0x18/0x19), and
+that collision only becomes real once the HAT is mated. That is a rationale, not a
+commitment — no rev is promised here.
+
+**Evidence gathered before the deferral, preserved so it is not re-derived:**
+- Front-light flex tail photographed — `ref/PXL_20260729_033258813.jpg`. **Owner's
+  continuity read: 6 conductors; 1+2 tied; 3 and 4 independent; 5+6 tied.** Read from the
+  part, *not* confirmed from the photo, which lacks the resolution to resolve trace
+  bridging. Treat as unverified.
+- **Lean, not a conclusion: low Vf.** Doubling conductors on the two outer rails is a
+  current-carrying decision, and a series string does not warrant it — a 6-LED series bank
+  at ~18–20 V draws the same ~20 mA as one LED. Doubled rails suggest LEDs in **parallel**,
+  i.e. Vf ~3.0–3.6 V and the low-side sink branch of `FRONTLIGHT.md` §4.2, no inductor.
+  Doubling can also be plain mechanical redundancy on a flex, so this is a lean only.
+- **Still unknown, and each blocks a different choice:** Vf/If (blocks low-Vf sink vs.
+  integrated boost) · connector pitch (blocks the footprint; count is settled at 6, but
+  6 × 0.5 mm and 6 × 1.0 mm are different parts) · the identity of pins 3 and 4 (blocks
+  single- vs. dual-channel — NTC, ID resistor and a second warm-white bank are all live).
+- The Good Display ESP32-FTS02 reference block in `FRONTLIGHT.md` §2 remains verified and
+  durable; it is unaffected by this deferral.
+
+---
+
+## 2026-07-29 — ED060KC1 datasheet obtained; "drop-in" claim retired
+
+`datasheets/epd/ED060KC1-V2.pdf` (E Ink P-511-695 V:2, Aug 2014) replaces the `vroland/epdiy`
+inference that the KC1 "should work as ED060XC3." The panel is **mechanically** pin-compatible
+on the same 34-pin 0.5 mm FPC, but **it is not electrically a drop-in.** Four rework items and
+one newly-found defect follow. Full analysis and per-step work orders: `KC1_REWORK.md`.
+
+All connectivity below was derived by union-find over raw `.kicad_sch` geometry per hard
+rule 1 — pin coordinates, wire segments, power-symbol positions, plus mid-segment label taps
+(labels attached to a wire body, not an endpoint, which an endpoint-only solver misses).
+
+**Corrections to previously-recorded figures.**
+- **`XCL` is 40 MHz**, not the ~37 MHz estimated from the 2× pixel count. Datasheet mode-3
+  table: SDCK 40 MHz, 4 px/SDCK; `tcy` min 22.22 ns → 45 MHz ceiling. Self-consistent against
+  the frame math (LTL 435 SDCK × 1082 lines → 85.0 Hz ✓, matching the stated 84.99 Hz).
+- **Source = 1448, gate = 1072** (LDL 362 × 4 px = 1448). The 2× pixel ratio vs the XC3 holds
+  exactly (1,552,256 / 776,192 = 2.0000).
+- `CLAUDE.md`'s library section had drifted: `TPS7A2601DRVR` was listed as present and is not;
+  the power lib has 10 symbols not 8, with `VBUS` actually being `VBUS_IN`/`VBUS_SW`; the
+  connector symbol is `FH34-34S`, not `EPD_ED060XC3_FH34-34S`. Corrected.
+
+**1. Panel `VDD` is 1.8 V, not 3.3 V.** Spec is 1.7 / 1.8 / **2.1 max**, `IVDD` 8.3 mA max.
+J2.6 currently sits on `+3V3_EPD` = 3.3 V — inside the +7 V absolute max, so nothing is
+destroyed, but outside the operating window, and panel logic thresholds are referenced to its
+own `VDD`. **Consequence not obvious from the request:** the selectable rail must feed *both*
+the buffer VCC and J2.6. Buffers at 1.8 V into a panel referenced to 3.3 V would put `VIH` at
+≈2.6 V and no high would ever register.
+
+**2. Buffers are already correct parts for 1.8 V.** `SN74AVC16244` / `SN74AVC1G125` take
+VCC 1.2–3.6 V, and `VI` is 0–3.6 V **independent of VCC** (overvoltage-tolerant I/O), so a
+3.3 V host drives them while VCC = 1.8 V and outputs swing 1.8 V — a free down-translation, no
+level shifter. Open check: static drive falls 12 mA → 4 mA at 1.8 V and the < 2 ns propagation
+figure is specified only at 2.5 / 3.3 V, so `XCL` at 40 MHz through U4 + 33 Ω into the FPC is
+the path to verify before 1.8 V becomes the default.
+
+**3. Feeding the 1.8 V LDO from V3P3 is correct — and bounded.** Chosen because the KC1
+power-on order is `VSS → VDD → VNEG → VPOS → VCOM` and `VSS → VDD → VEE → VGG`; `VDD` must
+precede every HV rail, and `V3P3_EN` is PMIC-sequenced, so anything downstream of V3P3
+inherits the ordering with nothing extra to sequence. The bound: **V3P3 is a 10 Ω switch, not
+a regulator** (10.5 Ω typ), and `TPS7A26` needs `VOUT + 0.8 V` = 2.6 V in. Expected load is
+≈18 mA (panel `VDD` 8.3 mA + AVC dynamic ≈9.3 mA; `fckv` max is only 200 kHz so gate-side
+signals contribute nothing), leaving ~0.5 V margin. **Design ceiling ≈65 mA** before dropout.
+Setpoint `TPS7A2601`, `VFB` 1.24 V, divider **10K0 / 22K1 → 1.801 V**; the low-impedance pair
+was chosen over 45K3/100K0 because two DC-DCs and two charge pumps switch at 560 kHz on this
+board and a 122 kΩ feedback node next to that is a noise liability for 44 µA of savings.
+
+**4. `VGG` needs 24–26 V; the divider is set for 22 V. One resistor.** The TPS65186 datasheet
+lists `VDDH_OUT` as 21/22/23 V, which looks like a hard incompatibility with the KC1's 24 V
+minimum. **It is not** — that is one *divider setting*, not the pump's range. The TPS65185
+datasheet (identical 0.998 V `VFB`, identical 560 kHz CP1) tabulates three: 47.5 kΩ → 22 V,
+**41.6 kΩ → 24/25/26 V**, 37 kΩ → 28 V, all with a 1 MΩ top resistor. The board's
+`R2 = 1M0 / R3 = 47K5` is exactly TI's 22 V row.
+
+> **Pending edit: `R3` `47K5` → `41K2`** → `VDDH` = 0.998 × (1 + 1000/41.2) = **25.22 V**.
+
+Not applied: KiCad held the project (PID 698552, locks at 15:03) and co-editing is forbidden.
+`IGG` max 2.5 mA vs CP1's 10 mA is a non-issue. At the 1%-resistor / ±2%-`VFB` corner the
+result spans ~24.3–26.1 V, touching both panel limits — 0.5% parts for `R2`/`R3` would buy
+real margin on a rail whose floor is a hard requirement.
+
+**5. `VEE` and `VPOS`/`VNEG` are already right — deliberately unchanged.** `R5 = 1M0 /
+R6 = 52K3` → −0.994 × (1 + 1000/52.3) = **−20.01 V**, matching TI's −20 V setting and the KC1
+`VEE` typ. `VADJ` default `011` = ±15.000 V matches `VPOS`/`VNEG` typ. `VAsym` has 16× margin
+(LDO tracking ±50 mV vs the panel's ±800 mV allowance).
+
+**6. NEW DEFECT — pin 31 `Border` is tied to `GND`.** Not part of the four requested items;
+found on the pin-by-pin walk. §6-2 lists Border as a **VCOM-referenced supply, −1.5 to −3.5 V,
+"Adjusted"**, and §14 shows *Border Control* as its own controller-to-panel path. Geometry has
+J2.31 on `GND` alongside J2.3/7/9/26/32 — those five *are* the `VSS` pins and are correct;
+J2.31 is not one of them. A grounded border sits ~2 V off the backplane it should track,
+producing a permanent light/dark frame and edge ghosting no waveform clears. Fix: move J2.31
+to the existing `VCOM` net.
+
+**7. All five SPI nets land on KC1 `NC` pins — confirmed, not assumed.** §5-1 lists pins
+**4, 5, 22, 23, 24, 25, 30** as NC. J2.4/J2.5 already carry NC flags; `EPD-SPI-SCL/SDI/NCS/SDO/1V8`
+occupy **22/23/24/25/30** and run to J6 (`Conn_01x06_Pin`, pin 6 = GND). J6 exists only for
+the panel SPI, so it goes too — freeing six 0.1" edge positions, which matters given the HAT
+outline is already tight.
+
+**Two current ceilings, logged because this board exists to validate power delivery and these
+are what it would be validating.** Neither blocks the build.
+- **Source drivers:** KC1 worst case `IPOS` 166 mA / `INEG` 160 mA (85 Hz alternating-line,
+  5200 mW panel power) against TPS65186 LDOs of **120 mA, `ILIMIT` also 120 mA**. Typical is
+  8.2 mA so ordinary content is far away, but the pathological pattern *will* current-limit
+  `VPOS`. Measure it deliberately rather than discover it.
+- **Gate negative:** `IEE` max 12 mA vs CP2 `ILOAD` max **12 mA** — exactly at the limit, zero
+  margin. `TPS651851` raises CP1/CP2 to 15 mA if it ever bites.
+
+**`VCOM`:** range is comfortable (DAC 0 to −5.11 V, 10 mV steps vs the panel's −1.5 to −3.5 V)
+but the value is **panel-specific and must be read off the physical flex** — recommendation is
+±0.1 V of the assigned value, so it is not a guess-and-see parameter. `C18 = 4u7` satisfies
+`CVCOM` 3.3–4.7 µF; note the panel's **~1000 mA `ICOM` inrush** is supplied by that capacitor,
+not by the 15 mA driver, so `C18` is load-bearing at power-on and must stay tight to the pin.
+
+---
+
+## 2026-07-29 — KC1 rename applied; repaired two nets split by a partial rename
+
+`KC1_REWORK.md` §2 renames applied to `connectors.kicad_sch`: **17 labels**, epdiy-lineage
+names → E Ink datasheet names. `NWE`→`XCL`, `SPH`→`XSTL`, `LE`→`XLE`, `OE`→`XOE`,
+`GMODE`→`MODE1` across the `EPD-` / `CONN-` / `PRB-` families, plus the tracked typo
+`PRB-DO`→`PRB-D0`. Done as exact quoted-string substitution on label elements only — no
+geometry, no wires, no symbols touched. Backup: `connectors.kicad_sch.bak`.
+
+**This was not a no-op on connectivity, and the reason matters.** Two of the 17 labels —
+`EPD-XCL` and `CONN-XCL-OE` — had **already been renamed by hand**, but each of those names
+sits on **two separate wire islands that are one net only because KiCad merges same-named
+local labels**. Renaming one instance and not its twin had therefore **split each net in two**:
+
+- `EPD-XCL`: `R47.1` (33 Ω series output, buffer side) was severed from `J2.8` (panel `XCL`,
+  pin 8) + `R29.2` (150 Ω probe tap). **The 40 MHz source clock did not reach the panel pin in
+  the netlist.**
+- `CONN-XCL-OE`: `J4.15` (host header) was severed from `U4.1` (buffer output enable).
+
+Renaming the remaining instances rejoined both. Final state verified: `EPD-XCL` =
+`J2.8 + R29.2 + R47.1`, `CONN-XCL-OE` = `J4.15 + U4.1`, and every net name in the sheet now
+resolves to exactly one net.
+
+**Lesson for future label work: rename *all* instances of a name in one pass.** A same-named
+label pair is a net join, not a duplicate — renaming half of one is a silent cut, and it will
+not necessarily show up as an ERC error because both halves remain named and connected to
+something.
+
+**Tooling correction.** The geometry solver used for hard rule 1 originally unioned only pin
+coordinates, wire segments and mid-segment taps — it did **not** implement KiCad's
+name-based merging, so it reported one net as several wherever a name spanned disconnected
+islands. Fixed (local labels merge within a sheet, global/hierarchical across sheets). The
+first pass's "163 nets before and after, topology identical" check was run with the
+un-merged solver and was therefore blind to exactly the split this entry describes; with
+merging the count is **144 → 142**, the two rejoined nets. Earlier pin-membership findings in
+`DECISIONS.md` 2026-07-29 are unaffected — name-merging only ever *adds* connections, so
+nothing previously reported as connected was wrong.
+
+**Still open before ERC is meaningful:** `KC1_REWORK.md` items 2 (Border → `VCOM`), 4 (`R3`
+→ `41K2`) and 5 (1.8 V rail). `signal_naming.md` in `inkwell-fmc` now lags the new names.
+
+---
+
+## 2026-07-29 — USB-C symbol swapped to `PowerOnly_24P`; four floating power contacts fixed
+
+**The defect.** `J1` used symbol `USB_C_Receptacle_PowerOnly_6P` (7 pins: `A5 A9 A12 B5 B9
+B12 SH`) on footprint `USB_C_Receptacle_GCT_USB4085`, which has **16 signal pads**. Type-C
+carries VBUS on `A4/A9/B4/B9` and GND on `A1/A12/B1/B12` — four contacts each. The symbol
+exposed only two of each, so **`A4`, `B4` (VBUS) and `A1`, `B1` (GND) had pads on the board
+and no pin in the symbol: permanently unconnected.**
+
+Not a reversibility bug — all four VBUS contacts are VBUS in both plug orientations, so power
+flowed either way. What it cost was **half the parallel contacts**, halving current capacity
+and roughly doubling contact resistance on both the supply and the ground return.
+
+**The fix.** Swapped to stock `Connector:USB_C_Receptacle_PowerOnly_24P` — 11 pins, genuinely
+power-only (4× VBUS, 4× GND, CC1, CC2, SH; no D±/SBU to flag off), and every pad name it wants
+already exists on the USB4085 footprint. **Pure symbol swap: no BOM part change, no footprint
+work, no mechanical change.** Chosen over `USB_C_Receptacle_USB2.0_16P`, which also fits but
+drags in six D±/SBU pins needing no-connect flags.
+
+Verified from geometry after the swap:
+- `VBUS_IN` = `J1.A4 J1.A9 J1.B4 J1.B9` — all four ✓
+- `GND` = `J1.A1 J1.A12 J1.B1 J1.B12 J1.SH` — all four plus shield ✓
+- CC unchanged: `J1.B5 → R7`, `J1.A5 → R8`, both `5K1` to GND ✓
+
+**Why only `A9` is visible in the editor — not a problem.** In this symbol all four VBUS pins
+sit at the *identical* coordinate `(15.24, 7.62)`; `A9` is `power_in` and visible, while `A4`,
+`B4`, `B9` are `passive` with `(hide yes)`. GND is the same idiom at `(0, -17.78)` with `A12`
+visible. Stacked pins are electrically one point, so a single wire to the visible pin connects
+all four pads. This is standard KiCad practice for multi-pad power nets and needs no extra
+wiring — worth recording because it looks like a missing connection and is not.
+
+**Side effect: the designator changed `J1` → `J5`.** KiCad re-annotated on the swap. `J1` is
+now vacant and `J5` occupied, which invalidated `HOST_HEADER.md` §1's note that "J5 is also
+free" — corrected there, since falling back to J5 for the host socket would now collide. J8
+remains the right designator for the host header.
+
+**Re-annotated back to `J1` (done).** Every prior log entry and the BOM refer to the USB-C
+receptacle as J1, it is the natural first-connector designator, and leaving it vacant reads as
+a missing part in a BOM review. Applied as a Reference field edit once the schematic lock was
+released — both the `(property "Reference" ...)` and the `(reference ...)` instance block, since
+KiCad carries the designator in both and editing only one desynchronises them. Verified: 0
+remaining `J5` references, connectivity set-identical before and after (47 nets, no net's pin
+set changed). Backup `pmic.kicad_sch.bak`. So the 2026-07-05 as-built entry's "USB-C = J1"
+reads correctly again and needed no rewrite.
+
+**BOM updated** (`scratch-001-BOM.csv`, backup `.bak`): connector row now
+`USB_C_Receptacle_PowerOnly_24P, J1`; the **`Conn_01x06_Pin, J6` row was dropped** since J6
+went with the panel SPI. 36 lines incl. header, was 37. Still stale pending items 4 and 5 of
+`KC1_REWORK.md` (`R3` value, and the 1.8 V LDO + jumpers), and **every `LCSC Part#` is still
+`TBD` except AO3401A / BAT54S / 2N7002.**
+
+---
+
+## 2026-07-29 — `VGG` dialled in: `R3` `47K5` → `41K2`
+
+Applied the pending edit from `KC1_REWORK.md` §4a once KiCad released the schematic lock.
+
+`R3` Value **`47K5` → `41K2`**, `R2` unchanged at `1M0`. VDDH feedback is
+`VDDH = 0.998 × (1 + R2/R3)`:
+
+| | R2 / R3 | VDDH | Panel `VGG` 24 / 25 / 26 V |
+|---|---|---|---|
+| before | 1M0 / 47K5 | **22.01 V** | ✗ 2 V below minimum |
+| after | 1M0 / **41K2** | **25.22 V** | ✓ centred |
+
+This is TI's own documented 25 V divider row (`tps65185.pdf` CP1 table: 1 MΩ / 41.6 kΩ →
+24/25/26 V, same 0.998 V `VFB` as the '86). E96 nearest to the exact 41.58 kΩ is 41K2.
+
+**`VEE` deliberately untouched** — `R5 = 1M0 / R6 = 52K3` gives −0.994 × (1 + 1000/52.3) =
+**−20.00 V**, already matching both TI's −20 V setting and the KC1 `VEE` typ. `VPOS`/`VNEG`
+remain the `VADJ` register default `011` = ±15.000 V, also already correct.
+
+Verified after the edit: connectivity **set-identical**, 47 nets, no net's pin set changed
+(the only textual diff was list ordering, caused by `J1` sorting ahead of `J3` where `J5`
+sorted after). Backup `pmic.kicad_sch.bak`.
+
+**Carried forward:** at the 1%-resistor / ±2%-`VFB` corner this spans ~24.3–26.1 V, touching
+both ends of the panel window. 0.5% parts for `R2`/`R3` would buy real margin on a rail whose
+floor is a hard panel requirement — worth doing at BOM time, not a respin item.
+
+---
+
+## 2026-07-29 — 1.8 V LDO: `TPS7A2618` (fixed) supersedes `TPS7A2601` (adjustable)
+
+**Supersedes** the setpoint paragraph in the "ED060KC1 datasheet obtained" entry above, which
+specified `TPS7A2601` (adjustable) with a `10K0 / 22K1` divider for 1.801 V. That entry is left
+intact per the append-only rule; **this entry is the current decision.**
+
+The TPS7A26 family has a **fixed 1.8 V variant in the identical WSON DRV-6 package**:
+**`TPS7A2618DRVR`**. Strictly better than the adjustable part here — no feedback divider, no
+divider tolerance stacking on top of the reference tolerance, two fewer components, and it
+removes the noise concern that drove the low-impedance divider choice (four switchers at
+560 kHz next to a feedback node). Credit where due: this came from the owner spotting the
+preset variants, not from my original analysis.
+
+Family, one package: `TPS7A2601` (adj) · `TPS7A26125` · **`TPS7A2618` (1.8 V)** ·
+`TPS7A2625` · `TPS7A2633` (3.3 V, = U2 on the board) · `TPS7A2650`.
+
+**All *fixed* variants are pin-identical** — only the adjustable differs (pin 4 `FB` vs NC/PG).
+So `TPS7A2618DRVR` reuses the existing `TPS7A2633DRVR` symbol geometry and the
+`Inkwell:DRV0006A` footprint: add it to `lib/inkwell_ic.kicad_sym` as a derived symbol
+(`extends "TPS7A2633DRVR"`) with its own Value / MPN.
+
+⚠ **BOM hazard:** the 3.3 V and 1.8 V parts are visually identical, distinguished only by
+package marking — **`1WRP` = 3.3 V, `1X8P` = 1.8 V**. Keep MPN explicit on both instances;
+do not let the Value field alone carry it. Two indistinguishable LDOs on one board with
+different outputs is a bring-up trap worth designing against.
+
+Everything else in §3 of `KC1_REWORK.md` stands unchanged: feed from V3P3 (inherits PMIC
+sequencing), ~65 mA rail ceiling from the 10 Ω switch against a 2.6 V minimum input, ≈18 mA
+expected load, ≥2.2 µF on the LDO input.
+
+**Related, answered the same day — no new buffer part is needed.** `SN74AVC16244` /
+`SN74AVC1G125` have `VI` = 0–3.6 V **independent of VCC** (overvoltage-tolerant I/O), so a
+3.3 V host drives them while VCC = 1.8 V and outputs swing 1.8 V. A dual-rail translator
+(`AVC16T245`-class) would add a `DIR` pin and bidirectional behaviour for no benefit on a
+unidirectional host→panel path. **The open risk is timing, not levels:** `tpd` widens from
+0.5–1.7 ns at 3.3 V to **0.7–2.9 ns at 1.8 V**, static drive falls 12 mA → 4 mA, and `XCL` is
+buffered by U4 while D0–D7 go through U3 — *different devices, so their delays do not track*.
+Against the panel's `tsu`/`th` of 11 ns each on a 22.22 ns minimum cycle there is little to
+give away. Budget the skew before 1.8 V becomes the default mode. 1.8 V figures for the
+`AVC1G125` were not in the local datasheet and still need sourcing.
+
+**Also settled:** RPi-header I/O has **no spare capacity** — `HOST_HEADER.md` §2 closes at
+exactly 40/40, and of the 10 NC pins four are host power and five are host-conflicted, leaving
+**one** reclaimable (Pi 35 / GPIO53 via R73). SPI needs four, so it does not fit. The only
+candidate for freeing a pin is **`CONN-MODE1` (Pi 31)** — `MODE1` is drawn as a static level in
+the datasheet's gate-output timing, so if it is a configuration strap rather than a timing
+signal it can be pulled on-board and the GPIO reclaimed. Verify against a working waveform
+first; the datasheet names the pin without enumerating its modes. Host I/O voltage: a genuine
+Pi is 3.3 V fixed, but the tolerance is **one-directional** — a 3.3 V host works at either
+buffer rail, while a **1.8 V host requires the buffer rail at 1.8 V** (at VCC 3.3 V, `VIH` is
+2.0 V, which a 1.8 V driver never reaches). So the 1.8 V rail is also what makes a 1.8 V host
+possible at all.
+
+---
+
+## 2026-07-29 — `TPS7A2618DRVR` added to `Inkwell IC` as a derived symbol
+
+Added to `lib/inkwell_ic.kicad_sym` (now 5 symbols). Backup `lib/inkwell_ic.bak` per the
+project's sibling-`.bak` convention. Format preserved: `(version 20251024)`,
+`(generator_version "10.0")` — not downgraded.
+
+**Implemented as `(extends "TPS7A2633DRVR")`**, so pins and graphics are inherited rather than
+duplicated. Own properties: Value, Footprint (`Inkwell:DRV0006A`), Datasheet, Description,
+`MPN`, `ki_keywords`, `ki_fp_filters`. Field positions and font sizes copied from the parent so
+it renders identically. No sub-unit blocks, matching KiCad's own derived-symbol output (format
+cross-checked against stock `Amplifier_Buffer.kicad_sym`).
+
+**Pinout correction — I had this wrong twice and it is now fixed in the docs.** I stated that
+the adjustable TPS7A2601 differs from the fixed parts at **pin 4**. It is **pin 2**:
+
+| Pin | Adjustable | Fixed |
+|---|---|---|
+| 1 | OUT | OUT |
+| **2** | **FB** | **NC** |
+| 3 | PG | PG |
+| **4** | **EN** | **EN** — same on both |
+| 5 | GND | GND |
+| 6 | IN | IN |
+| Pad | thermal | thermal |
+
+The parent symbol's existing pin-2 name **`FB_NC`** already encoded this correctly — the
+library was right and my summary was wrong. Corrected in `KC1_REWORK.md` §3d and `CLAUDE.md`.
+The conclusion is unaffected: fixed variants are pin-identical, so the derived symbol is valid.
+
+**Verified with KiCad's own parser**, not just by inspection: `kicad-cli sym export svg`
+rendered `TPS7A2618DRVR` at 26.4 kB against the parent's 26.0 kB (difference is the longer
+part-number string), with all seven inherited pins present — `OUT FB_NC PG EN GND IN PAD` —
+and each symbol's SVG showing only its own part number, confirming no value bleed-through.
+Paren balance checked string-aware, and the derived symbol carries no sub-units of its own.
+
+**Also added: an `MPN` property on the 3.3 V parent.** It had none — MPN existed only as an
+instance property on U2 — so a fresh placement of `TPS7A2633DRVR` would have carried no part
+number. Given the two LDOs are visually identical and separable only by package marking
+(`1WRP` = 3.3 V, `1X8P` = 1.8 V), both library symbols now carry MPN explicitly. This does not
+disturb U2, whose instance property takes precedence.
+
+**Noted, not changed:** the parent's `ki_keywords` is `"TPS7A2601DRVR"` — a leftover from the
+original import, and wrong for a fixed 3.3 V part. It makes the 3.3 V symbol unfindable by its
+own name and wrongly findable by the adjustable part's. The new symbol has correct keywords.
+Fixing the parent's is a one-field edit, left alone here as out of scope for this request.
+
+---
+
+## 2026-07-30 — HAT rev wired; host mechanicals resolved; schematic layout-ready
+
+Closes the ED060KC1 rework and the HAT host-header work. Schematic verifies clean and ERC
+passes. Remaining pre-fab items are LCSC codes and the board outline itself.
+
+**1. Host header J6 placed and wired.** `Conn_02x20_Odd_Even`, rot 0, on the Connectors sheet,
+**replacing J4** (deleted — no J4/J6 output contention remains). Verified 40/40 against
+`HOST_HEADER.md` §2. Designator is **J6, superseding the earlier J8 choice**; note J6 was
+previously the deleted panel-SPI header, so pre-2026-07-30 BOM rows for J6 mean something else.
+
+**2. PMIC control signals renamed to a `PMIC-` prefix and made global.**
+`SDA`→`PMIC-SDA`, `SCL`→`PMIC-SCL`, `WAKEUP`→`PMIC-WAKEUP`, `PWRUP`→`PMIC-PWRUP`,
+`VCOM_CTRL`→`PMIC-VCOM-CTRL`, `PWR_GOOD`→`PMIC-PWR-GOOD`, `~{INT}`→`~{PMIC-INT}`.
+Underscores became hyphens, matching the existing `CONN-*` / `EPD-*` / `PRB-*` families.
+**`VB` and `VN` were deliberately NOT prefixed** — they are power rails, and the `HV` netclass
+patterns match those names literally, so renaming them would have silently unassigned the
+netclass.
+
+**Label rule, learned the hard way and now documented in `HOST_HEADER.md` §2a:** every label on
+a cross-sheet net must be a **global**; never add a same-named local alongside it. A global
+label already acts as a label on its own sheet, so the local adds nothing and leaves two label
+objects on one net — which is what ERC reports. Where a net spans two separate copper islands
+on one sheet (here: the U1 pin, and the J3 + pull-resistor group), put **a global on each
+island**; two globals of the same name on a sheet merge cleanly and are the intended construct.
+
+⚠ **Near-miss worth recording.** Mid-session the redundant locals were deleted rather than
+converted. Because the local label was the *only* thing joining the U1-pin island to the rest
+of the net, this silently orphaned **all seven** PMIC control pins — including both I²C lines —
+while leaving a schematic that still looked wired. Caught by geometry diff, not by ERC.
+
+**3. `~{PMIC-INT}` now crosses to the host on Pi 35.** Revises the 2026-07-28 decision to keep
+it off the connector. That decision rested on the budget closing at exactly 20 *clean* GPIO —
+but "NC" only ever meant *conflicted on the host*, not unavailable. Six of the ten NC pins are
+real GPIO; Pi 35 (`GPIO53`) is the one whose conflict is documented as removable
+(**delete `R73`** on the Waveshare board to free it from PA_CTRL). For a board whose purpose is
+validating power delivery, an interrupt that latches UV / thermal-shutdown / VCOM-complete
+events is worth more than polling the same bits over I²C, which can miss a transient brownout.
+`~{PMIC-INT}` is open-drain with `R14` 10 K to `+3V3` already fitted, and is the **one**
+host-facing signal not passing through an Ioff-rated AVC buffer — back-feed into an unpowered
+host is limited to ~0.33 mA by the pull-up.
+
+**4. Netclass `HV` created.** `clearance 0.6 mm`, `track_width 0.3 mm`, patterns `VDDH`, `VEE`,
+`VPOS`, `VNEG`, `VB`, `VN`. 0.6 mm is the IPC-2221 B2 (external, uncoated) figure for the
+**31–50 V** band, which `VDDH`↔`VEE` at **45.22 V** and `VB`↔`VN` at ~32 V both fall into;
+choosing the uncoated row avoids having to reason about which conductors end up masked. Track
+width is set by `VPOS`/`VNEG` current (166/160 mA worst case), not by voltage. Survived KiCad's
+project rewrite; all six patterns match real nets.
+
+**5. Four parts had no footprint — fixed.** `J1` (lost when its symbol was swapped to
+`PowerOnly_24P`), `J5` (re-placed), `J6` and `R1` (new). `CLAUDE.md`'s "100 % footprint
+coverage" claim dated from 2026-07-05 and had gone stale. Now **101/101**:
+`J1` → `Connector_USB:USB_C_Receptacle_GCT_USB4085` · `J5` →
+`PinHeader_2x16_P2.54mm_Horizontal` · `J6` → `PinSocket_2x20_P2.54mm_Vertical` · `R1` →
+`R_0603_1608Metric`. **J6's is a judgement call** — a bottom-side through-hole socket is
+standard HAT construction but awkward for JLCPCB assembly; `_Vertical_SMD` or hand-soldering
+may be preferable. Assembly decision, not electrical.
+
+**6. BOM regenerated** — 36 lines, 101 parts, no empty footprints, all hand-entered MPN / LCSC /
+voltage / dielectric fields preserved. Added `C30`, `C33`, `C34`, `C35`, `J5`, `J6`, `R1`,
+`R52`, `U5`; dropped `J4`, `J7`, `Q1`, `Q2`, `R46`, `R48`. **Critical fix: `R3` read `47K5`
+where the schematic says `41K2`** — a BOM-driven build would have fitted the old value and
+delivered `VGG` = 22.01 V instead of 25.22 V, two volts under the panel minimum, with nothing
+visibly wrong on the board. **34 of 36 rows still have `LCSC Part#` = TBD.**
+
+**7. Host mechanicals RESOLVED — the top layout blocker.** Page 2 of
+`ref/ESP32-P4-WIFI6-DEV-KIT-datasheet.pdf` is a PCB assembly drawing. Using P6's known 2.54 mm
+pitch as a scale reference: hole spacing established the scale (X and Y agreeing to
+**0.059 %**), which then predicted the board outline as **85.29 × 56.73 mm** against Pi Model
+B's 85 × 56, and P6's body as **51.28 × 5.26 mm** against a 2×20 header's 50.8 × 5.08 — two
+features the scale was *not* fitted to, so the agreement is not circular. The 0.3–0.7 mm
+overshoot is the drawn stroke width.
+
+> **The host is Raspberry Pi Model B form factor, 85 × 56 mm, standard 58 × 49 mm hole
+> pattern. scratch-001 can be a standard 65 × 56 mm Pi HAT.**
+
+Take the outline, hole and header coordinates from the **official Raspberry Pi HAT mechanical
+spec**, not from these measurements — P6's derived position carries ~0.5–1 mm of line-width
+uncertainty, fine for proving compatibility but not for placing a connector. Waveshare still
+does not *claim* HAT compatibility, so caliper the physical board before fab.
+
+**Verification at close.** 128 nets · panel J2 **34/34** vs the ED060KC1 datasheet · PMIC U1
+**48/48** (10 N/C correctly open) · J6 **40/40** vs spec · J5 **32/32** · J3 8/8 · zero
+unconnected pins · zero local+global clashes on any sheet · all 15 buffer chains complete
+host→buffer→33 Ω→panel→probe · VDDH **+25.22 V**, VEE **−20.00 V**, VPOS/VNEG **±15.00 V**.
+
+---
+
+## 2026-07-30 — Tooling: two review findings were artifacts, not defects
+
+Recorded because the design log should not imply the board was broken when it was not.
+
+The geometry solver used for hard rule 1 had **two coordinate bugs**: rotations **90 and 270
+were swapped** (KiCad's transform is `90 → (−py,−px)`, `270 → (+py,+px)`), and **mirroring was
+applied before rotation instead of after**. Both are no-ops at rot 0, which is why the 34-pin
+panel sweep — the check used most often — verified correctly every time and gave false
+confidence in the transform generally.
+
+**Consequences.** Two reported findings were wrong and caused unnecessary rework:
+- *"J7 probe-tap signals not connected"* — they were connected.
+- *"J5 ground interleave not connected"* — also connected.
+
+A third, *"VDDH has no output capacitor / C3 dangling"*, was reported from a **stale netlist**
+generated ~20 minutes before the file was re-saved; C3 may never have been disconnected.
+
+Findings that **were** real and were fixed: the Border off-by-one (`J2.30`/`J2.31` transposed),
+the missing `CONN-XCL-OE` pull-up (now `R1`), the four missing footprints, the stale BOM
+including the `R3` value error, and the absent `HV` netclass.
+
+Also fixed in the solver during the same session: per-sheet coordinate namespacing (two sheets
+share a coordinate space, so a global key merged unrelated pins), multi-unit symbol handling
+(`(unit N)` was ignored, so both U3 units received all 48 pins), local↔global label merging on
+the same sheet, and on-segment detection for pins sitting mid-wire rather than at an endpoint.
+
+**Practice going forward: treat geometry findings as leads to confirm in the GUI, not
+conclusions — and always re-derive from the file at the moment of analysis rather than reusing
+an earlier run.**
+
+---
+
+## 2026-07-30 — XCL buffer removed; U3 → SN74AUC16244; AVC1G125 was not a real part
+
+Three linked changes, driven by an external review that turned out to be right for the wrong
+reason. Basis: `datasheets/sn74auc16244.pdf`, `datasheets/sn74avc16244.pdf`,
+`datasheets/sn74lvc1g125.pdf`, `datasheets/sn74auc1g125.pdf`, and a TI parametric export
+(non-inverting buffers, 16/18 channel, Vmin 0.8/1.65) taken 2026-07-30.
+
+**1. `SN74AVC1G125` does not appear to be a real TI part.** U4 was specified as
+`SN74AVC1G125DBVR` with a hand-constructed `lit/gpn/` datasheet URL. Repeated attempts to
+obtain that datasheet returned **AHC** and then **AUC** variants; KiCad's libraries carry ~30
+AUC single/dual-gate parts and no AVC single-gate part; TI's own parametric export for this
+category returns no AVC `1G` device. **AVC is TI's low-voltage *bus* family; AUC is the
+low-voltage *gate* family** — a single-gate AVC appears not to exist.
+
+This was never verified when the symbol was built, and it propagated into `DECISIONS.md`,
+`HOST_HEADER.md` and `SIGNAL_CONDITIONING.md` as established fact. **Lesson: a part number
+that exists only in our own library, with a hand-built datasheet URL, is a claim — not a
+fact.** Verify against the vendor's parametric search before it reaches a BOM.
+
+**2. An external review flagged the XCL buffer as the highest-severity timing risk** on the
+assumption it was an `SN74LVC1G125`. That assumption was wrong about our schematic, but the
+*reasoning* was sound and the local datasheet confirms the magnitude:
+
+| part | tpd @ 1.8 V | note |
+|---|---|---|
+| `SN74LVC1G125` | 1.9 – 6.9 ns (9.0 ns wide-temp) | would have been fatal |
+| `SN74AUC1G125` | 0.6 – 1.5 ns | fastest single-gate |
+| `SN74AVC16244` | 0.7 – 2.9 ns | the '244 we had |
+| **`SN74AUC16244`** | **0.7 – 1.8 ns** | **chosen** |
+
+Their likely path to the error is instructive: `datasheets/` contained `sn74lvc1g125.pdf` and
+`sn74ahc1g125.pdf` and **no AVC** — so reading the folder rather than the netlist gives LVC.
+The missing datasheet was itself the defect.
+
+**3. Resolution — U4 deleted, XCL folded into U3, U3 changed to AUC.**
+`SN74AVC1G125` (U4), `CONN-XCL-OE`, `R1` (the OE pull-up) and `C29` (U4 decoupling) are all
+removed. XCL now runs through U3. All four `OE` pins tie to **GND — buffers permanently
+enabled**. `~{PMIC-INT}` moved to the freed **Pi 7**; **Pi 35 released** to a no-connect.
+
+This eliminates the cross-part delay mismatch entirely: one device, one die, one supply for
+all 15 signals.
+
+**Why `SN74AUC16244DGGR` over keeping `SN74AVC16244`:** the '16244 **specs no `tsk(o)` in
+either family** — both switching tables give only `tpd`/`ten`/`tdis`. So the full `tpd` spread
+is the only bound on channel-to-channel skew:
+
+```
+AUC16244  0.7 - 1.8 ns   spread 1.1 ns
+AVC16244  0.7 - 2.9 ns   spread 2.2 ns
+```
+
+Against a **3.0 ns** total budget at 40 MHz, that halves worst-case device skew and leaves
+~1.9 ns for trace skew, FPC and slew instead of ~0.8 ns. The datasheet also states the part is
+*"designed specifically for 1.65-V to 1.95-V VCC operation"* — exactly our rail.
+
+**Pinout is identical** to the AVC part (GND 4/10/15/21/28/34/39/45, VCC 7/18/31/42, OE
+1/24/25/48, all A/Y positions), and the package is the same **TSSOP-48 DGG**, so the footprint
+and symbol geometry carry over unchanged.
+
+**Costs accepted:** drive drops **12 mA → ±8 mA** at 1.8 V, which lands on the 33 Ω network and
+the edge rate that already consumes 1–1.5 ns of budget — *check on the bench, do not assume*.
+`VCC` max drops **3.6 V → 2.7 V**, permanently foreclosing a 3.3 V buffer rail. That is
+consistent with the 1.8 V commitment but means `+3V3_BUFF` can never be revived.
+
+**4. OPEN — the data byte now spans three sections of U3.** After the reshuffle:
+
+```
+section 2: D0 D1 D2      section 3: D3 D4 D5 D6      section 4: D7
+```
+
+It previously spanned two. With no `tsk(o)` specified, more sections means more exposure to
+the full `tpd` spread. Minimum possible is two. Suggested map, same parts and nets, only which
+A-pin each label lands on:
+
+```
+1A1-1A4  XCL  CKV  XLE  XOE
+2A1-2A4  D0   D1   D2   D3
+3A1-3A4  D4   D5   D6   D7
+4A1-4A4  XSTL MODE1 SPV  (spare -> GND)
+```
+
+Worth doing before routing; afterwards it is a re-route.
+
+**5. NOTED — `OE` tied low is against the datasheet's own guidance.** Both AVC and AUC '16244
+datasheets say *"To ensure the high-impedance state during power up or power down, OE should be
+tied to VCC through a pullup resistor."* All four are tied to GND. Defensible because the
+buffer rail is itself sequenced by the PMIC's V3P3 switch, so the outputs cannot be live before
+the panel rail — but it is a deliberate departure, recorded here as a decision rather than an
+oversight.
+
+**Library:** `SN74AVC16244` renamed to `SN74AUC16244` in `lib/inkwell_ic.kicad_sym` with
+updated Value/MPN/Datasheet/Description; pins untouched. The dead `SN74AVC1G125` symbol was
+**deleted** from the library so it cannot be placed again. Backup `lib/inkwell_ic.bak2`.
+
+**BOM:** regenerated — 35 lines, **98 parts** (was 101). Dropped `U4`, `R1`, `C29`.
+
+> ⚠ **The BOM is deliberately AHEAD of the schematic.** U3's row reads `SN74AUC16244` /
+> `SN74AUC16244DGGR`, but the schematic still carries `SN74AVC16244` on U3's Value, MPN and
+> `lib_id` — that edit was deferred because KiCad held the schematic. **The library symbol has
+> also been renamed, so U3's `lib_id` is currently a dangling reference.** Both are closed in
+> one pass the next time the schematic is unlocked. Until then, do not regenerate the BOM from
+> the schematic — it would revert U3 to the AVC part.
+
+---
+
+## 2026-07-30 — Buffer consolidation complete: U3 channel map, guard channel, XOE crossing
+
+Closes the buffer rework begun earlier today. Schematic verifies clean, ERC passes, BOM and
+schematic are in sync. Basis: `datasheets/sn74auc16244.pdf` and `datasheets/epd/ED060KC1-V2.pdf`.
+
+**As-built channel map:**
+
+| Section | Signals |
+|---|---|
+| 1 | `XCL` · **spare → GND** · `XLE` · `XSTL` |
+| 2 | `D0 D1 D2 D3` |
+| 3 | `D4 D5 D6 D7` |
+| 4 | `XOE` · `MODE1` · `CKV` · `SPV` |
+
+**1. The data byte occupies exactly two sections — the minimum.** An intermediate revision had
+it across three (2: D0–D2, 3: D3–D6, 4: D7) as a side effect of folding XCL into U3. Corrected
+before routing. This matters because **the '16244 specifies no `tsk(o)` in either family** —
+both AVC and AUC switching tables give only `tpd`/`ten`/`tdis` — so the full `tpd` spread
+(0.7–1.8 ns on the AUC at 1.8 V) is the only available bound on channel-to-channel skew.
+Fewer sections means less exposure to it, at zero cost.
+
+**2. `1A2` is a grounded spare acting as a guard channel for `XCL`** — owner's design call, and
+correct. Because all four `~OE` are tied low the part is permanently enabled, so a grounded
+`1A2` means **`1Y2` is actively driven LOW rather than floating.** That places a bond wire at
+GND potential immediately beside `XCL` on both the input row (`1A1`=47, `1A2`=46, GND=45) and
+the output row (`1Y1`=2, `1Y2`=3, GND=4). Inside a TSSOP-48 the coupling that matters is
+bond-wire to bond-wire, and this is the only way to get a shield there once the die is
+packaged. A floating spare would have coupled rather than shielded — grounding the *input* is
+what converts it into a guard.
+
+> **Layout constraint that follows: leave `1Y2` (pin 3) OPEN on the PCB.** The shielding
+> happens internally. Tying the pad to GND would become a short if `1A2` were ever changed.
+
+**3. `XOE` is the single deliberate routing crossing.** Buffer output pins run monotonically
+against J2's pin order — `XCL`→J2.8, `XLE`→J2.10, `XSTL`→J2.12, `D0–D7`→J2.13–20,
+`MODE1`/`CKV`/`SPV`→J2.27–29 — with one exception: `XOE` at output pin 19 routes back to
+J2.11, crossing the byte.
+
+`XSTL` was moved into section 1 *specifically* so that it would not be the signal crossing.
+Its `tstls` window is **0.5–0.8 × `tcy`** (about ±7.5 ns at 40 MHz) — looser than the data's
+11 ns setup/hold but far tighter than `XOE`, which is a per-line output enable running at
+`CKV` rates and can take the long way on an inner layer.
+
+**4. Designator restored to `U3`.** KiCad auto-assigned `U6` when the symbol was swapped —
+the same re-annotation behaviour seen earlier when the USB-C symbol swap turned `J1` into `J5`.
+Reverted, because `U3` is referenced throughout the docs and a vacant `U3` beside `U1/U2/U5`
+reads as a missing part. Note the reference lives in **two places per instance** — the
+`(property "Reference" …)` and the `(reference …)` instance block — and this is a **two-unit
+symbol split across sheets**, so a complete revert is four edits.
+
+**Verified at close:** 127 nets · all 15 chains complete `J6 → U3 → 33 Ω → J2` with taps to
+`J5` · zero unconnected pins · `lib_id` resolves · BOM ≡ schematic (98 parts, no orphans, no
+value mismatches).
+
+**Carried to bench, not resolvable from datasheets:** `XCL`↔data skew. With no `tsk(o)`
+published, the 0.7–1.8 ns `tpd` spread is the only bound, against a **3.0 ns** total budget at
+40 MHz (`tsu` 11 + `th` 11 against `tcy` 25). Measure it; do not assume the map has solved it.
+
+---
+
+## 2026-07-30 — 1V8 link stays 0 Ω (bead recommendation reversed); VBUS fuse specified
+
+**1. `R52` stays `0R0` — do NOT fit a ferrite bead.** This reverses an earlier recommendation
+in this session, on a number that had not been worked out at the time.
+
+The link sits between two very different loads:
+
+```
++1V8_EPD   U5 out, panel VDD (8.3 mA, quiet)   C30 100n + C33 10u  = 10.1 uF
+   R52
++1V8_BUFF  U3 VCC x4 (pulsed at 40 MHz)        C28 1u + 4x100n     =  1.40 uF
+```
+
+A bead against that 1.4 µF forms a tank:
+
+```
+L ~ 0.8 uH (BLM18PG221 class), C = 1.4 uF
+f_res ~ 1/(2*pi*sqrt(LC)) ~ 150 kHz
+Q     ~ (1/R)*sqrt(L/C)   ~ 5     with R ~ DCR 0.15 ohm
+```
+
+**The panel's line rate is 92 kHz** — `LTL` = 435 SDCK at 40 MHz = 10.875 µs (ED060KC1 mode-3
+table). The buffer's supply current is amplitude-modulated at exactly that rate (362 active
+SDCK then blanking), so there is real energy at 92 kHz and its harmonics; 184 kHz sits directly
+beside the resonance. A Q≈5 peak at 150 kHz would **amplify** ripple at the one frequency the
+panel's own scanning generates — the opposite of the bead's purpose.
+
+The 0 Ω already delivers the benefit that matters: two separate nets joined at a single
+deliberate star point, so the quiet panel rail can be routed away from the pulsed buffer rail.
+The HF isolation a bead would add is largely already provided by 1.4 µF sitting directly on
+U3's four VCC pins.
+
+> If isolation is ever wanted, **damp it**: target Q≈1, which needs `R = sqrt(L/C) ~ 0.75 ohm`
+> — a bead with ~0.5–1 Ω DCR, or a low-DCR bead plus a series R. At 10 mA that costs 7.5 mV.
+> **A bare low-DCR bead is the one thing not to fit.**
+
+**2. Transistor-pair ideal-diode block (as on the Waveshare P4) — NOT adopted.** That circuit
+(`MMDT3906DW` dual PNP sensing across an `AO3401`) is anti-backfeed OR-ing, needed because that
+board accepts power from *either* USB-C or the 5 V header pins. scratch-001 has a single
+source: Pi 1/2/4/17 are NC by design ("self-powered — do not back-feed"), so there is nothing
+to OR against. `Q5` already provides the function this board does need — soft-start inrush
+limiting. Revisit only if host 5 V is ever accepted as an alternative supply, which would be a
+deliberate change to `HOST_HEADER.md` §2.
+
+**3. VBUS fuse — ADOPTED, pending part selection.** Nothing currently limits fault current
+between the USB-C connector and the board; a source may present 3 A.
+
+**Sizing correction:** an earlier estimate of ~1.4 A came from the panel's 5200 mW worst case.
+That is not reachable — **the PMIC's own LDOs current-limit at 120 mA each** (`ILIMIT` = 120 mA,
+against the panel's 166/160 mA appetite). Real ceiling:
+
+```
+VPOS 120 mA + VNEG 120 mA @ 15 V  = 3.6 W
+VDDH 2.5 mA @25 V, VEE 12 mA @20 V, 3V3 + 1V8 rails ~30 mA
+total out ~4 W  ->  at 5 V, ~80% efficiency  ~= 1.0 A     (typical < 200 mA)
+```
+
+**Specification:** PTC resettable, **I_hold 1.5 A @ 25 °C** (50 % margin over the 1.0 A
+ceiling, trips ~3 A), V_max ≥ 6 V, R_initial ≤ 100 mΩ, **1206**. Stock KiCad parts suffice —
+`Device:Polyfuse` + `Fuse:Fuse_1206_3216Metric`; no project library entry needed, per
+`CLAUDE.md`'s stock-parts convention. Place **at the connector, ahead of `C32` and `Q5`**, so it
+protects the inrush cap and the FET.
+
+**Caveats recorded:** PTC hold current derates substantially with temperature (a 1.5 A part may
+hold only ~1.1 A at 60 °C — check the curve if this ends up enclosed). A PTC needs roughly 2×
+hold to trip, so against a 3 A-capable source the protection window is narrow: this guards a
+gross short, not a slow overload. It also does **not** protect the most likely faults — a short
+on `VDDH` or `VEE` is limited by the charge pumps long before 1.5 A appears at VBUS.
+
+**MPN deliberately not specified.** Following the `SN74AVC1G125` episode, no part number is
+recorded here that has not been confirmed against live vendor stock. Select from LCSC by the
+parameters above (`Littelfuse 1206L`, `Bourns MF-MSMF`, `Bel 0ZCJ` are the families to search)
+and record the chosen MPN when ordering.
+
+---
+
+## 2026-07-30 — VBUS fuse part selected: Littelfuse `1206L150TH`
+
+`F1` is fitted in the schematic. The part is confirmed against the Littelfuse 1206L
+datasheet table (not inferred, not a catalogue guess):
+
+| Parameter | Value | Against spec |
+|---|---|---|
+| I_hold | **1.50 A** | as specified |
+| I_trip | **3.00 A** | 2× hold |
+| **V_max** | **8 Vdc** | spec was ≥ 6 V — **52 % headroom** over 5.25 V VBUS |
+| I_max | 100 A | interrupt rating, ample |
+| R_min | 0.040 Ω | spec was ≤ 0.100 Ω |
+| R_1max | 0.120 Ω | post-trip aged |
+| Max time to trip | 0.30 s @ 8.00 A | — |
+| Pd typ | 0.8 W | — |
+| Package | 1206 | as specified |
+| Agency | UL + CSA | — |
+
+**Why the `TH` suffix matters.** Within the same table the `TH` parts (`075TH` / `110TH` /
+`150TH`) are rated **8 Vdc**, while the plain higher-current parts (`1206L175`, `1206L200`)
+are only **6 Vdc**. Had we sized purely on hold current and reached for the 1.75 A part we
+would have landed on a 6 V device — ~14 % headroom over USB VBUS at 5.25 V. The `TH`
+construction is the reason this selection has real margin. **Do not substitute a non-`TH`
+1206L part.**
+
+### Two consequences to carry forward — both inherent to PTCs, neither disqualifying
+
+**1. Aged series resistance.** `R_1max` is 3× `R_min`: a PTC's resistance rises permanently
+after each trip event. Worst case at the ~1.0 A ceiling:
+
+```
+fuse aged   0.120 Ω × 1.0 A = 120 mV
+Q5 AO3401A  ~0.050 Ω × 1.0 A =  50 mV
+                              -------
+VBUS_SW ≈ 5.00 − 0.170       = 4.83 V     PMIC VIN range 3–6 V  → OK
+```
+
+At the typical ~200 mA draw the fuse contributes 8 mV (new) to 24 mV (aged) — invisible.
+The point is that **`F1` becomes the dominant input series resistance once it has tripped**,
+so a board that has been shorted a few times will measure slightly low on VBUS_SW. That is
+expected behaviour, not a fault. Measure `VBUS_SW` before concluding anything about the LDO.
+
+**2. Trip speed.** 0.30 s at 8 A is the *fast* end of the curve. Against a 3 A-limited USB
+source the fuse sits **exactly at `I_trip`**, where time-to-trip is unbounded — plausibly
+tens of seconds. This restates the caveat already logged when the fuse was specified: `F1`
+protects against **sustained overcurrent and gross shorts on a seconds timescale**. It is
+not a fast-blow substitute and will not protect a semiconductor from a fault it cannot
+survive for a second. Its job is to stop a fault from becoming a fire or a dead host port,
+and it does that.
+
+### Open
+
+- The datasheet table carries footnote **¹** on `1206L150TH` (and on several other rows).
+  The footnote text was not captured. **Read it before ordering** — that marker typically
+  flags a construction, marking, or availability note.
+- Derating curve vs. ambient not yet reviewed. At 1.5 A hold against a ~1.0 A real ceiling
+  there is margin, but the hold current falls with temperature and this board sits next to
+  a PMIC dissipating into the same copper.
+
+### Layout note
+
+`F1` goes in the VBUS path **at the connector, ahead of `C32` and `Q5`** — in series, not
+beside the bulk cap. A fuse downstream of the bulk capacitance does not protect the
+connector, and a fuse bypassed by a cap does not protect anything.
+
+---
+
+## 2026-07-30 — J6 host header: vertical THT pins, hand-soldered
+
+**Decision: vertical through-hole female pins, hand-soldered.** This closes the open
+assembly question; `_Vertical_SMD` and any right-angle variant are rejected.
+
+The footprint already fitted — `Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical`
+— is exactly this, so **no footprint change was needed**. Only the MPN was added.
+
+| | |
+|---|---|
+| MPN | **`PPPC202LFBN-RC`** (Sullins Connector Solutions) |
+| LCSC | **C3322233** — Extended, *not* Basic |
+| Positions / rows / pitch | 40 / 2 / 2.54 mm, row spacing 2.54 mm |
+| **Insulator height** | **8.51 mm** |
+| Contacts | phosphor bronze, **gold** plated, female socket |
+| Ratings | 3 A, 250 V, −40 to +105 °C, UL94 V-0 |
+| Assembly | **hand-solder — exclude from JLCPCB assembly** |
+
+**Why `PPPC` and not `PPTC`.** Sullins `PPTC202LFBN-RC` is mechanically identical (same
+8.51 mm insulator, same 40-pos 2-row 2.54 mm body, same 3 A / 250 V) and differs only in
+plating — tin rather than gold — and it is **not LCSC-stocked**. `PPPC` was chosen because
+gold contacts suit a coupon board that will be mated and unmated repeatedly during bring-up,
+and because it clears an `LCSC Part#` that `PPTC` would have left TBD. Either part fits the
+footprint; if `PPPC` goes out of stock, `PPTC202LFBN-RC` is a drop-in.
+
+### Standoff height falls out of the 8.51 mm
+
+```
+host PCB top surface
+  + 2.54 mm   host 2x20 male header insulator
+  + 8.51 mm   J6 socket body — bottoms out on that insulator
+  ----------
+   11.05 mm   underside of scratch-001
+```
+
+**→ 11 mm standoffs**, which is the de-facto Raspberry Pi HAT figure, arrived at here from
+the actual part rather than from convention. **Caliper the Waveshare board's header before
+ordering standoffs.** The 2.54 mm term assumes a standard male-header insulator, and
+Waveshare does not claim HAT compatibility — the same caveat that already applies to the
+board outline (`PIHAT_LAYOUT_BRIEF.md`).
+
+### ⚠ Layout trap — J6 goes on the BACK layer, and that mirrors pin 1
+
+The socket body hangs **below** the board and mates downward onto the host; the pins pass up
+through the holes and are soldered on the top side. The footprint therefore belongs on
+**`B.Cu`**.
+
+Flipping a 2×20 footprint to the back layer **mirrors its pad numbering left-to-right**. A
+placement that looks correct in KiCad's default top-down view will be reversed in reality —
+pin 1 and pin 2 swap columns, and the whole header reverses end for end. This silently
+destroys the entire `J6_WIRING.md` mapping while ERC and DRC both stay clean, because
+connectivity is unaffected: only physical position is wrong.
+
+**Verify in the 3D viewer, or with *View → Flip board view*, that J6 pin 1 lands over host
+pin 1.** Do not verify this from the top-view render — this is the same class of error as
+hard rule 1 (never infer connectivity from a PDF render): the convenient view is the one
+that lies. The numbering in `J6_WIRING.md` is host-pin numbering and remains correct; this
+concerns only the footprint's physical orientation on the board.
+
+---
+
+## 2026-07-30 — Phase 0 (board setup) closed
+
+Outline, holes, stackup, rules and board/schematic sync all verified from the raw
+`.kicad_pcb`. Two blockers were found and cleared.
+
+| Check | Result |
+|---|---|
+| Board outline | single `gr_rect`, **65.000 × 56.000 mm** |
+| Mounting holes | 4 × `MountingHole_2.7mm_M2.5` **NPTH**, **58.000 × 49.000 mm**, 3.5 mm inset |
+| Stackup | 4 copper layers, ~1.606 mm — JLCPCB standard 4-layer |
+| Constraints | clearance 0.15 · track 0.15 · annular 0.13 · hole 0.3 · hole-to-hole 0.5 |
+| `HV` netclass | 0.6 mm / 0.3 mm, patterned on `VDDH` `VEE` `VPOS` `VNEG` `VB` `VN` |
+| Drills | 0.3 / 0.4 / 1.0 / 2.7 mm — none below minimum |
+| Thermal vias | `U1` pad 49 ×17, `U2`/`U5` pad 7 ×3 — library fix propagated, no empty-numbered pads |
+| Board ≡ schematic | **103 footprints = 99 parts + 4 holes**, no duplicates, no orphans |
+
+### Blocker 1 — three orphan footprints (fixed)
+
+`F1` had been added to the schematic without a re-sync, and three footprints existed on the
+board with **no `(path …)` entry at all** — linked to no schematic symbol:
+
+| Ref | Value | Position | Origin |
+|---|---|---|---|
+| `U3` | `SN74AVC16244` | (79.5658, 115.3548) | the AVC part deleted during buffer consolidation |
+| `R1` | 10K0 | (49.2458, 78.3598) | stale |
+| `R47` | 33R0 | (61.2758, 83.3798) | duplicate of the linked `R47` |
+
+Stripped directly from the `.kicad_pcb` after confirming none of their UUIDs was referenced
+anywhere outside its own block, and that the board carried **0 track segments and 0 vias** so
+nothing could dangle. Backup: `scratch-001.kicad_pcb.bak-orphans`.
+
+**Method note — how the first sweep missed two of them.** The initial check keyed board
+footprints into a dict by refdes, so the stale `U3` and the duplicate `R47` were silently
+overwritten by their legitimate twins and only `R1` surfaced. **Compare by the footprint's
+`(path …)` UUID against the schematic symbol UUIDs, not by refdes.** Refdes is not unique on a
+board and a dict keyed on it hides exactly the duplicates worth finding. This is the same
+failure mode as hard rule 1: the convenient representation discards the discriminating
+information.
+
+### Blocker 2 — plated mounting holes with no net (fixed)
+
+The holes were first swapped to `MountingHole_2.7mm_M2.5_Pad`, leaving four isolated 2.7 mm
+copper annuli with `net=NONE` on a board carrying +25 V and −20 V rails. Resolved by moving to
+the **NPTH `MountingHole_2.7mm_M2.5`** — no copper, no net, no exposure. Metal standoffs no
+longer bond the HAT ground to the host's; if that return path is wanted later it should be
+added as `MountingHole_Pad` symbols **in the schematic** tied to `GND`, so the net survives
+future syncs, rather than as a hand-assigned net on a symbol-less footprint.
+
+⚠ **Do not use "Delete footprints with no symbols" on this board.** NPTH mounting holes have
+no schematic symbol, so that option removes them along with any genuine orphans. Lock the four
+holes first, or delete orphans explicitly.
+
+---
+
+## 2026-07-30 — Mounting holes moved into the schematic; pre-Phase-1 review
+
+`H1`–`H4` (`Mechanical:MountingHole`) added to the root sheet and assigned
+`MountingHole:MountingHole_2.7mm_M2.5`. Board footprints renamed `REF**` → `H1`–`H4` by
+position (bottom-left → top-right).
+
+**Every footprint on the board now has a schematic path.** That was not previously true, and it
+is what makes the update loop safe: `Delete footprints with no symbols` has nothing to catch,
+and the locks are belt-and-braces rather than the only thing protecting the placement.
+
+### The duplicate-hole recovery
+
+Running `F8` without **"Re-link footprints to schematic symbols based on their reference
+designators"** produced **8 holes** — KiCad matched on UUID path (which the old footprints
+lacked) rather than refdes, so it added four new ones and left the four positioned originals
+as extras.
+
+Repaired by keeping the **new** footprints — they carry the schematic paths — moving them onto
+the originals' coordinates, locking them, and deleting the four unlinked originals. Result:
+correct placement *and* real linkage, which the originals never had. Backup
+`scratch-001.kicad_pcb.bak-8holes`.
+
+**The lesson is about matching keys, not about the checkbox.** Refdes is not a unique key on a
+board and is not what KiCad syncs on; the `(path …)` UUID is. Any board/schematic comparison
+must key on path.
+
+### Pre-Phase-1 review — clean
+
+128 nets · `J2` 34/34 · `U1` **49/49** (48 pins + EPAD) · `J6` 40/40 · `J5` 32/32 · `J3` 8/8 ·
+`U3` 48/48 · 15 `EPD-*` chains complete · 103/103 footprints resolve · outline 65.000 × 56.000 ·
+holes 58.000 × 49.000 locked.
+
+**`U1` EPAD (pin 49) and PBKG (pin 23) both verified on `VN`, not `GND`.** Re-verify after any
+ground-pour work: a pour touching either is silent in ERC and destroys the part.
+
+`PWR_FLAG` now on `VB` and `VN`, so the `CLAUDE.md` rule (`VIN`/`VB`/`VN`/`GND`) is satisfied —
+`VIN` via `VBUS_SW`, which feeds `U1`'s VIN pins.
+
+### Correction to an earlier finding in this review
+
+The review initially reported `H1`–`H4` as missing from the BOM. **That was wrong.** KiCad 10
+writes the flag as `(in_bom no)`; the check looked for `exclude_from_bom`, found it absent, and
+inferred inclusion. All four carry `in_bom no` and are correctly excluded — a mounting hole is
+not a purchasable part. They also carry `in_pos_files yes`, so they still reach the position
+file. The 99-part BOM was correct throughout.
+
+What *was* genuinely missing is the **fastener hardware** — 4 × 11 mm M2.5 standoffs and
+8 × M2.5 screws — which no file recorded. Now tracked in `STATUS.md`.
+
+---
+
+## 2026-07-31 — Selectable EPD logic rail (`J4`); the 1.8 V hard-commit is superseded
+
+`J4` (3-pin header) selects the EPD logic voltage, so one board can drive either panel family:
+**`3V3` = ED060XC3**, **`1V8` = ED060KC1**. This reverses the 2026-07-29 decision to
+hard-commit to 1.8 V, and revives `+3V3_BUFF`, which that entry had retired.
+
+```
++3V3_EPD ─R53 0R0─ +3V3_BUFF ─ J4.1 ┐
+                                      ├ shunt ─ J4.2 ─R54 0R0─ VDD_BUFF ─┬─ J2.6 panel VDD
++1V8_EPD ─R52 0R0─ +1V8_BUFF ─ J4.3 ┘                                    ├─ U3 VCC ×4
+                                                                          └─ 4×100n + 1u
+```
+
+`J4` footprint: `Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical`.
+
+### The first cut was wrong, and wrong in a way nothing would have caught
+
+The initial version left `J2.6` (panel `VDD`) hard-wired to `+1V8_EPD` while making only the
+buffer rail selectable. That broke the invariant recorded in `CLAUDE.md` — *"one supply split
+at a single point so buffer output levels and the panel's input thresholds track
+structurally"* — and produced two independent faults:
+
+1. **Steady-state absolute-max violation.** In the 3.3 V position the buffers drive 3.3 V into
+   a panel running `VDD` = 1.8 V, absolute max **2.1 V**. Through the 33 Ω series resistors
+   that is ~24–36 mA per line, continuous, on 15 lines. Not a transient.
+2. **A guaranteed back-powering window.** `+3V3_EPD` is *U5's input*, so it is necessarily up
+   before `+1V8_EPD` — LDO physics, not a race. Buffers fully powered at 3.3 V with panel
+   `VDD` at 0 V; every line driven high forward-biases the panel's input clamp into a dead
+   rail at `(3.3 − 0.7)/33 ≈ 79 mA` per line. **All four `~{OE}` pins on `U3` are strapped to
+   GND**, so the outputs are permanently enabled and cannot be held Hi-Z through that window.
+   There was no firmware mitigation available.
+
+**Both vanished with one wire: `J2.6` moved from `+1V8_EPD` to `VDD_BUFF`.** Panel `VDD` and
+buffer `VCC` became one physical node again, so they cannot differ in level and cannot skew in
+time, in either jumper position. The invariant was not a style preference — it was the thing
+doing the safety work, and it generalises cleanly from "one supply split at `R52`" to "one
+*selected* supply split at `R54`".
+
+**ERC passes in both the broken and the fixed version.** Neither fault is a connectivity error;
+both are level and ordering errors between nets that are legitimately connected. This is the
+same class as the `EPAD`-on-`VN` trap — the checks that run are not the checks that matter.
+
+### Decoupling
+
+`C23`/`C25`/`C26`/`C27` (100 n) sit at `U3`'s four `VCC` pins and `C29` (1 µF) provides bulk —
+**all on `VDD_BUFF`, the load side of the jumper**. This matters: 15 lines switching
+simultaneously at 40 MHz must not draw their transient through a 0.1" header contact worth
+several nH. `C28` was removed as redundant once `C29` moved across.
+
+### Two residual hazards — accepted, not fixed
+
+**Mis-setting `J4` destroys the panel.** 3.3 V position with a KC1 fitted puts 3.3 V on a
+2.1 V-max rail. Inherent to the feature; no check catches it. Requires silkscreen at the header
+(`1V8 = KC1 · 3V3 = XC3`) and "set jumper before fitting panel" in the bring-up procedure.
+
+**`J4` can bridge both rails.** Two shunts short `+3V3_EPD` to `+1V8_EPD` through `R53`+`R52`
+(both `0R0`), no current limit, ~3.3 V onto the panel and U5's output back-driven. **`R54` does
+not help** — it is on the `J4.2` branch, outside the fault loop. Series resistance cannot fix
+it either: `R52`/`R53` carry the full panel+buffer supply and the droop budget from U5's 1.8 V
+to the panel's 1.7 V minimum is only ~60 mV, capping them near 1 Ω — useless against a 1.5 V
+differential. The alternative considered and rejected was a build-time select (fit `R52` *or*
+`R53`, delete `J4`), which is unbridgeable but loses the bench flexibility that motivated the
+change. Mitigation is procedural: **one shunt only**, silkscreened.
+
+### State
+
+132 nets · 106 schematic symbols · all footprints resolve. **Board is out of sync** — `J4` and
+`R54` not yet placed, stale `C28` still on it. Run `F8`; re-link is not needed, every existing
+footprint is path-linked.
+
+---
+
+## 2026-07-31 — `VDD_BUFF`: the `3V3` position sits behind a 10 Ω switch
+
+Follow-on finding to the `J4` work above. `U1` pin 46 is **`V3P3`, a power_out**, and it is
+`+3V3_EPD`. `CLAUDE.md` has always recorded that **`V3P3` is a 10 Ω switch, not a regulator** —
+that fact was previously inert and is now load-bearing.
+
+| Position | `+3V3_EPD` feeds | Effect of the 10 Ω |
+|---|---|---|
+| `1V8` | U5's **input** | regulated away by U5 — panel `VDD` clean |
+| `3V3` | `VDD_BUFF` **directly** | lands on panel `VDD` and buffer `VCC` |
+
+```
+panel ~8 mA + buffer 20–40 mA ≈ 30–50 mA × 10 Ω = 300–500 mV
+VDD_BUFF ≈ 2.8–3.0 V in the 3V3 position
+```
+
+The absolute figure is not the worst part. **The sag is correlated with bus activity**, so the
+logic rail moves with data pattern — the failure profile that presents as "works with test
+pattern A, fails with pattern B". `C29` (1 µF) supplies the switching edge; it does nothing for
+sustained draw.
+
+**Not yet decided.** Options, cheapest first:
+
+1. **Measure `VDD_BUFF` under worst-case pattern at bring-up.** The buffer's real dynamic draw
+   is an estimate here; it may be small enough that this never matters. Do this before spending.
+2. **Move `R53` from `+3V3_EPD` to `+3V3`** (U2's LDO output, upstream of the switch). Removes
+   the 10 Ω. VDD-before-HV is also arguably better EPD sequencing. **Cost: the PMIC can no
+   longer gate panel `VDD`** — it becomes always-on whenever USB is present.
+3. More bulk on `VDD_BUFF` — transient only. Not a fix for a DC drop; do not rely on it.
+
+---
+
+## 2026-07-31 — Findings: powering from the host header vs USB-C (exploration, not adopted)
+
+`PIHAT_LAYOUT_BRIEF.md` §6 already sets the policy: scratch-001 is self-powered, host `3V3`/`5V`
+stay unconnected, and *"if host-powered operation is ever wanted, add it as an explicitly
+jumpered option, never a default."* These findings do not change that; they cost it out.
+
+Current state: `J6` pins **1, 2, 4, 17 are N/C**.
+
+### One fact simplifies the whole problem
+
+**`J1` is power-only** (`USB_C_Receptacle_PowerOnly_24P`). There is no data role, therefore no
+scenario needs both sources connected at once. **Jumper select is sufficient; diode-OR-ing and
+ideal-diode controllers are over-engineering for this board.**
+
+### The hazard if you don't select
+
+Two 5 V sources in parallel: the higher back-drives the lower. Risks are back-feeding the
+Waveshare's 5 V regulator (reverse tolerance unknown), back-feeding a host PC's USB port, and
+circulating current between supplies with different setpoints.
+
+### Injection point — this is the part that is easy to get wrong
+
+Front end is `VBUS` → `F1` (1.5 A PTC) → `VBUS_IN` → `Q5` (soft-start) → `VBUS_SW`.
+
+| Inject at | Fused | Soft-started | Verdict |
+|---|---|---|---|
+| **`VBUS`** | yes | yes | **correct** |
+| `VBUS_IN` | no | yes | unfused path from the host |
+| `VBUS_SW` | no | no | worst |
+
+**Inject at `VBUS`, ahead of `F1`**, so the header path inherits both protections.
+
+### Not concerns
+
+- **Current.** Board ceiling ~1.0 A over two 5 V pins = 0.5 A each; a 0.1" contact handles it.
+- **Ground.** Already common and solid across all eight `J6` GND pins.
+
+### The gating unknown
+
+**How much the Waveshare board can source on 5 V, after its own draw, is not established in any
+document we hold.** That number decides whether this is viable at all and should be confirmed
+before any design effort. Do not assume a 3 A USB-C input to the host implies 3 A available at
+its header.
+
+### Known trap, already documented
+
+Pi 2/4 = 5 V but **Waveshare P6 1/3 = 5 V** (`HOST_HEADER.md` §0). Wiring from Waveshare
+numbering into a Pi-numbered footprint puts 5 V onto signal pins. Wire from **Pi numbering only**.
+---
+
+## 2026-07-31 — Implemented: `J4` EPD logic selector + `J7` input-source selector (as-built)
+
+Both features are now in the schematic, placed and wired by hand in the GUI. Verified by
+re-deriving the netlist from raw `.kicad_sch` geometry (union-find over pin coordinates, wire
+segments and power-symbol positions). **131 nets** once `Q5` is corrected — see the open item
+below; **134** in the current intermediate state because `Q5`'s three pins are orphaned.
+
+This entry supersedes the 2026-07-31 *"powering from the host header vs USB-C (exploration, not
+adopted)"* entry above: the option **is now adopted**, built exactly at the injection point that
+entry recommended.
+
+### `J4` — selectable EPD logic rail (confirms the as-built description in `CLAUDE.md`)
+
+```
++3V3_EPD (U1.46 V3P3, U5.6 IN, U5.4 EN, C34, C35) ─ R53 0R0 ─ +3V3_BUFF ─ J4.1
+U5 TPS7A2618 OUT ─ +1V8_EPD (C30, C33) ─────────── R52 0R0 ─ +1V8_BUFF ─ J4.3
+                                                             J4.2 ─ VDD_BUFF
+VDD_BUFF (12 pins) = J2.6 panel VDD + U3 VCC x4 (7/18/31/42)
+                   + C23 C25 C26 C27 C29 + #FLG018
+```
+
+The `CLAUDE.md` invariant — panel `VDD` and buffer `VCC` are **physically one node** — is
+verified true in the netlist, not merely intended.
+
+**Correction to `CLAUDE.md`:** that file documents `J4.2 -> R54 0R0 -> VDD_BUFF`. As built,
+**`J4.2` connects to `VDD_BUFF` directly, with no series part.** `R54` has been repurposed to
+**1K5** (`RC0603FR-071K5L`) feeding **`D2`** (`19-217/R6C-AL1M2VY/3T`), a ~2 mA power-on LED on
+`VBUS`. Every sentence in `CLAUDE.md` reasoning about "`R54` sits on the `J4.2` branch and is not
+in that loop" is therefore void. The two-shunt hazard it describes is unchanged and still real;
+only the claim about `R54` mitigating anything was already false and is now doubly so.
+
+### Bug found and fixed: local labels are sheet-scoped
+
+The first implementation wired three of `U3`'s four `VCC` pins (7, 18, 31) to plain **`label`**
+elements named `VDD_BUFF` at `(215.9, 102.87 / 105.41 / 107.95)` on the power sheet. Everywhere
+else `VDD_BUFF` is an `Inkwell Power:VDD_BUFF` **power symbol**, which is global. A local label
+does **not** join a global net of the same name, so the result was two distinct nets:
+
+| net | contents |
+|---|---|
+| `VDD_BUFF` (global) | `J2.6`, `U3.42`, `C27`, `C29`, `J4.2`, `#FLG018` |
+| `/power/VDD_BUFF` (island) | `U3.7`, `U3.18`, `U3.31`, `C23`, `C25`, `C26` — no supply, no flag |
+
+Three `VCC` pins and three of the five decoupling caps floated. The stated invariant held for
+**one pin of four**. Fixed by replacing the three local labels with power symbols; `power.kicad_sch`
+now contains zero local labels.
+
+**Lesson, and it generalises:** the identity that makes this design safe is a *net identity*, and
+net identity is decided by label scope, not by spelling. Two things named `VDD_BUFF` are not one
+node. ERC does catch this specific case (`power_in` with no driver), but only because the pins
+were power pins — the same mistake on a signal net is silent.
+
+**Latent instance of the same risk:** `pmic.kicad_sch` uses local labels for **`VB`** and **`VN`**.
+Currently safe — both are PMIC-internal, confined to that sheet, and carry PWR_FLAGs. Convert them
+to power symbols before anything on another sheet ever references them.
+
+### `J7` — selectable input power (USB-C or host header 5 V)
+
+```
+J1 USB-C (A4/A9/B4/B9) -> VBUS_USB  -> J7.1
+J6.2 + J6.4 (Pi 5V)    -> VBUS_HOST -> J7.3
+                          J7.2 -> VBUS_IN -> F1 -> Q5 -> VBUS -> U2.IN/EN, U1.VIN/VIN_P, L1, bulk
+```
+
+Built as the earlier exploration prescribed: **jumper select, injected ahead of `F1`.** Both
+sources therefore inherit the fuse and the soft start, and `F1` additionally protects the *host's*
+5 V rail from a scratch-001 fault. A 3-pin header makes the sources mutually exclusive by
+construction, which is what satisfies the `J6_WIRING.md` no-back-feed rule — `VBUS_HOST` is
+open-circuit, not merely undriven, whenever USB is selected. `J6` pins 2 and 4 are no longer N/C.
+
+⚠ **`J7` inherits `J4`'s two-shunt hazard, and it is worse.** Two shunts fitted tie `VBUS_USB`
+directly to `VBUS_HOST` — USB-C source hard-wired to the host's 5 V rail. **`F1` hangs off the
+centre pin and is not in that path**, so unlike a normal fault it is completely unprotected.
+Procedural mitigation only: one shunt, silkscreened at the header, same as `J4`.
+
+**The gating unknown from the exploration entry is still open and still gating:** how much 5 V the
+Waveshare board can source after its own draw is not established in any document we hold. The
+hardware option now exists; whether it is usable is unmeasured.
+
+### `Q5` orientation — the decision, and why geometry could not make it
+
+`Q5` (AO3401A) was found floating: at `(127, 39.37)` rot **270** / mirror x, all three pins landed
+on empty space while the wire stubs sat intact at `(121.92, 36.83)`, `(132.08, 36.83)` and
+`(127, 44.45)`. The board had **no power path at all** — `F1.2` and `VBUS` were separate nets.
+
+**Two orientations connect equally well, and they are different circuits:**
+
+| orientation | pins on stubs | `S` on | circuit |
+|---|---|---|---|
+| rot 270 / mirror x | 0/3 | — | broken (found state) |
+| **rot 90 / mirror x** | 3/3 | F1 side | **soft-start / inrush limiting** |
+| rot 90 / no mirror | 3/3 | VBUS side | reverse-polarity blocking |
+
+Geometry alone cannot choose — both land all three pins exactly. What decides it is the
+**capacitance split**:
+
+| | |
+|---|---|
+| upstream of `Q5` (`C32`) | **1.0 uF** |
+| downstream on `VBUS` (`C4`+`C16`+`C19`+`C22`+`C24`+`C31`) | **34.9 uF** nominal |
+
+With `S` on the fuse side the body diode (anode `D`, cathode `S`) is reverse-biased while the load
+is discharged, so nothing reaches `VBUS` until the FET enhances; `C31` 100 n acts as a
+gate-to-**drain** Miller cap giving a controlled dV/dt of roughly 11 ms; and only `C32`'s 1 uF sits
+across VBUS at attach. That satisfies the standing **VBUS inrush cap <= 10 uF at the connector**
+rule.
+
+With `D` on the fuse side the body diode forward-biases the instant you plug in and pre-charges all
+34.9 uF (~28 uF after DC-bias derating, still ~3x the limit) through the diode; `R50`/`R51`/`C31`
+degrade into a ~0.9 ms turn-on delay that limits nothing. That orientation buys reverse-polarity
+blocking instead — real, but reverse polarity is a one-time assembly error catchable at bring-up,
+whereas the inrush violation occurs on every single hot-plug.
+
+**Decision: `S` on the fuse side (rot 90 / mirror x). Inrush limiting is kept; reverse-polarity
+blocking is not bought.** Having both from one FET is not possible in this topology; it would need
+back-to-back FETs or an eFuse/ideal-diode controller, which is out of scope for a coupon board.
+Gate network is correct as drawn: `R50` 100K, `R51` 10K, Vgs ~ -4.5 V, well within the AO3401A's
++/-12 V and comfortably past its ~-0.9 V threshold.
+
+**Why ERC does not catch a broken `Q5`.** `VBUS` carries `#FLG012` and the `F1.2` node carries
+`#FLG019`. Both flags are *legitimate* — a net fed only through a FET has no `power_out` pin and
+genuinely needs one. But their combined effect is that the "power input not driven" check passes on
+**both sides of the gap**. ERC reports three unconnected pins on `Q5` and nothing whatsoever
+indicating the board is unpowered. **A PWR_FLAG asserts a fact about intent; it cannot be evidence
+about connectivity, and on a series-pass element it will hide exactly the break it looks like it
+would catch.**
+
+The reviewer's check that did settle it was the **body diode** — it encodes current-flow intent,
+which pin geometry does not. Worth carrying forward: for any series-pass device, orientation is a
+question about intent, and only an intent-bearing feature can answer it.
+
+### Netlist-extraction traps (tooling, for whoever rebuilds it)
+
+Two bugs surfaced in the extractor during this review, both of which produce confidently wrong
+answers rather than errors:
+
+1. **`PWR_FLAG` must be treated as a pin, not as a net name.** Keying nets on a power symbol's
+   `Value` merges every `PWR_FLAG` instance into one net, shorting `GND` + `VBUS` + `VB` + `VN` +
+   `VDDH` + `VEE` + `VDD_BUFF` into a single 161-pin mega-net. It looks like a catastrophic layout
+   error and is entirely an artefact.
+2. **Local `label` elements must be scoped per sheet**, or a `/power/VDD_BUFF` island silently
+   merges with the global `VDD_BUFF` — masking precisely the defect recorded above.
+
+Symbol pin transform, for reference — mirror first, then rotate, then translate with Y inverted:
+`(px + lx*cos(t) - ly*sin(t),  py - (lx*sin(t) + ly*cos(t)))`, plus a point-on-segment test so
+mid-wire labels attach.
+
+---
+
+## 2026-07-31 — Board outline adopts the HAT+ envelope (Fig 3), without the cut-outs
+
+Outline changed from a square 65.0 × 56.0 rectangle to the **Raspberry Pi HAT+ envelope**:
+**65.0 × 56.5 mm with R3.0 corners**, per RP-008281 §7.1 Fig 3 (M.2 HAT+ M Key), reproduced in
+`hat-outlines/`.
+
+**Envelope only — the notch and cut-out were deliberately not taken.** Fig 3's left notch
+(y 21.0–39.0, depth 5.0) and bottom-right cut-out (x 47.5–57.5, y ≤ 16.5) exist to clear that
+product's M.2 socket and host hardware. On scratch-001 they would delete ~255 mm² (~7 %) of a
+board already carrying 103 footprints, for no functional benefit. The envelope gives HAT+
+mechanical compatibility and the rounded profile; the cut-outs give away area.
+
+**The 0.5 mm went on the top edge, so nothing moved.** The HAT+ spec anchors the mounting holes
+to the bottom-left, giving an asymmetric 3.5 mm bottom / 4.0 mm top margin. Holes remain at
+(3.5, 3.5), (61.5, 3.5), (3.5, 52.5), (61.5, 52.5), 58 × 49 spacing, still locked.
+
+Implementation: `gr_rect` replaced by 4 `gr_line` + 4 `gr_arc`, all `(locked yes)`. Verified
+closed — every endpoint shared by exactly two segments — and all four arcs measure R = 3.000.
+Backup `scratch-001.kicad_pcb.bak-outline`.
+
+**Naming note: "M2" here is M.2, the card form factor — not an M2 screw.** Fig 3's holes are
+⌀2.75 NPTH, which is M2.5 clearance, the same size already fitted. Adopting Fig 3 changed the
+silhouette, not the fastener.
+
+⌀2.70 vs the spec's ⌀2.75 is left as-is: both are valid M2.5 clearance (ISO 273 close vs normal
+fit) and the 0.05 mm difference sits inside fab tolerance. Changing it would mean a new
+footprint, four schematic field edits and a board re-sync for no mechanical gain.
+
+### The useful find was in the README, not the outline
+
+`hat-outlines/README.md` documents that Fig 3's **`29` dimension runs from the mounting hole,
+not the board edge** — its extension lines span x = 3.5 to x = 32.5. So the 40-way header
+centre is **x = 32.5**, centred on the 65 mm board. **Reading 29 from the left edge puts the
+header 3.5 mm too far left**, which would be discovered only when the board would not mate.
+
+For `J6` (2×20, 0.1"):
+
+```
+pin 1 x = 32.5 − (19 × 2.54)/2 = 8.37 mm from the left board edge
+rows    y = 51.23 and 53.77    (52.5 ± 1.27)
+```
+
+**Which row carries pin 1 is still not established** — the README is explicit that only the
+header *body* is drawn and the pin grid is not asserted. The `B.Cu` mirror check from the Phase
+1 walkthrough still applies; this fixes X and leaves the row assignment to be confirmed
+physically.
+
+Caveat on provenance: the figures are raster images in the PDF, so the geometry was measured
+from pixels (±0.1 mm) and the radii were fitted rather than labelled. Adequate for a coupon;
+confirm against a real HAT before trusting it for a production fit.
+
+---
+
+## 2026-07-31 — Board moved to a round page origin
+
+The board was sitting at page (111.0608, 74.4748), so every coordinate carried four junk
+decimals that had nothing to do with the geometry — which is entirely round (65, 56.5, 58, 49,
+3.5, 32.5). Translated by **dx −11.0608, dy +25.5252** so the outline now spans
+**X 100.0 … 165.0, Y 100.0 … 156.5**.
+
+This matches `hat-outlines/`, which places its board top-left at page (100, 100) — so
+scratch-001 and the HAT+ reference outlines now share a page frame and can be overlaid.
+
+```
+board-x = X − 100          board-y = 156.5 − Y
+```
+
+| | |
+|---|---|
+| Outline | X 100.0…165.0, Y 100.0…156.5 |
+| Holes | (103.5, 153) (161.5, 153) (103.5, 104) (161.5, 104) |
+| grid_origin / aux_axis_origin | (100, 156.5) — board bottom-left |
+| `J6` pin-field centre | (132.50, 104.00) |
+
+**Why a translation rather than KiCad's relative coordinates.** The grid origin was already at
+the board corner and `Space` sets a local origin, but **Footprint Properties always displays
+absolute page coordinates** — which is the one place values actually get typed. Relative
+readout does not reach it.
+
+Safe because nothing was routed: 0 tracks, 0 vias, 0 zones. 130 edits — 108 footprint origins,
+20 graphic points, 2 origin markers. **Pad-local coordinates were deliberately not touched**;
+only each footprint's own depth-2 `(at …)` was moved, verified afterwards by confirming `J2`
+pad 1 still reads local (−8.25, 0). Backup `scratch-001.kicad_pcb.bak-translate`.
+
+**Residual decimals are irreducible.** `J6` origin (108.37, 102.73) and `J5` origin
+(151.55, 143.92) carry two decimals from 0.1″ pitch expressed in mm — 19 × 2.54 / 2 = 24.13,
+2.54 / 2 = 1.27. No origin choice removes them; only working in mils would, which would make
+the 65 × 56.5 mm outline ugly instead. Imperial connectors on a metric board.
+
+**Superseded same day — board re-centred on the page.** The (100, 156.5) frame above put the
+board low and left on A4 (margins: left 100 / right 132, top 100 / bottom 53.5). Moved again by
+**dx +16, dy −23** so the bottom-left corner is **(116.0, 133.5)**:
+
+```
+outline  X 116.0 … 181.0    Y 77.0 … 133.5
+margins  left 116.0  right 116.0   (exactly centred in X)
+         top   77.0  bottom  76.5  (0.25 mm off centre — see below)
+board-x = X − 116          board-y = 133.5 − Y
+```
+
+Exact centring in Y would need the bottom-left at **133.25**, which drags every derived
+coordinate onto quarter-millimetres. **133.5** trades 0.25 mm of centring — far below anything
+visible or measurable — to keep the whole board on a 0.5 mm grid. Holes land at (119.5, 130),
+(177.5, 130), (119.5, 81), (177.5, 81).
+
+Cost: the page frame no longer matches `hat-outlines/` (still at 100, 100), so overlaying the
+HAT+ reference now needs a −16 / +23 shift. Judged worth it — the reference outlines are
+consulted occasionally, the board is worked on constantly.
+
+Placement targets in this frame: **`J6` origin (124.37, 79.73)** rot 90 then flip to `B.Cu`;
+**`J5` origin (167.55, 120.92)** rot 270 on `F.Cu`; `J6` pin-field centre (148.50, 81.00).
+
+**Correction — `J5` Y coordinate.** The 120.92 recorded above was wrong. It came from reading
+the `PinHeader_2x16_P2.54mm_Horizontal` F.Fab as "body = local x 4.04…12.58", inferred from the
+spacing of distinct X values. The actual segments show the two long structural runs at
+**x 4.04 and 6.58** — the plastic body is only **2.54 mm wide** — and everything from 6.58 to
+12.58 is the 32 **mating pins**. At 120.92 the entire pin field would have sat over the board,
+unreachable by any plug.
+
+**As placed and locked: `J5` = (167.55, 126.55), rot 270, F.Cu.**
+
+```
+board-y  7.27 … 2.91   pin tails
+board-y  2.91 … 0.37   plastic body — fully on the board
+board-y  0.37 … −5.63  mating pins, overhanging the edge
+pads at board-y 6.95 (odd) and 4.41 (even);  board-x 13.450 … 51.550, centre 32.500
+```
+
+The body bearing on the PCB with only the pins overhanging is the correct arrangement —
+insertion force goes into the board, not the solder joints. The body's outer face sits 0.37 mm
+inside the edge; **leave that inset**, it is margin against board-routing tolerance (±0.1–0.2 mm)
+putting the body over the cut.
+
+**This also settles the odd/even row question** left open in `SIGNAL_CONDITIONING.md`. The odd
+row's pads are further from the board edge, so its pins must exit *above* the even row's in the
+mating face — odd is the upper/outer row. "Signal (odd) row outward" is satisfied as placed.
+
+**Method note:** distinct coordinate values are not a shape. Reconstruct footprint geometry from
+the actual segment list, not from inferring structure out of where the numbers cluster — the
+same failure mode as reading connectivity off a render.
+
+---
+
+## 2026-08-01 — Full placement pass complete: 108/108 on board, zero courtyard overlaps
+
+Layout re-floorplanned during placement (J2 moved to the bottom edge opposite J6; J5 to the
+right edge; U1 to the left region after its pump face didn't fit the right strip). Final map:
+
+| Region | Contents |
+|---|---|
+| Left edge / left block | `J1` USB-C, LED `D2`/`R54`, `R7`/`R8` CC, **U1 + full PMIC cluster** (pumps in 3 columns, VN boost above, VB boost below, rail caps right) |
+| Upper-left | Input chain: `J7` → `F1` → `Q5`/`C31`/`R50`/`R51`/`C32`, VBUS bulk `C4`/`C16`/`C19`, `C17` VN bulk |
+| Centre | `U3` + 33 Ω array (J2 pin order, rows y 22/18.5) + `C25`/`C23` decoupling above, control column x 26.3 |
+| Bottom strip | 1V8 chain `C34`/`C35` → `U5` → `C30`/`C33` → `R52`/`R53` → **`J4`** → `C29`, then `J2` |
+| Right region | `U2`+`C20`/`C21`, `R28`, **`J3`** (relocated), `C26`/`C27`, `C22`/`C24`, 150 Ω column, `J5` |
+
+Known compromises, accepted for a coupon and flagged for routing:
+- **`C24` (VBUS hf) is ~12 mm from U1's VIN pins** — no room in the cluster. Bulk `C4` is closer.
+- **`C26`/`C27` serve U3's far VCC pins from the right flank** (~5–10 mm); `C25`/`C23` hug theirs.
+- **The J6→U3 bus corridor (x 21–46, y 33–51) contains input-chain parts.** Plan: bus routes
+  **B.Cu** from J6's THT pads straight down, vias to F.Cu at U3's input row. B.Cu is empty there;
+  make In2 GND pour in that region so B.Cu traces reference a plane.
+- `C32`/`R50` gap 0.02 mm, `R51`/`C19` 0.12 mm — legal, no rework unless DRC settings tighten.
+
+---
+
+## 2026-08-01 — J3 deleted; top band redistributed across the full width
+
+**`J3` (PMIC debug header) is removed.** Every signal it carried — `PMIC-SDA`/`SCL`/`WAKEUP`/
+`PWRUP`/`VCOM-CTRL`/`PWR-GOOD`/`~{INT}` — is already on `J6` (pins 3/5/33/36/37/38/7), so it
+duplicated the host header for bench convenience the board no longer needs. Footprint stripped
+from the board (uuid verified unreferenced). ⚠ **Schematic symbol still present — delete `J3`
+in eeschema before the next Update-PCB, or the footprint returns.** The pull-resistor island
+keeps its global labels, so the nets survive the deletion. BOM drops to 38 rows on next regen.
+
+**Redistribution.** VBUS bulk bank moved from the packed x 17–25 zone to span the top band:
+`C16` (33.8, 44.5) · `C19` (37.5, 44.5) · `C24` (41.0, 44.5) · `C22` (44.4, 45.5) — ending at
+`U2`'s input, so the LDO draws from adjacent bulk. `R50`/`R51` re-spaced (0.02 mm pinch → ~0.4).
+`J3`'s freed column (x 48–52, y 6–28) is reserved as routing space: J5 tap runs on In2 and the
+`+3V3` feed south from `U2`.
+
+107 footprints on board, zero courtyard overlaps. Remaining pinches are all deliberate column
+pitches. `C4` stays left as the VIN-nearest bulk; the `C24`-far-from-VIN note from the full-pass
+entry still stands.
+
+---
+
+## 2026-08-01 — DRC carve-out for package-pitch pads; Phase 2 routing plan
+
+**Custom rules (`scratch-001.kicad_dru`).** First DRC run: 479 violations, of which 66 were the
+HV netclass (0.6 mm) colliding with geometry no placement can change — J2 puts VEE|VNEG and
+VPOS|VDDH on adjacent **0.5 mm-pitch** pins, U1's QFN does the same at its corners, and the
+GCT USB4085's own pad/drill cluster is 0.15 mm / 0.45 mm as manufactured. Resolution, per
+IPC-2221: the 0.6 mm figure is for **uncoated** external conductors; pin escapes under solder
+mask are the coated case (0.13 mm at 31–50 V). Rules added: pad-to-pad clearance min 0.13 mm,
+pad hole-to-hole min 0.44 mm. **Tracks and zones keep the full 0.6 mm HV clearance** — the
+carve-out applies only to pads, which cannot move. Three genuine placement pinches
+(C15/C7, C12/C14, C8/R54) were fixed by nudging, not by the rule.
+
+**Routing plan (Phase 2), in order:**
+1. **In1 = solid GND zone first**, whole board, filled before any track.
+2. **Bus**: J6 pads → **B.Cu** straight down (x 21–46) → via field ~y 34 → F.Cu at U3 inputs;
+   U3 outputs → 33 Ω → J2 as the straight F.Cu taper. `XOE` crosses on the U3→R42 segment,
+   inner layer. Loose length-match to XCL (budget ~450 mm — verify by eye, not obsession).
+3. **Probe taps**: junction at 33 Ω/J2 → In2 → 150 Ω column → J5 (F.Cu). South band of In2.
+4. **Local power loops** F.Cu, short and fat: charge-pump columns (keep VDDH/VEE halves apart),
+   VB loop L1→VB_SW, VN loop L2/D6, all decoupling, 1V8 strip, VDD_BUFF from J4 to J2.6/U3 VCC.
+5. **Input chain** F.Cu; VBUS spine along the top band 0.5–0.8 mm wide, In2 drop south to
+   U1 VIN / L1 with clustered vias.
+6. **HV to J2 on In2**: VEE+VNEG pair south-east to pins 1/2; VDDH+VPOS (+VCOM, not HV but
+   same trip) to pins 34/33/31/21. **Vias clustered** so In1 gets two small voids, not rows.
+7. **Control** (PMIC-*): J6's top-right pins → B.Cu down the right margin (x 49–56) → across
+   to U1's top face and the pull-up column.
+8. **In2 GND pour LAST**: north region (x 21–46, y 33–51) is mandatory — it is the bus's
+   B.Cu reference — plus wherever else is free of the HV/tap runs.
+9. GND stitching (J5 returns, bus via field), optional B.Cu **VN** patch under U1's EPAD vias
+   for heat spreading — it is a −16 V island if added; label it.
+
+**Widths**: signals 0.2 · power (VBUS/VDD_BUFF/+3V3/+1V8) 0.5 · HV per netclass 0.3 ·
+VCOM 0.4 (ICOM inrush; C18 does the real work).
+
+⚠ After **every** zone fill: confirm U1 EPAD (pin 49) and PBKG (pin 23) still net to **VN**
+and no GND pour touches the 16 thermal vias. ERC/DRC stay green through that failure.

@@ -1,0 +1,6 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "Inkwell IC") (type "KiCad") (uri "${KIPRJMOD}/lib/inkwell_ic.kicad_sym") (options "") (descr "Inkwell project ICs — TI TPS65186 PMIC, TPS7A26 LDO"))
+	(lib (name "Inkwell Power") (type "KiCad") (uri "${KIPRJMOD}/lib/inkwell_power.kicad_sym") (options "") (descr "Inkwell power-rail flat-bar symbols"))
+	(lib (name "Inkwell Conn") (type "KiCad") (uri "${KIPRJMOD}/lib/inkwell_conn.kicad_sym") (options "") (descr "Inkwell connectors — EPD FPC, 0.1in headers"))
+)

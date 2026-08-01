@@ -1,0 +1,253 @@
+# STATUS — scratch-001
+
+Volatile working state — "where we left off." Settled decisions live in `DECISIONS.md`.
+
+## Where we are — 🔴 ONE BLOCKER: `Q5` IS FLOATING (2026-07-31)
+
+**Not layout-ready.** Two schematic features landed 2026-07-31 — `J4` (selectable EPD logic
+rail) and `J7` (selectable input power, USB-C or host header 5 V). `J4` verifies clean. `J7`'s
+topology is correct but **`Q5` is orphaned, so the board has no power path at all**. Full record
+in `DECISIONS.md` 2026-07-31.
+
+🔴 **`Q5` (AO3401A) at `(127, 39.37)` is rot 270 / mirror x — all three pins land on empty space.**
+Wire stubs are intact and need no editing. **Fix: select `Q5`, press `R` twice → rot 90 / mirror x.**
+That puts `S` on the `F1` side, `D` on `VBUS`. Both rot-90 variants connect 3/3 and are *different
+circuits*; the mirror-x one is the decided orientation (inrush limiting — 1.0 µF upstream of `Q5`
+vs 34.9 µF downstream, against a ≤ 10 µF-at-the-connector rule). Reasoning in `DECISIONS.md`
+2026-07-31. **Do not "fix" this by eye — verify `S` lands at `(121.92, 36.83)`.**
+
+⚠ ERC will **not** flag the consequence. `#FLG012` on `VBUS` and `#FLG019` on the `F1.2` node are
+both legitimate, but together they satisfy "power input not driven" on *both sides of the gap*.
+You get three unconnected-pin warnings and nothing saying the board is unpowered.
+
+Net counts: **134** in the current broken state · **131** once `Q5` is rotated.
+
+Verified 2026-07-31 from raw `.kicad_sch` geometry (108 schematic parts):
+
+| | |
+|---|---|
+| `VDD_BUFF` | **12 pins** — `J2.6` + `U3` VCC ×4 + `C23/C25/C26/C27/C29` + flag. Invariant holds. |
+| `J4` selector | `J4.1` `+3V3_BUFF` · `J4.2` `VDD_BUFF` · `J4.3` `+1V8_BUFF` |
+| `J7` selector | `J7.1` `VBUS_USB` · `J7.2` `VBUS_IN`→`F1` · `J7.3` `VBUS_HOST` (`J6.2`+`J6.4`) |
+| local-label islands | **none** — `power.kicad_sch` has zero local labels |
+| name clashes across scopes | none |
+| `Q5` | 🔴 **0/3 pins connected** |
+
+Verified at 2026-07-30 close, still current:
+
+| | |
+|---|---|
+| panel `J2` | **34/34** vs the ED060KC1 datasheet |
+| PMIC `U1` | **48/48** (10 N/C correctly open) |
+| host `J6` | **40/40** vs `HOST_HEADER.md` §2 |
+| probe `J5` | **32/32** · control `J3` 8/8 |
+| buffer chains | all 15 `J6 → U3 → 33 Ω → J2` + taps to `J5` |
+| U3 channel map | byte in 2 sections; `XCL` guarded; `XOE` the only crossing |
+| rails | VDDH **+25.22 V** · VEE **−20.00 V** · VPOS/VNEG **±15.00 V** |
+
+| | |
+|---|---|
+| panel `J2` | **34/34** vs the ED060KC1 datasheet |
+| PMIC `U1` | **48/48** (10 N/C correctly open) |
+| host `J6` | **40/40** vs `HOST_HEADER.md` §2 |
+| probe `J5` | **32/32** · control `J3` 8/8 · `J4` removed |
+| unconnected pins | none · local+global clashes none |
+| buffer chains | all 15 `J6 → U3 → 33 Ω → J2` + taps to `J5` |
+| U3 channel map | byte in 2 sections; `XCL` guarded; `XOE` the only crossing |
+| rails | VDDH **+25.22 V** · VEE **−20.00 V** · VPOS/VNEG **±15.00 V** |
+
+## Open — the two 2026-07-31 features (`J4` logic rail, `J7` input select)
+
+- [ ] 🔴 **Rotate `Q5` 180°** — see the blocker at the top of this file. Everything below is
+      downstream of this.
+- [ ] **Sync the board.** 108 schematic parts vs 105 footprints. **Add:** `D2`, `J4`, `J7`,
+      `R54`. **Delete:** `C28` at `scratch-001.kicad_pcb:10916` — an orphan footprint with no
+      schematic symbol; delete it, do not re-link. Run `F8` (re-link not needed — path-linked).
+      Footprints already assigned: `J4`/`J7` `PinHeader_1x03_P2.54mm_Vertical`,
+      `D2` `LED_SMD:LED_0603_1608Metric`, `R54` `R_0603_1608Metric`.
+      **Sync must key on the footprint's `(path …)` UUID, never on refdes** — refdes is not
+      unique on a board and keying on it under-reported orphans during Phase 0.
+- [ ] **Silkscreen `J4` unmistakably: `1V8 = KC1 · 3V3 = XC3`.** Mis-setting it puts 3.3 V on a
+      panel whose `VDD` absolute max is 2.1 V. No ERC or DRC check catches this. Also silkscreen
+      **ONE SHUNT ONLY** — two shunts short `+3V3_EPD` to `+1V8_EPD` through two `0R0` parts
+      with no current limit. **`R54` does not help here and never did** — it is no longer on the
+      `J4.2` branch at all (see below).
+- [ ] ⚠ **Silkscreen `J7` `ONE SHUNT ONLY` too, and this one is worse.** Two shunts tie
+      `VBUS_USB` directly to `VBUS_HOST` — USB-C source hard-wired to the host's 5 V rail.
+      **`F1` hangs off the centre pin and is not in that path**, so it is completely unprotected.
+      Label the ends `USB` / `HOST`.
+- [ ] **Bring-up procedure: set `J4` *before* fitting a panel. Set `J7` before applying power.**
+- [ ] **Layout `VDD_BUFF` as one node**, not two. `J2.6` and `U3`'s four `VCC` pins share it —
+      that identity is what removes both the overvoltage and the sequencing gap. **`J4.2` is the
+      star point** and connects to `VDD_BUFF` directly; do not add a second link. Keep `C29` bulk
+      and the four 100 n on the **load side** of `J4`.
+- [ ] **`J4` and `J7` MPNs** — 1×3 0.1" headers plus shunts. Not yet chosen. That makes four
+      headers without part numbers: `J3`, `J5`, `J4`, `J7`.
+- [ ] **`PASSIVES.md` is out of date.** It lists `R52` as the only `0R0` — `R53` is now also
+      `0R0` (`RC0603JR-070RL`), and 1K5 (`RC0603FR-071K5L`) is a new value absent from the table.
+- [ ] **⚠ `CLAUDE.md` correction pending.** It states `J4.2 → R54 0R0 → VDD_BUFF`. **As built,
+      `J4.2` goes straight to `VDD_BUFF` with no series part**, and `R54` is now **1K5** feeding
+      **`D2`**, a ~2 mA `VBUS` power LED. Every sentence there reasoning about "`R54` sits on the
+      `J4.2` branch" is void.
+- [ ] **Convert `VB` and `VN` in `pmic.kicad_sch` from local labels to power symbols.** Safe
+      today (both PMIC-internal, both flagged), but it is the identical failure mode that
+      stranded three `U3` `VCC` pins on 2026-07-31 — a local label is sheet-scoped and will not
+      join a global net of the same name. Fix before anything off-sheet ever references them.
+- [ ] **Measure `VDD_BUFF` in the `3V3` position at bring-up.** It sits behind the PMIC's 10 Ω
+      `V3P3` switch, so ~30–50 mA drops 300–500 mV onto panel `VDD` *and the sag tracks bus
+      activity*. Measure under worst-case pattern before deciding whether to move `R53` to
+      `+3V3`. `DECISIONS.md` 2026-07-31.
+- [x] ~~**Host-powered option — findings logged, not adopted.**~~ **ADOPTED and built
+      2026-07-31 as `J7`**, at the injection point the exploration recommended: ahead of `F1`,
+      so both sources inherit the fuse and the soft start, and `F1` also protects the *host's*
+      5 V rail from a board fault. `J6` pins 2 and 4 are no longer N/C.
+- [ ] **⚠ The gating unknown is still open and still gating: how much 5 V the Waveshare board
+      can actually source, after its own draw.** Not established in any document we hold. The
+      hardware option now exists; whether it is *usable* is unmeasured. **Measure before relying
+      on the `HOST` position.** Do not assume a 3 A USB-C input to the host implies 3 A at its
+      header. Board ceiling is ~1.0 A over two 5 V pins = 0.5 A each, which the contacts handle
+      fine — the question is entirely upstream.
+
+## Next — layout
+
+- [x] ~~**Board outline + mounting holes.**~~ **DONE 2026-07-30 — Phase 0 closed.**
+      Outline **65.000 × 56.500 mm, R3.0 corners** (HAT+ envelope, `DECISIONS.md` 2026-07-31);
+      **58.000 × 49.000 mm**, 3.5 mm inset. Verified: 4 copper layers (~1.606 mm JLC stackup),
+      `HV` netclass 0.6/0.3 patterned on all six HV nets, drills 0.3/0.4/1.0/2.7 (none under
+      0.3), `U1` pad 49 ×17 and `U2`/`U5` pad 7 ×3 so the thermal-via library fix propagated,
+      board ≡ schematic at **103 footprints = 99 parts + 4 holes**, no duplicates, no orphans.
+      *Holes are NPTH — no net, no floating copper.* Original note follows:
+- [ ] ~~**Board outline + mounting holes.**~~ *(superseded)* The host is **Raspberry Pi
+      Model B form factor, 85 × 56 mm, standard 58 × 49 mm hole pattern** — derived from
+      datasheet page 2, see `PIHAT_LAYOUT_BRIEF.md`. So scratch-001 is a standard
+      **65 × 56 mm Pi HAT**. Take outline / hole / header coordinates from the **official
+      Raspberry Pi HAT mechanical spec**, not from the derived measurements (~0.5–1 mm
+      line-width uncertainty). **Caliper the physical board before fab** — Waveshare does not
+      claim HAT compatibility.
+- [x] ~~**Decide J6 mounting style.**~~ **DONE 2026-07-30 — vertical THT pins, hand-soldered.**
+      `PinSocket_2x20_P2.54mm_Vertical` (already fitted) is correct; no footprint change.
+      MPN **`PPPC202LFBN-RC`** (Sullins, LCSC **C3322233**, Extended) — 40-pos 2-row 2.54 mm,
+      **8.51 mm insulator**, gold, 3 A / 250 V. **Excluded from JLCPCB assembly** — hand-solder.
+      → **Standoffs: 11 mm** (2.54 mm host header insulator + 8.51 mm socket body). Verify
+      against the physical Waveshare header before ordering; it is not a claimed HAT.
+- [ ] **Coordinate frame (2026-07-31, board centred on A4):** outline
+      **X 116.0…181.0, Y 77.0…133.5**; `board-x = X − 116`, `board-y = 133.5 − Y`.
+      Holes (119.5,130) (177.5,130) (119.5,81) (177.5,81). Page margins 116/116 in X,
+      77/76.5 in Y. Placement targets: **`J6` origin (124.37, 79.73) rot 90 then flip to
+      B.Cu** · **`J5` origin (167.55, 126.55) rot 270 F.Cu — placed & locked** · `J6` pin-field centre
+      (148.50, 81.00). ⚠ `hat-outlines/` is still on the old (100,100) frame — overlaying it
+      needs a −16 / +23 shift.
+- [ ] **`J6` X position is now known: pin 1 at x = 8.37 mm from the left board edge.**
+      From `hat-outlines/README.md` — Fig 3's `29` dimension runs from the **mounting hole**,
+      not the board edge, so the header centre is x = 32.5 (centred on 65 mm). Pin 1 =
+      32.5 − (19 × 2.54)/2 = **8.37**; rows at y = **51.23 / 53.77**. Reading 29 from the edge
+      would put it 3.5 mm off. **Which row is pin 1 is still unconfirmed** — the spec figure
+      draws only the header body, not the pin grid.
+- [ ] ⚠ **J6 must be placed on the BACK layer, and that mirrors pin 1.** The socket body hangs
+      below the board and mates downward onto the host; pins pass up and solder on top. Flipping
+      a 2×20 footprint to `B.Cu` mirrors the pad numbering left-to-right, so a placement that
+      looks right in the default top view is wrong. **Verify in the 3D viewer** (or *View → Flip
+      board view*) that J6 pin 1 lands over host pin 1 — do not verify from the top-view render.
+      Everything in `J6_WIRING.md` is host-pin numbering and stays valid; this is purely the
+      footprint's physical orientation.
+- [ ] **Placement carry-overs.**
+  - `D0–D7` + `XCL` **< ~3 cm**, over solid ground, loosely length-matched *to the clock*.
+  - **`J5` at a board edge**, right-angle, signal (odd) row outward; 33 Ω/150 Ω network and
+    interleaved GND stitching tight behind it.
+  - **`C3` tight to VDDH** and **`C18` tight to VCOM** — both are reservoirs, not decoration;
+    C18 absorbs the panel's ~1000 mA `ICOM` inrush.
+  - **`C34` (10 µF)** on `+3V3_EPD` is what lets the PMIC's 10 Ω V3P3 switch carry *average*
+    rather than peak current — keep it close to U5's input.
+  - **Keep the VDDH and VEE charge-pump networks apart** — they sit on adjacent sides of the
+    QFN with **45 V** between them. That is what netclass `HV` (0.6 mm) exists for.
+  - **`R52`/`R53` (both `0R0`) are the deliberate single links** from `+1V8_EPD`/`+3V3_EPD` into
+    `+1V8_BUFF`/`+3V3_BUFF`, and **`J4.2` is the star point** into `VDD_BUFF`. They exist to keep
+    the quiet ~8 mA panel rail a separate net from the pulsed 40 MHz buffer rail for layout
+    purposes. **One link each — do not add a second path, and do not delete them.**
+  - **`J7` sits ahead of `F1`** in the input chain: `J7.2 → VBUS_IN → F1 → Q5 → VBUS`. Keep that
+    order in layout; injecting anywhere downstream loses the fuse, the soft start, or both.
+  - **`C32` (1 µF) must stay upstream of `Q5`** and `C4`/`C16`/`C19`/`C22` downstream. That split
+    — 1.0 µF at the connector vs 34.9 µF behind the FET — is what keeps the design inside the
+    ≤ 10 µF-at-the-connector inrush rule. Moving bulk across `Q5` breaks it silently.
+  - Silk the analyzer channels **from the `J5` pin map in `SIGNAL_CONDITIONING.md`**, not from
+    memory — the signal order changed when the header was re-placed.
+- [x] ~~**Add the VBUS fuse**~~ **DONE 2026-07-30.** `F1` = **Littelfuse `1206L150TH`**,
+      `Device:Polyfuse` + `Fuse:Fuse_1206_3216Metric`, at the connector ahead of `C32`/`Q5`.
+      Datasheet-verified: I_hold 1.50 A · I_trip 3.00 A · **V_max 8 Vdc** · R_min 0.040 Ω ·
+      R_1max 0.120 Ω. Two behaviours to carry into bring-up, both inherent to PTCs and
+      logged in `DECISIONS.md` 2026-07-30: **aged series R** (0.120 Ω → ~120 mV at the 1 A
+      ceiling, +50 mV across Q5 → VBUS_SW ≈ 4.83 V worst case, still well inside the PMIC's
+      3–6 V VIN) and **slow trip** (0.30 s at 8 A; against a 3 A-limited source it sits at
+      `I_trip` where trip time is unbounded). **Layout note:** keep `F1` in the VBUS path
+      *ahead* of the bulk cap, not beside it.
+- [x] ~~**MPNs for the passives**~~ **DONE 2026-07-30.** All R / L / C now carry an `MPN` field
+      in the schematic, plus `Voltage`+`Dielectric`+`Tolerance` on every cap and
+      `Tolerance`+`TCR` on every resistor. Full table and rationale in **`PASSIVES.md`**.
+      `R2`/`R3`/`R5`/`R6`/`R4` upgraded to **±0.1 % / 25 ppm** (`RT0603BRD07…L`) because they
+      set `VDDH`/`VEE` directly — ±1 % put `VDDH` at 24.74–25.71 V against a 24/26 V panel
+      window. **Caught in passing:** `C2`/`C5`/`C9`/`C10` had no voltage rating but sit at
+      +25 V / −20 V on the charge-pump nodes; every 0603 100 nF is now specified at 50 V so
+      they cannot be mis-ordered.
+- [ ] **Order the mechanical hardware — recorded nowhere until now.** `H1`–`H4` are correctly
+      `in_bom no` (they are holes, not parts), so the 99-part BOM is right — but the fasteners
+      are real and unordered:
+  - **4 × M2.5 standoffs, 11 mm**, F-F. Height derived from the actual parts, not convention:
+    2.54 mm host header insulator + **8.51 mm** `J6` (`PPPC202LFBN-RC`) socket body.
+    **Caliper the Waveshare header before ordering** — the 2.54 mm term assumes a standard
+    male insulator and Waveshare does not claim HAT compatibility.
+  - **8 × M2.5 screws** to suit, plus washers if the standoffs are metal.
+  - Holes are **2.7 mm NPTH** — no copper, so metal standoffs do **not** bond HAT ground to
+    the host. That return path is the header's eight `GND` pins. If it is ever wanted,
+    add it as `MountingHole_Pad` symbols tied to `GND` in the schematic (so the net survives
+    syncs), not as a hand-assigned net on the board.
+- [ ] **Complete `LCSC Part#`** — **31 of 36 BOM rows still TBD**; 34 of 36 now carry an MPN.
+      Only **`J3` and `J5`** lack a part number entirely (generic 0.1" headers, hand-soldered).
+      Verify MPNs against live LCSC stock — `RT0603BRD071ML` (1 MΩ precision) is the one most
+      likely to be unavailable, and must **not** be silently downgraded to ±1 %.
+- [x] ~~**Remove `R73`** on the Waveshare host~~ **not needed** — `~{PMIC-INT}` moved to Pi 7
+      (2026-07-30) when `CONN-XCL-OE` was deleted, so Pi 35 / GPIO53 is released.
+
+## Phase 1 — placement COMPLETE (2026-08-01)
+
+**107/107 footprints on board (J3 stripped), zero courtyard overlaps.** Full region map and accepted
+compromises in `DECISIONS.md` 2026-08-01. (`PHASE1.md` checklist was removed; this section is
+the tracker now.)
+
+Remaining before Phase 2 (routing):
+- [ ] **Delete `J3` in eeschema** (footprint already stripped from the board 2026-08-01) —
+      do it before the next Update-PCB or it comes back. Then regen BOM (38 rows).
+
+- [x] ~~**Lock the anchors**~~ **DONE 2026-08-01** — `U1` `U3` `J1` `J2` `J4` `J7` locked; with `J5`/`J6`/holes, all 12 anchors are pinned.
+- [ ] **DRC in pcbnew** with courtyard checking on — confirm the derived zero-overlap result.
+- [ ] **Board ≡ schematic sync check** (path-UUID keyed) — nothing should have changed, verify anyway.
+- [ ] **Silkscreen**: `J4` `1V8 = KC1 · 3V3 = XC3` + ONE SHUNT ONLY; `J7` ONE SHUNT ONLY;
+      `J5` channel labels from `SIGNAL_CONDITIONING.md`.
+- [ ] **Routing plan is written**: bus on B.Cu (J6 pads → down → vias at U3), VEE/VNEG cross on
+      In2, In1 solid GND, In2 GND pour where it isn't carrying VEE/taps. EPAD = **VN, not GND** —
+      check after every pour.
+
+## Open questions for bring-up
+
+- [ ] **`VCOM` must be read off the physical panel flex** (window −1.5 to −3.5 V, ±0.1 V of the
+      assigned value). It is not a guess-and-see parameter.
+- [ ] **Re-check the 150 Ω probe tap** at **40 MHz** *and* at the 1.8 V buffer rail — it was
+      sized against ~18–19 MHz at 3.3 V.
+- [x] ~~**Source `AVC1G125` 1.8 V timing.**~~ **Closed 2026-07-30** — the part appears not to
+      exist. U4 deleted, XCL folded into U3, U3 changed to **`SN74AUC16244`**
+      (`tpd` 0.7–1.8 ns @1.8 V vs AVC's 0.7–2.9). One device, one die — no cross-part skew.
+      See `DECISIONS.md` 2026-07-30.
+- [x] ~~**Re-map U3 channels**~~ **DONE 2026-07-30.** Byte now in exactly two sections
+      (2: D0–D3, 3: D4–D7) — the minimum. `XCL` in section 1 with a grounded spare (`1A2`)
+      as a guard channel, `XLE`/`XSTL` alongside; `XOE`/`MODE1`/`CKV`/`SPV` in section 4.
+      Output order matches J2 pin order with `XOE` as the single deliberate crossing.
+      Map and rationale in `SIGNAL_CONDITIONING.md`.
+- [x] ~~**Schematic still carries the AVC part on U3**~~ **DONE 2026-07-30.** U3 is
+      `SN74AUC16244` / `SN74AUC16244DGGR`, `lib_id` resolves, re-annotated back from the
+      auto-assigned `U6`. **BOM ≡ schematic verified** — 98 parts, no orphans, no mismatches.
+- [ ] **Measure, don't assume:** `IPOS`/`INEG` worst case is **166/160 mA against 120 mA** LDOs;
+      `IEE` max 12 mA sits **exactly** on CP2's 12 mA limit. Typical draw is 8.2 mA, so only
+      pathological patterns approach them — but this board exists to validate power delivery.
+- [ ] **Is `MODE1` a static strap?** If so it can be pulled on-board and Pi 31 reclaimed. The
+      datasheet names the pin without enumerating its modes — verify against a working waveform.
+- [ ] **Front light** — deferred off scratch-001 (`DECISIONS.md` 2026-07-29). Parked spec and
+      the three bench tests that unblock it are in `FRONTLIGHT.md` §4.
