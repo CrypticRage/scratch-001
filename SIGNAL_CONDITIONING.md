@@ -1,3 +1,8 @@
+> ⚠ **2026-08-01: the U3 channel map below is SUPERSEDED.** J2 moved to the back of the
+> board (mounting), which mirrors its pad order; U3's channels were re-mapped as the exact
+> mirror. Current map is in the dated section at the end of this file. The tables below
+> describe the pre-mirror board and are kept for history.
+
 # Signal Conditioning — EPD Bus Test-Bench Front End (as-built)
 
 Summary of what conditions the EPD parallel bus on **each side of the line buffer**.
@@ -190,3 +195,33 @@ Silkscreen analyzer-channel labels must be generated from *this* table, not from
 Note `PRB-XCL` (the 40 MHz clock, the one channel you always want) is at **pin 29**, the far
 end from pin 1 — worth considering before the silk is drawn, since analyzer probe sets are
 usually ordered from pin 1.
+
+
+---
+
+## U3 channel map — as-built 2026-08-01 (mirror for back-side J2)
+
+J2 now mounts on **B.Cu** (flex enters from the bottom edge, in the standoff gap); flipping
+mirrored its pad order, so the channel map is the position-mirror of the 2026-07-30 map.
+Verified from raw geometry, both sides, 131 nets.
+
+| Ch | A pin | signal | Y pin | 33 Ω | | Ch | A pin | signal | Y pin | 33 Ω |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1A1 | 47 | SPV | 2 | R47 | | 3A1 | 36 | D3 | 13 | R38 |
+| 1A2 | 46 | CKV | 3 | R49 | | 3A2 | 35 | D2 | 14 | R39 |
+| 1A3 | 44 | MODE1 | 5 | R32 | | 3A3 | 33 | D1 | 16 | R40 |
+| 1A4 | 43 | **XOE** | 6 | R33 | | 3A4 | 32 | D0 | 17 | R41 |
+| 2A1 | 41 | D7 | 8 | R34 | | 4A1 | 30 | XSTL | 19 | R42 |
+| 2A2 | 40 | D6 | 9 | R35 | | 4A2 | 29 | XLE | 20 | R43 |
+| 2A3 | 38 | D5 | 11 | R36 | | 4A3 | 27 | **GND guard** | 22 | — |
+| 2A4 | 37 | D4 | 12 | R37 | | 4A4 | 26 | **XCL** | 23 | R31 |
+
+Invariants preserved: byte in two contiguous sections, **XCL at the row end with the grounded
+guard beside it**, **XOE the single deliberate crossing** (1A4/Y6 vs J2's XLE|XSTL slot —
+crosses on the U3→R33 segment, inner layer). Input-side crossings from J6 increased; they are
+pre-termination, routed on B.Cu, and the host GPIO order is a firmware matter
+(`PIHAT_LAYOUT_BRIEF.md` §4).
+
+**33 Ω array (board, left→right, J2 pin order):**
+R47 R49 R32 · R34 R35 R36 R37 R38 R39 R40 R41 · R42 R33 R43 R31
+x = 33.42 + n×1.25, rows y 22.0 / 18.5 staggered, aligned under J2's pad field (33.42–50.92).

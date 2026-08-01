@@ -1895,3 +1895,22 @@ VCOM 0.4 (ICOM inrush; C18 does the real work).
 
 ⚠ After **every** zone fill: confirm U1 EPAD (pin 49) and PBKG (pin 23) still net to **VN**
 and no GND pour touches the 16 thermal vias. ERC/DRC stay green through that failure.
+
+---
+
+## 2026-08-01 — J2 to the back of the board; U3 channel map mirrored
+
+**J2 moved to B.Cu** (body x 32.9–52.5, y 9.4–13.9, mouth south) so the panel flex enters
+from the bottom edge through the 11 mm standoff gap — no fold-over at mounting. Rotating it
+instead was rejected: the flex would cross J6's THT stubs.
+
+Flipping mirrored the pad order, breaking "output order matches J2 pin order." Fix: **U3's
+channel map re-mapped as the exact position-mirror** (schematic, user; verified 16/16 inputs
+and 15/15 output chains from raw geometry). Guard moved pin 46 → 27. XOE remains the single
+crossing. 33 Ω array rebuilt reversed and re-centred (x 33.42 + n×1.25, rows y 22/18.5) —
+its span lands exactly on J2's pad field. C29 moved to the J2.6 via at (48.4, 9.5). J2
+re-locked. Current map in `SIGNAL_CONDITIONING.md` (dated section); old map marked superseded.
+
+Routing-plan amendments: every bus line takes one via (33 Ω F.Cu → J2 B.Cu); HV to J2 now on
+**B.Cu south** (pads are already there — via cluster at the source end only); back-side
+keep-outs: flex runway y < 9.4 / x 33–52 (no B-silk), actuator strip y 13.9–16.5.
