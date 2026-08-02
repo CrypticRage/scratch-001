@@ -131,8 +131,9 @@ Verified at 2026-07-30 close, still current:
       → **Standoffs: 11 mm** (2.54 mm host header insulator + 8.51 mm socket body). Verify
       against the physical Waveshare header before ordering; it is not a claimed HAT.
 - [ ] **Coordinate frame (2026-07-31, board centred on A4):** outline
-      **X 116.0…181.0, Y 77.0…133.5**; `board-x = X − 116`, `board-y = 133.5 − Y`.
-      Holes (119.5,130) (177.5,130) (119.5,81) (177.5,81). Page margins 116/116 in X,
+      **X 120.0…185.0, Y 73.5…130.0**; `board-x = X − 120`, `board-y = 130 − Y`
+      (re-anchored 2026-08-02; was X−116 / 133.5−Y — board-relative numbers unchanged).
+      Holes (123.5,126.5) (181.5,126.5) (123.5,77.5) (181.5,77.5). Page margins 116/116 in X,
       77/76.5 in Y. Placement targets: **`J6` origin (124.37, 79.73) rot 90 then flip to
       B.Cu** · **`J5` origin (167.55, 126.55) rot 270 F.Cu — placed & locked** · `J6` pin-field centre
       (148.50, 81.00). ⚠ `hat-outlines/` is still on the old (100,100) frame — overlaying it

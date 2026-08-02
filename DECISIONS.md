@@ -1958,3 +1958,90 @@ every pad's angle. Verify by comparing against the library `.kicad_mod`, not by 
 **`.kicad_dru` comments are `#`, not `;`.** The rules file had never parsed — every DRC run
 since it was written silently ignored it. With it live, the pad-pitch and hole-to-hole
 carve-outs correctly suppress 66 + 14 violations at J2/U1/SOT-23/J1.
+
+---
+
+## 2026-08-02 — Board re-anchored to (120, 130); everything unlocked on a 0.1 mm grid
+
+**Coordinate frame moved.** The outline's lower-left bounding-box corner was re-anchored from
+(116, 133.5) to **(120, 130)** — a uniform (+4.0, −3.5) translation of every footprint, track,
+via, zone and `aux_axis_origin`. Outline is now **X 120.0 … 185.0, Y 73.5 … 130.0**, so
+`board-x = X − 120`, `board-y = 130 − Y`. **All board-relative numbers in this file and the
+layout briefs remain correct** — only the conversion changed. Mounting holes: (123.5, 126.5)
+(181.5, 126.5) (123.5, 77.5) (181.5, 77.5).
+
+Because +4.0 and −3.5 are both multiples of 0.1, the translation and the grid snap are
+independent operations — snapping "relative to the new corner" is arithmetically identical to
+snapping to the absolute 0.1 grid.
+
+**All 99 unlocked footprint origins snapped to 0.1 mm.** Locked (H1–H4, J1, J2, J5, J6)
+translated by exactly (+4.0, −3.5) and were not snapped, so the HAT+ hole-to-header
+registration is untouched. 0.25 mm was evaluated and rejected: it moves parts 2.5× further
+(0.176 vs 0.071 mm max) and produces **34 clearance violations against 3**, buying nothing,
+because the tight areas (U1's QFN, J2's 0.5 mm FPC pitch, U3's 0.28 mm pads) have off-grid pads
+either way. 0.5 mm pitch divides evenly by both.
+
+**Traces moved rigidly with their components, preserving every 45°.** Verified: identical angle
+multiset before and after, no segment length changed by more than 0.7 nm. 59 of 139 copper
+components touch two footprints that snapped by *different* deltas (up to 0.0975 mm apart) —
+no rigid translation satisfies both ends, so each moved by the **mean** of its contacted pads'
+deltas, halving the worst-case endpoint offset to ~0.049 mm.
+
+⚠ **The 2.54 mm banks cannot live on a metric grid.** 2.54 is 25.4 steps of 0.1 and 10.16 of
+0.25 — a multiple of neither. Snapping the 150R bank broke its uniform 2.54 pitch into
+alternating 2.5/2.6, de-registering it from J5 (locked, still 2.54). Repaired by repitching the
+bank to 2.54 and aligning it pin-for-pin to J5's PRB pins (board-x 17.95 … 53.51, zero offset
+on all 15). **If these parts are ever re-snapped, this breaks again — lock them or accept it.**
+
+### Trace endpoints re-centred on pads
+
+The mean-delta translation left 135 endpoints off their pad centres (worst 0.385 mm). Repaired
+in two passes: centre every *terminal* endpoint on its pad, then re-solve each pad-adjacent
+elbow so the segment returns to 0/45/90/135. The elbow solve places the intermediate vertex at
+the intersection of an allowed direction through the pad centre and one through the next
+vertex — restoring the angle without disturbing anything downstream.
+
+Result 135 → 10 off-centre, on-axis 262 → 249. Two bounds were necessary: a **0.30 mm
+displacement cap** (unbounded, the intersection runs away when the two candidate directions are
+near-parallel — one vertex wanted to move 4.74 mm), and **per-move clearance validation**
+(without it, three straightened vias drifted into C18.2, C35.2, D2.2). The 10 survivors are
+shared vertices inside a pad, or deliberate pad-edge entries at U2.7 / U5.7.
+
+### Banks re-laid
+
+**33 Ω array centred on U3** (board-x centre 40.000), two staggered rows at a 1.0 mm alternating
+step = **2.0 mm same-row pitch**, pad-edge gap 1.05 mm. Supersedes the 2026-07-31 arrangement
+that centred it on J2's pad field. Geometry and the corrected part list are in
+`SIGNAL_CONDITIONING.md`. **`R47` does not exist** — the fifteenth 33 Ω part is `R55`;
+`PASSIVES.md` and the BOM said `R47` and were wrong.
+
+**GND bus bar** re-aligned to J5's even row, board-x 17.95 … 56.05; all 16 stubs now start
+exactly on their pad centres.
+
+### GND stitching strategy changed
+
+**Stripped from all passives** — 30 vias and 30 tails removed from R/C/L/TH. Retained on
+D2, J5, U1, U2, U5. ⚠ **Those 30 parts now have no ground connection at all**, including the
+decoupling caps; they need an F.Cu pour or fresh stitching before fab.
+
+**U3's 13 GND vias placed inward, between the pad rows.** Orthogonal to the pins, tails
+0.46–0.96 mm past the pad end. Outward placement is **geometrically impossible**: a 0.6 mm via
+needs 0.6 mm from a neighbouring 0.2 mm trace centreline, but the adjacent pin's trace starts
+only 0.5 mm away, so nothing fits until the fan spreads — 4.6 to 7.85 mm out on the input row,
+and never on the output row. A 5–8 mm ground tail is worse than the problem it solves at 40 MHz.
+The area between U3's pad rows carries **zero copper**, so inward gives a short return path and
+full clearance. Vias sit under the package body — mask-covered, not via-in-pad.
+
+### Open
+
+🔴 **In2.Cu has no pour, and 236 mm of the EPD bus runs on B.Cu** (88 segments, board-x 32.5 …
+50.9, board-y 12.8 … 53.8) with **zero GND stitch vias in that window**. In2 is B.Cu's adjacent
+layer; without it those return currents reach In1 two dielectrics away. F.Cu is fine — it sits
+over the In1 GND pour. This is the last structural item on the bus.
+
+⚠ `EPD-CKV` runs at exactly 0.400 mm to `EPD-MODE1` and `EPD-SPV` on B.Cu against a 0.400 mm
+requirement — legal, zero margin, and it is the clock.
+
+Length skew is **not** an issue and needs no matching: total spread 30.9 mm (40.3 … 71.2),
+≈185 ps against a 25 ns clock period. Series termination sits 4.07 … 8.28 mm from its U3 output
+pad (mean 5.90) — worst case ~5% of a 1 ns edge.

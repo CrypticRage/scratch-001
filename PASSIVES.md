@@ -107,7 +107,7 @@ to ±1 % — the whole point of this line is `VDDH`/`VEE` accuracy.
 
 | Refs | Qty | Value | MPN |
 |---|---:|---|---|
-| `R31`–`R43` `R47` `R49` | 15 | 33R0 | `RC0603FR-0733RL` |
+| `R31`–`R43` `R49` `R55` | 15 | 33R0 | `RC0603FR-0733RL` |
 | `R15`–`R27` `R29` `R30` | 15 | 150R0 | `RC0603FR-07150RL` |
 | `R28` `R44` `R45` `R50` | 4 | 100K0 | `RC0603FR-07100KL` |
 | `R13` `R14` `R51` | 3 | 10K0 | `RC0603FR-0710KL` |

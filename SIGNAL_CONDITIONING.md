@@ -207,7 +207,7 @@ Verified from raw geometry, both sides, 131 nets.
 
 | Ch | A pin | signal | Y pin | 33 Ω | | Ch | A pin | signal | Y pin | 33 Ω |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1A1 | 47 | SPV | 2 | R47 | | 3A1 | 36 | D3 | 13 | R38 |
+| 1A1 | 47 | SPV | 2 | R55 | | 3A1 | 36 | D3 | 13 | R38 |
 | 1A2 | 46 | CKV | 3 | R49 | | 3A2 | 35 | D2 | 14 | R39 |
 | 1A3 | 44 | MODE1 | 5 | R32 | | 3A3 | 33 | D1 | 16 | R40 |
 | 1A4 | 43 | **XOE** | 6 | R33 | | 3A4 | 32 | D0 | 17 | R41 |
@@ -223,5 +223,16 @@ pre-termination, routed on B.Cu, and the host GPIO order is a firmware matter
 (`PIHAT_LAYOUT_BRIEF.md` §4).
 
 **33 Ω array (board, left→right, J2 pin order):**
-R47 R49 R32 · R34 R35 R36 R37 R38 R39 R40 R41 · R42 R33 R43 R31
-x = 33.42 + n×1.25, rows y 22.0 / 18.5 staggered, aligned under J2's pad field (33.42–50.92).
+R55 R49 R32 R33 R34 R35 R36 R37 R38 R39 R40 R41 R42 R43 R31
+(= `SPV CKV MODE1 XOE D7 D6 D5 D4 D3 D2 D1 D0 XSTL XLE XCL` — the array is now in **U3 channel
+order**, not J2 pin order. The `XOE` crossing therefore falls on the R33→J2 segment.)
+
+**Geometry as-built 2026-08-02** (board frame, `board-x = X − 120`, `board-y = 130 − Y`):
+two staggered rows, **alternating step 1.0 mm → 2.0 mm same-row pitch**, board-x 33.0 … 47.0,
+upper row board-y 24.4 (8 parts), lower row board-y 20.85 (7 parts). Pad-edge gap **1.05 mm**,
+enough for one 0.2 mm trace with 0.425 mm either side — and exactly one trace ever crosses a
+given gap, since one resistor of the other row sits between any two of the same row.
+
+**Centred on U3, not J2.** Bank centre board-x 40.000 = U3's pad centre. This supersedes the
+2026-07-31 arrangement, which centred the array on J2's pad field (board-x 36.92 … 55.42); the
+EPD side now fans right to reach J2. ⚠ `R47` does not exist — the fifteenth part is `R55`.
