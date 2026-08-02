@@ -210,7 +210,12 @@
         }
       ],
       "track_widths": [
-        0.0
+        0.0,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.8
       ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
@@ -242,6 +247,14 @@
         {
           "diameter": 0.0,
           "drill": 0.0
+        },
+        {
+          "diameter": 0.6,
+          "drill": 0.3
+        },
+        {
+          "diameter": 0.8,
+          "drill": 0.4
         }
       ],
       "zones_allow_external_fillets": false
@@ -542,6 +555,44 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.3,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "VCOM",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -573,6 +624,50 @@
       {
         "netclass": "HV",
         "pattern": "VN"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBUS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBUS_USB"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBUS_HOST"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBUS_IN"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+3V3_EPD"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+3V3_BUFF"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+1V8_EPD"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+1V8_BUFF"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VDD_BUFF"
+      },
+      {
+        "netclass": "VCOM",
+        "pattern": "VCOM"
       }
     ]
   },
@@ -705,7 +800,7 @@
         "uuid": "63be3e38-97c8-4a32-be07-90d49f4e0633"
       }
     ],
-    "used_designators": "F1,U1-6,Q1-5,P1,D1-6,C1-35,R1-54,L1-2,#PWR1-99,TH1,#FLG1-20,J1-7,H1-4",
+    "used_designators": "F1,U1-6,Q1-5,P1,D1-6,C1-35,R1-55,L1-2,#PWR1-99,TH1,#FLG1-20,J1-7,H1-4",
     "variants": []
   },
   "sheets": [

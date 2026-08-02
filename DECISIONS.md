@@ -1914,3 +1914,47 @@ re-locked. Current map in `SIGNAL_CONDITIONING.md` (dated section); old map mark
 Routing-plan amendments: every bus line takes one via (33 Ω F.Cu → J2 B.Cu); HV to J2 now on
 **B.Cu south** (pads are already there — via cluster at the source end only); back-side
 keep-outs: flex runway y < 9.4 / x 33–52 (no B-silk), actuator strip y 13.9–16.5.
+
+---
+
+## 2026-08-01 — Pad angles in `.kicad_pcb` are absolute; 44 footprints had counter-rotated pads
+
+**Symptom.** DRC reported 15 `shorting_items` + 15 `solder_mask_bridge`, every one of them
+J5's own odd-row pads shorting to their neighbours, plus 47 `lib_footprint_mismatch`.
+
+**Root cause — mine.** In `.kicad_pcb`, a pad's `(at x y angle)` stores the **absolute**
+orientation: the footprint's rotation is already folded in. Pad *positions* are relative to
+the footprint origin and get rotated on load; pad *angles* do not. When placing and rotating
+footprints by editing s-expr I set the body rotation and left every pad angle at its library
+value of 0, so 44 parts ended up with pads counter-rotated 90° against their own bodies.
+
+U3 is the reference case: footprint `(at … 90)` and all 48 pads written `(at … 90)` — a
+relative angle of 0. J5 sat at `-90` with **no** pad angle token at all.
+
+**Why only J5 shorted.** Severity scales with pad aspect ratio against pitch. J5 is the only
+mis-rotated part with a 3.15 : 1 pad on a 2.54 mm pitch — rotating 3.15 mm of copper onto the
+pin-row axis gives **0.61 mm of overlap**. Everything else was a wrong land pattern that DRC
+cannot see: every 0603 had a 0.8 × 0.95 pad where it should be 0.95 × 0.8, and D1/D5/Q5
+(SOT-23) had 1.475 × 0.6 pads turned across the lead instead of along it. **Those would have
+been fabricated.**
+
+**Fix.** 192 pad angles across 47 footprints rewritten to `library_relative + footprint_rotation`,
+each validated against the actual `.kicad_mod`. All 454 pads now match their library
+definitions; `lib_footprint_mismatch` 47 → 0. Backup `scratch-001.kicad_pcb.bak-padrot`.
+
+**Rule going forward.** Any programmatic footprint rotation must fold the body rotation into
+every pad's angle. Verify by comparing against the library `.kicad_mod`, not by eye — the
+0603 and SOT-23 errors are invisible in the canvas at normal zoom.
+
+**Two diagnostic lessons.**
+1. *A first-principles geometry check disagreeing with KiCad's DRC means the model is wrong,
+   not the tool.* A hand-rolled pad-overlap check claimed 88 shorts including U3's 0.5 mm
+   TSSOP — it double-counted rotation by treating pad angles as relative. KiCad's own report
+   (15, all J5) was right. **Calibrate any geometry script against a known-good case before
+   trusting its novel findings.**
+2. *`unconnected_items` rising can be a fix, not a regression.* It went 207 → 222 because the
+   15 shorted J5 pads had been counted as connected *through the short*.
+
+**`.kicad_dru` comments are `#`, not `;`.** The rules file had never parsed — every DRC run
+since it was written silently ignored it. With it live, the pad-pitch and hole-to-hole
+carve-outs correctly suppress 66 + 14 violations at J2/U1/SOT-23/J1.
