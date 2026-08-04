@@ -2,25 +2,29 @@
 
 Volatile working state — "where we left off." Settled decisions live in `DECISIONS.md`.
 
-## Where we are — 🔴 ONE BLOCKER: `Q5` IS FLOATING (2026-07-31)
+## Where we are — LAYOUT COMPLETE, DRC CLEAN (2026-08-04)
 
-**Not layout-ready.** Two schematic features landed 2026-07-31 — `J4` (selectable EPD logic
-rail) and `J7` (selectable input power, USB-C or host header 5 V). `J4` verifies clean. `J7`'s
-topology is correct but **`Q5` is orphaned, so the board has no power path at all**. Full record
-in `DECISIONS.md` 2026-07-31.
+**0 errors · 0 unconnected pads · 1 accepted warning.** The 2026-07-31 `Q5`
+blocker is resolved — `Q5` is rot 180 with all three pads netted.
 
-🔴 **`Q5` (AO3401A) at `(127, 39.37)` is rot 270 / mirror x — all three pins land on empty space.**
-Wire stubs are intact and need no editing. **Fix: select `Q5`, press `R` twice → rot 90 / mirror x.**
-That puts `S` on the `F1` side, `D` on `VBUS`. Both rot-90 variants connect 3/3 and are *different
-circuits*; the mirror-x one is the decided orientation (inrush limiting — 1.0 µF upstream of `Q5`
-vs 34.9 µF downstream, against a ≤ 10 µF-at-the-connector rule). Reasoning in `DECISIONS.md`
-2026-07-31. **Do not "fix" this by eye — verify `S` lands at `(121.92, 36.83)`.**
+| | |
+|---|---|
+| board | 107 footprints · 886 segments (2072 mm) · 98 vias |
+| layers | F.Cu 657 seg · B.Cu 229 seg · In1 + In2 both solid GND pours |
+| netclasses | Default 0.2/0.2 · HV 0.3/0.3 · Power 0.3/0.2 · VCOM 0.3/0.3 |
+| rules | 25 netclass patterns · 9 custom DRU rules · 2 escape rule areas |
+| silk | 88 refdes hidden (retained on F.Fab); 4 bank-end labels visible |
 
-⚠ ERC will **not** flag the consequence. `#FLG012` on `VBUS` and `#FLG019` on the `F1.2` node are
-both legitimate, but together they satisfy "power input not driven" on *both sides of the gap*.
-You get three unconnected-pin warnings and nothing saying the board is unpowered.
+The J1 silkscreen warnings were **fixed** by nudging the connector so its silk sits entirely
+outboard of the edge rather than crossing it. The one remaining warning is
+`lib_footprint_mismatch` on U3 — one extra graphic line vs library, pads verified against the
+TI package drawing. No DRC exclusions are in use.
+⚠ Never silence `lib_footprint_mismatch` by severity — it is what caught the 2026-08-01
+pad-rotation fault.
 
-Net counts: **134** in the current broken state · **131** once `Q5` is rotated.
+**Still open before fab:** `J4`/`J7` silk legends (`1V8 = KC1 · 3V3 = XC3`, **ONE SHUNT ONLY**
+on both) · ~65 footprint silk outlines cross pads (land-pattern marks, cosmetic) · procurement
+items in `PASSIVES.md`.
 
 Verified 2026-07-31 from raw `.kicad_sch` geometry (108 schematic parts):
 
@@ -58,8 +62,7 @@ Verified at 2026-07-30 close, still current:
 
 ## Open — the two 2026-07-31 features (`J4` logic rail, `J7` input select)
 
-- [ ] 🔴 **Rotate `Q5` 180°** — see the blocker at the top of this file. Everything below is
-      downstream of this.
+- [x] ~~**Rotate `Q5` 180°**~~ — done; `Q5` is rot 180 with all three pads netted.
 - [ ] **Sync the board.** 108 schematic parts vs 105 footprints. **Add:** `D2`, `J4`, `J7`,
       `R54`. **Delete:** `C28` at `scratch-001.kicad_pcb:10916` — an orphan footprint with no
       schematic symbol; delete it, do not re-link. Run `F8` (re-link not needed — path-linked).
@@ -160,7 +163,7 @@ Verified at 2026-07-30 close, still current:
   - **`C34` (10 µF)** on `+3V3_EPD` is what lets the PMIC's 10 Ω V3P3 switch carry *average*
     rather than peak current — keep it close to U5's input.
   - **Keep the VDDH and VEE charge-pump networks apart** — they sit on adjacent sides of the
-    QFN with **45 V** between them. That is what netclass `HV` (0.6 mm) exists for.
+    QFN with **45 V** between them. That is what netclass `HV` (0.3 mm) exists for — reduced from 0.6 mm on 2026-08-03; 0.6 mm is the IPC-2221 *uncoated* figure and this board is masked.
   - **`R52`/`R53` (both `0R0`) are the deliberate single links** from `+1V8_EPD`/`+3V3_EPD` into
     `+1V8_BUFF`/`+3V3_BUFF`, and **`J4.2` is the star point** into `VDD_BUFF`. They exist to keep
     the quiet ~8 mA panel rail a separate net from the pulsed 40 MHz buffer rail for layout

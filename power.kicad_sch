@@ -11890,8 +11890,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b5d28d94-54ea-47c1-9232-23b04dd140b6")
-		(property "Reference" "#PWR061"
+		(uuid "b5703205-6658-4c9a-990a-921a441deb5a")
+		(property "Reference" "#PWR042"
 			(at 184.15 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -11946,12 +11946,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bc98e34f-ae11-40dd-be9f-cc82025e1047")
+			(uuid "b26fe863-754a-4a5b-af6d-92eadfc88b76")
 		)
 		(instances
 			(project "scratch-001"
 				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
-					(reference "#PWR061")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)

@@ -2045,3 +2045,152 @@ requirement — legal, zero margin, and it is the clock.
 Length skew is **not** an issue and needs no matching: total spread 30.9 mm (40.3 … 71.2),
 ≈185 ps against a 25 ns clock period. Series termination sits 4.07 … 8.28 mm from its U3 output
 pad (mean 5.90) — worst case ~5% of a 1 ns edge.
+
+---
+
+## 2026-08-03 — Netclass patterns never matched two HV rails; HV clearance cut to 0.3 mm
+
+### The bug: `/PMIC/VN` and `/PMIC/VB` were on Default the whole time
+
+KiCad matches netclass patterns against the **full hierarchical net name**. The patterns were
+written as bare `VN` and `VB`, but the nets are `/PMIC/VN` and `/PMIC/VB`. Neither matched, so
+both fell through to **Default — 0.2 mm track, 0.2 mm clearance** — while every analysis (mine
+included, which resolved netclasses by the *base* name) reported them as HV at 0.6 mm.
+
+**`VN` is the PMIC's substrate node at −16 V, 26 pads including the EPAD and PBKG. It was
+routed at logic clearance against `SCL`, `SDA`, `PWRUP` and `PWR_GOOD`, and DRC was silent.**
+The symptom that exposed it was mundane — the router pulling 0.2 mm instead of 0.3 mm.
+
+Fixed by adding explicit patterns `HV ← /PMIC/VB` and `HV ← /PMIC/VN`. Deliberately *not*
+wildcards: `*VN` risks catching future nets and `VN*` would catch `VNEG`. **If the schematic
+hierarchy is ever renamed, these silently stop matching again** — the failure mode is invisible
+because an unmatched pattern is not an error, it is just Default.
+
+### Six charge-pump nodes moved to HV
+
+`Net-(D1-A)` and `Net-(U1-VDDH_DRV)` swing to **+25 V**; `Net-(D5-K)` and `Net-(U1-VEE_DRV)` to
+**−20 V**; `Net-(D3-A)` +15 V; `Net-(D6-K)` −16 V. All were on Default. `PASSIVES.md` already
+flagged C2/C5/C9/C10 as sitting at those potentials for exactly this reason. The feedback taps
+(`VDDH_FB`, `VEE_FB`, ~±1 V) and `PMIC-VCOM-CTRL` (3.3 V logic) correctly stay Default.
+
+### HV clearance 0.6 → 0.3 mm
+
+This supersedes the earlier 0.6 mm choice. **0.6 mm is the IPC-2221 *uncoated* figure.** This
+board is solder-masked, and the coated requirement is **0.13 mm at 31–50 V** and 0.05 mm at
+16–30 V. The worst differential on the board is 45 V (`VDDH` +25 against `VEE` −20), so 0.3 mm
+holds **2.3× margin** while staying visibly above Default's 0.2 mm.
+
+At 0.6 mm the charge-pump cluster west of U1 was unroutable — the nodes run between U1's pins,
+four diodes and eight caps inside a few millimetres, and 0.6 mm cannot be had there. Measured
+violation counts across the whole board:
+
+| HV clearance | violations |
+|---|---:|
+| 0.6 | 44 |
+| 0.4 | 23 |
+| **0.3** | **18** |
+| 0.2 | 6 |
+
+The remaining 18 are real and are being routed out, not ruled away. Three of them are not HV at
+all: `PMIC-VCOM-CTRL` sits **0.000 mm** from `J6.11`, `~{PMIC-INT}` 0.056 mm from `J6.15`, and
+`PMIC-PWR-GOOD` 0.072 mm from `J6.12` — Default-class logic grazing J6 pads, previously lost in
+the noise.
+
+### Track widths audited, none changed
+
+Ampacity against actual demand, 1 oz external, 10 °C rise:
+
+| class | width | carries | demand |
+|---|---|---:|---|
+| Default | 0.2 | 0.74 A | logic, I²C, feedback taps |
+| HV | 0.3 | 1.00 A | VDDH/VEE 5–10 mA · VPOS/VNEG 50–150 mA · pump nodes <300 mA pulsed |
+| Power | 0.3 | 1.00 A | VBUS ≤1 A worst case · everything else tens of mA |
+| VCOM | 0.3 | 1.00 A | <10 mA, inrush absorbed by C18 |
+
+≥6× margin everywhere except `VBUS`, which is an estimate rather than a measurement. **If
+bring-up shows real current on `VBUS`, widen its open runs rather than the class** — raising
+`Power` above 0.3 mm makes the 0.5 mm-pitch escapes at U3 and J2 unroutable again.
+
+⚠ **The binding constraint at a 0.5 mm-pitch escape is track-to-track, not track-to-pad:**
+`width + clearance ≤ 0.5`. That caps width at 0.30 mm at 0.2 mm clearance and 0.35 mm at
+0.15 mm. This was got wrong twice — `Power` and `VCOM` were sized to 0.4 mm by checking only the
+pad constraint, and both had to come down to 0.3 mm.
+
+### Rule areas
+
+`u1_escape` (F.Cu + B.Cu, board x 9.4–18.8, y 23.2–32.4) relaxes clearance to **0.15 mm** for
+items *both* inside it. This works because KiCad tracks are individual segments: only the short
+escape segments fall inside, so the long parallel runs keep the full netclass value. Scoping by
+net instead would have relaxed `VN`-to-`SCL` along its entire 20 mm parallel run.
+
+**J2 needs the same treatment and does not have it yet.** Pins 1 `VNEG` | 2 `VEE` and 33 `VPOS`
+| 34 `VDDH` are HV beside HV at 0.5 mm pitch. Unlike U1's `VB`/`VPOS` pair there is no
+same-potential argument available — they differ by 5 V and 10 V — so it needs the geometric
+carve-out.
+
+---
+
+## 2026-08-03 — Board reaches DRC-clean; silkscreen strategy and three accepted exclusions
+
+### Escape rule areas completed
+
+`u1_escape` was extended from board x 9.4–18.8 / y 23.2–32.4 to **x 2.0–19.0 / y 21.0–33.0**.
+The original covered only U1's pad ring, but the charge-pump column (D1, D5, C2, C5, C9, C10
+and the FB dividers) sits at x 3.5–9.2, entirely west of it — 8 of 9 remaining clearance errors
+were there. Deliberately **not** extended below y 21: that keeps `VDDH` (0 of 14 segments
+inside) and `VNEG` (0 of 7) outside, so the genuine 45 V pair against `VEE` keeps the full
+0.3 mm while the PMIC-local `VN` and `VB` nodes inside get 0.15 mm.
+
+`j2_escape` added at **X 156.5–175.8, Y 115.2–118.6** (board x 36.5–55.8, y 11.4–14.8) with a
+0.15 mm rule. J2's pin 33 `VPOS` is boxed in by pin 34 `VDDH` and pin 32 `GND`, both demanding
+0.60 mm across a 0.50 mm pitch. Unlike U1's `VB`/`VPOS` there is no same-potential argument —
+`VPOS`/`VDDH` differ by 10 V, `VNEG`/`VEE` by 5 V — so only the geometric carve-out works.
+⚠ The area overlaps the EPD bus's B.Cu landing band, so bus-to-bus clearance also drops to
+0.15 mm there. They are at the same 0.5 mm pitch and need it, but the band is more permissive
+than the rest of the bus.
+
+`J1 connector land pattern` rule at 0.13 mm. The GCT USB4085 is **0.7 mm round pads on a
+0.85 mm pitch — 0.150 mm edge to edge by construction**, below the 0.2 mm netclass value and not
+changeable. Max potential is VBUS at 5 V where IPC-2221 coated wants 0.05 mm. This alone cleared
+56 of 66 clearance errors.
+
+### Silkscreen: reference designators hidden, banks labelled at the ends
+
+74 of 92 visible refdes sat on copper pads. At 1.0 mm text an `R16` label is ~3 mm wide against
+a 1.6 mm part on a 2.0–2.54 mm pitch — it cannot fit beside its own component in a bank, which
+is why R16–R30 dominated the report.
+
+**All 88 remaining refdes hidden on silk** (hidden, not deleted — they persist on F.Fab for
+assembly, and re-enumeration will update the text). Kept visible: one at each end of each bank —
+`R15` and `R29` (150R), `R55` and `R31` (33R). `R15` had to move *above* the bank rather than
+left; `C1` at (15.00, 14.35) blocks that side and both diagonals.
+
+Not addressed: ~65 of 291 footprint silk *outlines* cross a pad. Those are the land-pattern
+bracket marks, not designators. Common on 0603 and not worth editing footprints over.
+
+⚠ Still outstanding: `J4` and `J7` silk legends (`1V8 = KC1 · 3V3 = XC3`, **ONE SHUNT ONLY** on
+both). Those are the only silk items on this board that carry real consequence.
+
+### Four redundant track stubs removed
+
+`GND` 0.1414 mm, `+3V3` 0.0354 mm, `Net-(U1-TS)` 0.0499 mm, `VBUS` 0.4750 mm — each a short
+segment whose start sat on a junction two other tracks already made, and whose end lay 0.000–
+0.050 mm from that same copper. The same path drawn twice. Verified by island count before and
+after: `+3V3` 1→1, `Net-(U1-TS)` 1→1, `VBUS` 1→1, GND 60→60. Nothing was holding anything.
+
+### Final DRC state: one accepted warning, no exclusions
+
+`silk_edge_clearance` on J1 was **fixed, not excluded** — the connector was nudged so its
+silkscreen sits entirely outboard of the left edge (endpoints at board x −0.175 rather than
++0.10) instead of crossing it. Silk fully off-board is simply not manufactured; silk that
+*crosses* the edge is what the check flags.
+
+`lib_footprint_mismatch` on U3 is accepted as a standing warning: the board copy carries 19
+`fp_line` against the library's 18 — one extra graphic. Pad count and pad sizes match exactly,
+and the land pattern was verified against the original TI package drawing. **Not excluded**;
+`drc_exclusions` is empty.
+
+⚠ **Do not set `lib_footprint_mismatch` severity to Ignore.** That check is what caught the
+2026-08-01 pad-rotation fault, where 44 footprints had pads counter-rotated 90° against their
+bodies and every other check passed. If this warning ever needs silencing, exclude the single
+item — never the rule.

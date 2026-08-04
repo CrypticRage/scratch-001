@@ -8703,7 +8703,7 @@
 	)
 	(global_label "PMIC-PWRUP"
 		(shape input)
-		(at 127 180.34 0)
+		(at 127 182.88 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8713,7 +8713,7 @@
 		)
 		(uuid "7e7b5a19-d78e-4b0b-9a5f-e629a18fc67f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 142.7457 180.34 0)
+			(at 142.7457 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8727,7 +8727,7 @@
 	)
 	(global_label "PMIC-VCOM-CTRL"
 		(shape input)
-		(at 127 157.48 0)
+		(at 127 149.86 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8737,7 +8737,7 @@
 		)
 		(uuid "b819e88a-ee3d-4370-9697-2a002f3eed27")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 147.4024 157.48 0)
+			(at 147.4024 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8775,7 +8775,7 @@
 	)
 	(global_label "PMIC-PWR-GOOD"
 		(shape output)
-		(at 127 182.88 0)
+		(at 127 180.34 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8785,7 +8785,7 @@
 		)
 		(uuid "e31d9ac2-098b-480d-a68c-d81b789d1b09")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 146.9186 182.88 0)
+			(at 146.9186 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8799,7 +8799,7 @@
 	)
 	(global_label "~{PMIC-INT}"
 		(shape output)
-		(at 127 149.86 0)
+		(at 127 157.48 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8809,7 +8809,7 @@
 		)
 		(uuid "eafa646c-437e-4560-bd39-9813deacc4c1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 139.0567 149.86 0)
+			(at 139.0567 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

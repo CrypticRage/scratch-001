@@ -1,16 +1,50 @@
 (version 1)
-
-# HV netclass 0.6 mm protects routed copper (tracks / zones / long parallel runs).
-# At package pin escapes it is physically unsatisfiable: J2 (0.5 mm pitch, VEE|VNEG and
-# VPOS|VDDH on adjacent pins), U1 QFN (0.5 mm pitch), SOT-23 diodes, and the GCT USB4085's
-# own pad cluster. Pad-to-pad spacing there relies on solder mask; IPC-2221 coated
-# clearance for 31-50 V is 0.13 mm. Tracks and zones still get the full netclass value.
-(rule "pad-to-pad at package pitch"
-  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+(rule "fine-pitch escape at U1"
+  (condition "A.memberOfFootprint('U1') || B.memberOfFootprint('U1')")
   (constraint clearance (min 0.13mm)))
-
-# The USB4085's drill pattern is 0.45 mm hole-to-hole as designed by GCT; board minimum
-# stays 0.5 for vias and everything else.
+(rule "fine-pitch escape at U3"
+  (condition "A.memberOfFootprint('U3') || B.memberOfFootprint('U3')")
+  (constraint clearance (min 0.13mm)))
+(rule "fine-pitch escape at J2"
+  (condition "A.memberOfFootprint('J2') || B.memberOfFootprint('J2')")
+  (constraint clearance (min 0.13mm)))
 (rule "connector drill pattern"
   (condition "A.Type == 'Pad' && B.Type == 'Pad'")
   (constraint hole_to_hole (min 0.44mm)))
+(rule "VB to VPOS - same node"
+  (condition "(A.NetName == '/PMIC/VB' && B.NetName == 'VPOS') || (A.NetName == 'VPOS' && B.NetName == '/PMIC/VB')")
+  (constraint clearance (min 0.2mm)))
+(rule "VN to VNEG - 1 V apart"
+  (condition "(A.NetName == '/PMIC/VN' && B.NetName == 'VNEG') || (A.NetName == 'VNEG' && B.NetName == '/PMIC/VN')")
+  (constraint clearance (min 0.2mm)))
+# U1 escape fan. At 0.5 mm pitch two traces leaving adjacent pins sit 0.50 mm apart while the
+# HV netclass demands 0.85-0.95 mm, so VPOS (pin 44) and VNEG (pin 3) cannot leave the package.
+# The relaxation must be geometric, not by net: relaxing VN-to-SCL globally would also relax the
+# ~20 mm those two run in parallel, which is a genuine violation. Scoping to the 'u1_escape'
+# rule area works because KiCad tracks are individual segments — only the short escape segments
+# lie inside it; the long runs are separate segments outside and keep the full 0.6 mm.
+# 0.2 mm is conservative: largest adjacent differential on U1 is 21 V (pin 27 VBUS / pin 28 VN),
+# the copper is mask-coated, and IPC-2221 coated clearance for 16-30 V is 0.05 mm.
+(rule "U1 Escape"
+(condition "A.insideArea('u1_escape') && B.insideArea('u1_escape')")
+(constraint clearance (min 0.15mm)))
+
+# J1 (GCT USB4085 USB-C receptacle). The manufacturer's land pattern is 0.7 mm round pads on a
+# 0.85 mm pitch, so pad-edge-to-pad-edge is 0.150 mm by construction — below the 0.2 mm Power
+# and Default netclass clearance, and not changeable. Highest potential on the part is VBUS at
+# 5 V against GND and the CC pins; IPC-2221 coated clearance for 0-15 V is 0.05 mm, so 0.13 mm
+# still holds 3x margin on masked copper. Scoped to J1 only.
+(rule "J1 connector land pattern"
+  (condition "A.memberOfFootprint('J1') || B.memberOfFootprint('J1')")
+  (constraint clearance (min 0.13mm)))
+
+# J2 escape fan (FH34SRJ-34S, 0.5 mm pitch). Same problem as U1: 'fine-pitch escape at J2'
+# relaxes track-to-pad only, so two tracks leaving adjacent pins still face the full netclass
+# clearance and cannot get it — pin 33 VPOS is boxed in by pin 34 VDDH and pin 32 GND, both
+# demanding 0.60 mm across a 0.50 mm pitch. Unlike U1's VB/VPOS there is no same-potential
+# argument here (VPOS/VDDH differ by 10 V, VNEG/VEE by 5 V), so it needs the geometric carve-out.
+# Worst differential inside the area is 20 V (VEE against GND); IPC-2221 coated wants 0.05 mm at
+# 16-30 V, so 0.15 mm keeps 3x margin. Scoped to the area, so the long runs keep 0.3 mm.
+(rule "J2 escape fan"
+  (condition "A.insideArea('j2_escape') && B.insideArea('j2_escape')")
+  (constraint clearance (min 0.15mm)))

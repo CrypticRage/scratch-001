@@ -170,7 +170,17 @@ inherit a stale part number.
 - Ratings, tolerance, and dielectric live in **dedicated fields**, not the Value.
 - **Diodes / semiconductors:** base part number as Value, full ordering code in **MPN**.
 - **Inductors:** RKM Value + saturation current / DCR / MPN in separate fields.
-- Netclass **`HV`** for elevated rails (VDDH, VEE, VPOS, VNEG, VB).
+- Netclass **`HV`** (0.3 mm track / 0.3 mm clearance) for elevated rails — `VDDH`, `VEE`,
+  `VPOS`, `VNEG`, `/PMIC/VB`, `/PMIC/VN` — plus the six charge-pump nodes that swing to
+  +25 V / −20 V (`Net-(D1-A)`, `Net-(U1-VDDH_DRV)`, `Net-(D5-K)`, `Net-(U1-VEE_DRV)`,
+  `Net-(D3-A)`, `Net-(D6-K)`). The feedback taps and `PMIC-VCOM-CTRL` stay Default.
+  ⚠ **Netclass patterns match the FULL hierarchical net name.** Bare `VB`/`VN` matched
+  nothing for weeks, so `/PMIC/VN` at −16 V ran at Default 0.2 mm clearance with DRC
+  silent. An unmatched pattern is not an error. See `DECISIONS.md` 2026-08-03.
+- ⚠ **At a 0.5 mm-pitch escape the binding constraint is track-to-track**, not track-to-pad:
+  `width + clearance ≤ pitch`. That caps track width at 0.30 mm at 0.2 mm clearance. U1, U3,
+  J2 and J1 each carry a DRU carve-out because their land patterns cannot meet netclass
+  clearance at all.
 - **PWR_FLAG** required on `VIN`, `VB`, `VN`, `GND` (single-ground approach → four flags).
 - All five TPS65186 ground pins (DGND, AGND1/2, PGND1/2) collapse to a **single `GND`** net.
 
