@@ -2679,3 +2679,42 @@ layout-discipline failure.
 
 ⚠ Fixed while wiring it up: the non-baseline path returned `1 if F else 0`, so a board whose only
 findings were **advisory** would still have exited non-zero.
+
+### Correction: 0° in `track_angle` is overlapping copper, NOT a collinear split
+
+The entry above records the `0.000°` `track_angle` cases as "3 distinct collinear joints … the
+redundant collinear splits". **That is wrong, and it misnames a real defect class.**
+
+`track_angle` reports the **included** angle between two connected segments:
+
+| reported | meaning |
+|---|---|
+| `180°` | collinear split — joint mid-run, changes nothing. 26 on this board. Harmless. |
+| `135°` | the ordinary 45° bend. The overwhelming majority. Not a defect. |
+| `90°`  | right-angle corner. |
+| `45°`  | acute corner — the acid-trap case. 6 on this board. |
+| `0°`   | **both segments leave in the SAME direction: the shorter lies entirely inside the longer.** |
+
+So 0° is **duplicate overlapping copper**, the opposite end of the scale from collinear. Verified
+against raw geometry, not inferred from the report:
+
+```
+(131.95, 117.9)  +3V3             0.450 inside 0.500 mm, both heading 270°
+(139.1,   98.6)  PMIC-VCOM-CTRL   0.500 inside 0.550 mm, both heading 270°
+(150.5,  94.75)  VDD_BUFF         0.700 inside 2.650 mm, both heading  90°
+(162.0, 111.0)   /Connectors/EPD-D2  0.200 inside 1.025 mm, both heading 270°
+```
+
+These are exactly the "leftover segments that didn't need to be there" that started this work,
+and **every check built today missed them**: they are 0.20–0.70 mm, far above any runt threshold,
+and they are *perfectly invisible on screen* because they sit exactly on top of another track.
+
+⚠ **`track_angle` is not complete for this class.** It found 3 of the 4. At `(162.0, 111.0)`
+three segments meet — two heading 270° (the overlap) and one heading 90°. DRC reported that joint
+three times, all as `180.000°` collinear pairs, and never emitted the 0° pair. So the earlier
+claim that DRC "can express them natively" holds only partly: it catches overlaps at simple
+2-segment joints and can miss them where a third segment shares the point. A geometric check —
+same net, same layer, same heading from a shared point — is strictly more complete.
+
+`acute-corner` therefore should **not** be retired from `check_layout.py` in favour of the DRU
+rule; the DRU rule is a useful second net, not a replacement.

@@ -48,3 +48,26 @@
 (rule "J2 escape fan"
   (condition "A.insideArea('j2_escape') && B.insideArea('j2_escape')")
   (constraint clearance (min 0.15mm)))
+
+# Track angle. KiCad measures the INCLUDED angle between two connected segments, so the
+# values do not read the way "corner angle" suggests:
+#     180  collinear split - a joint mid-run that changes nothing. Harmless; Cleanup
+#          Tracks & Vias merges them. 26 joints on this board.
+#     135  the ordinary 45 deg bend. The overwhelming majority. NOT a defect.
+#      90  right-angle corner.
+#      45  acute corner - the acid-trap case.
+#       0  both segments leave the joint in the SAME direction, i.e. the shorter one lies
+#          entirely inside the longer: duplicate overlapping copper. Invisible on screen
+#          and missed by tools/check_layout.py entirely. 3 joints found on 2026-08-05
+#          (+3V3, PMIC-VCOM-CTRL, VDD_BUFF).
+#
+# ONE rule, not two: constraints from several track_angle rules resolve together but every
+# violation is attributed to the LAST matching rule, so splitting them makes the report lie
+# about which rule fired.
+#
+# severity warning, deliberately: 72 violations exist today (26 collinear joints, 6 acute
+# corners, 3 overlaps), and the pre-commit hook gates on --severity-error. Escalate to error
+# once the backlog is cleared - the rule is then worth blocking on.
+(rule "track angle: acute, doubled-back, or redundantly split"
+  (severity warning)
+  (constraint track_angle (min 90) (max 179)))
