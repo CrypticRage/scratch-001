@@ -25,5 +25,6 @@ report.txt
 # you need to pin exactly what an order was built from.
 fab/gerber/
 fab/drc.rpt
+fab/pos-raw.csv
 *-drc.rpt
 *-gerbers.zip

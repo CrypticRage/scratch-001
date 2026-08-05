@@ -50,6 +50,17 @@ with open(f'fab/{base}-BOM-jlcpcb.csv','w',newline='') as fh:
         if r['DNP'].strip().upper()=='Y': continue
         l=r['LCSC Part#'].strip()
         w.writerow([r['Comment'],r['Designator'],r['Footprint'],'' if l=='TBD' else l]); n+=1
+# search BOM: MPN in its own column (JLC rejects MPNs in the LCSC column) so the
+# stock/price tool at jlcpcb.com/parts/bom-tool has something specific to match on.
+F=['Comment','Designator','Footprint','Quantity','Manufacturer Part Number','LCSC Part #','Status']
+with open(f'fab/{base}-BOM-search.csv','w',newline='') as fh:
+    w=csv.DictWriter(fh,fieldnames=F); w.writeheader()
+    for r in bom:
+        l=r['LCSC Part#'].strip(); l='' if l=='TBD' else l
+        w.writerow({'Comment':r['Comment'],'Designator':r['Designator'],
+            'Footprint':r['Footprint'].split(':')[-1],'Quantity':r['Qty'],
+            'Manufacturer Part Number':r['MPN'].strip(),'LCSC Part #':l,
+            'Status':'sourced' if l else ('DNP' if r['DNP'].strip().upper()=='Y' else 'NEEDS PART')})
 todo=sum(1 for r in bom if r['DNP'].strip().upper()!='Y'
          and (not r['LCSC Part#'].strip() or r['LCSC Part#'].strip()=='TBD'))
 print(f"    CPL {len(raw)} placements | BOM {n} rows | {todo} rows still without an LCSC part")
@@ -64,3 +75,4 @@ echo
 echo "upload $ZIP           -> PCB"
 echo "upload $OUT/$BASE-BOM-jlcpcb.csv -> BOM"
 echo "upload $OUT/$BASE-CPL.csv        -> CPL"
+echo "       $OUT/$BASE-BOM-search.csv -> jlcpcb.com/parts/bom-tool (stock + price, no order)"
