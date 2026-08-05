@@ -1519,4 +1519,15 @@
 		(remove_unused_layers no)
 		(uuid "e26c6b12-3be5-4917-8e90-88f7f654f3e1")
 	)
+	(model "${KIPRJMOD}/lib/footprints.3dshapes/RGZ0048B.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

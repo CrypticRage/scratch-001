@@ -2413,7 +2413,7 @@
 					)
 				)
 			)
-			(property "Value" "TPS7A2618DRVR"
+			(property "Value" "TPS7A2618"
 				(at 0 18.034 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2700,7 +2700,7 @@
 					)
 				)
 			)
-			(property "Value" "TPS7A2633DRVR"
+			(property "Value" "TPS7A2633"
 				(at 0 18.034 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -9162,7 +9162,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7A2618DRVR"
+		(property "Value" "TPS7A2618"
 			(at 86.36 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12387,7 +12387,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7A2633DRVR"
+		(property "Value" "TPS7A2633"
 			(at 86.36 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)

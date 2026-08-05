@@ -1279,7 +1279,7 @@
 					)
 				)
 			)
-			(property "Value" "TPS65186RGZR"
+			(property "Value" "TPS65186"
 				(at 0 53.594 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1310,6 +1310,17 @@
 					(font
 						(size 1.27 1.27)
 						(italic yes)
+					)
+				)
+			)
+			(property "MPN" "TPS65186RGZT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
 					)
 				)
 			)
@@ -9078,7 +9089,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS65186RGZR"
+		(property "Value" "TPS65186"
 			(at 146.05 25.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9123,7 +9134,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPS65186RGZR"
+		(property "MPN" "TPS65186RGZT"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)

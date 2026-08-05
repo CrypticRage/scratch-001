@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# scratch-001 layout-discipline gate.
+# Checks the STAGED .kicad_pcb, not the working tree, so a partial commit is
+# judged on what actually lands. Blocks only on findings NOT in the baseline.
+#
+# install:  ln -sf ../../tools/hooks/pre-commit .git/hooks/pre-commit
+# bypass :  SKIP_LAYOUT_CHECK=1 git commit ...   (or git commit --no-verify)
+set -uo pipefail
+[ "${SKIP_LAYOUT_CHECK:-0}" = "1" ] && exit 0
+ROOT="$(git rev-parse --show-toplevel)"; cd "$ROOT" || exit 0
+PCB=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.kicad_pcb$' | head -1)
+[ -z "$PCB" ] && exit 0
+command -v python3 >/dev/null || { echo "pre-commit: python3 not found, skipping layout check"; exit 0; }
+
+# KiCad resolves custom rules (.kicad_dru) and netclasses (.kicad_pro) from files
+# named after the board and sitting beside it. Reproduce that layout in the temp dir,
+# or DRC runs with default rules and reports hundreds of false clearance errors.
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+BASE=$(basename "$PCB" .kicad_pcb); DIR=$(dirname "$PCB")
+git show ":$PCB" > "$TMP/$BASE.kicad_pcb" 2>/dev/null || exit 0
+for ext in kicad_dru kicad_pro; do
+  src="$DIR/$BASE.$ext"
+  git show ":$src" > "$TMP/$BASE.$ext" 2>/dev/null || \
+    { [ -f "$src" ] && cp "$src" "$TMP/$BASE.$ext"; }
+done
+STAGED="$TMP/$BASE.kicad_pcb"
+
+echo "pre-commit: layout check on staged $PCB"
+python3 tools/check_layout.py "$STAGED" \
+        --baseline=tools/layout-baseline.json --quiet --as="$PCB"
+rc=$?
+
+if command -v kicad-cli >/dev/null; then
+  out=$(kicad-cli pcb drc --severity-error --exit-code-violations \
+        -o /dev/null "$STAGED" 2>&1)
+  drc=$?
+  echo "pre-commit: $(echo "$out" | grep -Ei 'violation|unconnected' | tr '\n' ' ')"
+  [ $drc -ne 0 ] && { echo "pre-commit: DRC errors in the staged board"; rc=1; }
+fi
+
+[ $rc -ne 0 ] && echo "
+pre-commit: commit blocked. Bypass with:  git commit --no-verify"
+exit $rc

@@ -35,6 +35,17 @@ KiCad GUI — *not* by generating s-expr. Do not hand-place or wire components b
 
 - **KiCad 10.0** on Kubuntu 25.10. Emit only KiCad-10-compatible s-expr; do not downgrade
   the file format version.
+- **A pre-commit hook gates every commit** (`tools/hooks/pre-commit`, symlinked into
+  `.git/hooks/`). It runs `kicad-cli pcb drc` on the *staged* board and `tools/check_layout.py`
+  against `tools/layout-baseline.json`, and blocks on **new** findings only — the baseline
+  accepts what already exists, so it never blocks on the standing backlog. Accept new findings
+  deliberately with `--update-baseline`; bypass once with `git commit --no-verify`.
+  `check_layout.py` covers what DRC structurally cannot express: vias mid-run on a diagonal,
+  segments off 45°, acute (acid-trap) corners, and off-grid via centres.
+  ⚠ Anything that copies a `.kicad_pcb` elsewhere must copy `scratch-001.kicad_dru` and
+  `.kicad_pro` beside it under the **same basename** — KiCad resolves custom rules and
+  netclasses by filename. Without them DRC silently drops every escape-area relaxation and
+  reports ~116 phantom clearance errors.
 - KiCad and Claude Code operate on the **same files**. KiCad rewrites the entire
   `.kicad_sch` on save and will clobber external edits made while it holds unsaved changes.
   **Never co-edit.** Workflow: user saves/closes in KiCad → you read/write → user reloads.
@@ -70,7 +81,7 @@ picks the panel-family logic voltage. This supersedes the 2026-07-29 hard-commit
                                      └─ U5 TPS7A2618 → +1V8_EPD    │
                                             └ R52 0R0 → +1V8_BUFF → J4.3 ┘
                                                                      │
-                                              J4.2 → R54 0R0 → VDD_BUFF
+                                              J4.2 → VDD_BUFF   (no series part)
                                                        ├── J2.6  panel VDD
                                                        ├── U3 VCC ×4 (pins 7/18/31/42)
                                                        └── C23/C25/C26/C27 100n + C29 1u
@@ -95,8 +106,10 @@ Hi-Z through that window; there was no firmware mitigation. Both faults disappea
 any check will catch. **Set the jumper before fitting a panel.**
 
 ⚠ **`J4` can bridge both rails.** Two shunts fitted shorts `+3V3_EPD` to `+1V8_EPD` through
-`R53`+`R52` (both `0R0`) with no current limit, putting ~3.3 V on the panel. `R54` sits on the
-`J4.2` branch and is **not** in that loop — it does not limit this fault. Series resistance
+`R53`+`R52` (both `0R0`) with no current limit, putting ~3.3 V on the panel. **Nothing limits
+this fault** — `J4.2` goes straight to `VDD_BUFF` with no series part. (`R54` is *not* involved:
+it is `1K5` feeding `D2`, the ~2 mA `VBUS` power LED, and never sat on the `J4.2` branch.
+Earlier revisions of this file said otherwise and were wrong.) Series resistance
 cannot fix it either: `R52`/`R53` carry the whole panel+buffer supply and the droop budget from
 U5's 1.8 V down to the panel's 1.7 V minimum is only ~60 mV. Mitigation is procedural — one
 shunt only, silkscreened at the header.
@@ -111,7 +124,7 @@ draw. Measure `VDD_BUFF` under worst-case pattern at bring-up. If it is a proble
 to `+3V3` (upstream of the switch) removes the 10 Ω, at the cost of the PMIC no longer being
 able to gate panel `VDD`. See `DECISIONS.md` 2026-07-31.
 
-`R52`/`R53`/`R54` also keep the rails as separate nets for layout (quiet ~8 mA panel rail vs.
+`R52`/`R53` also keep the rails as separate nets for layout (quiet ~8 mA panel rail vs.
 pulsed 40 MHz buffer rail). Do not delete them, and do not add a second link between rails.
 
 ## Library structure
@@ -138,7 +151,8 @@ pulsed 40 MHz buffer rail). Do not delete them, and do not add a second link bet
     **`Inkwell`**: `RGZ48_4P1X4P1` (PMIC), `DRV0006A` / `DRV0006A_NV` (LDO),
     `FH34SRJ-34S-0.5SH_1x34-2MP_P0.50mm` (EPD FPC). Symbol Footprint fields use the
     `Inkwell:` prefix; 0.1" headers use stock `Connector_PinHeader_2.54mm` footprints.
-  - each `.kicad_sym` keeps a sibling `.bak` from its last edit
+  - **no sibling `.bak` files.** Git supersedes them; `.gitignore` excludes `*.bak*`. Commit
+    before a risky library edit rather than leaving a `.bak` beside it.
 - Stock symbols/footprints are fine where they fit (e.g. USB-C uses stock
   `Connector:USB_C_Receptacle_PowerOnly_6P`; passives use `Device:*`, ground `power:GND`).
 

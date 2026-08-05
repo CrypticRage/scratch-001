@@ -103,4 +103,15 @@
   (pad "5" smd rect (at 0.974999 0 90) (size 0.299999 0.449999) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "6" smd rect (at 0.974999 -0.650001 90) (size 0.299999 0.449999) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "7" smd rect (at 0 0) (size 1 1.599999) (layers "F.Cu" "F.Paste" "F.Mask"))
+	(model "${KIPRJMOD}/lib/footprints.3dshapes/DRV0006A.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

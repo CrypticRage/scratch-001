@@ -88,10 +88,11 @@ Verified at 2026-07-30 close, still current:
       headers without part numbers: `J3`, `J5`, `J4`, `J7`.
 - [ ] **`PASSIVES.md` is out of date.** It lists `R52` as the only `0R0` — `R53` is now also
       `0R0` (`RC0603JR-070RL`), and 1K5 (`RC0603FR-071K5L`) is a new value absent from the table.
-- [ ] **⚠ `CLAUDE.md` correction pending.** It states `J4.2 → R54 0R0 → VDD_BUFF`. **As built,
-      `J4.2` goes straight to `VDD_BUFF` with no series part**, and `R54` is now **1K5** feeding
-      **`D2`**, a ~2 mA `VBUS` power LED. Every sentence there reasoning about "`R54` sits on the
-      `J4.2` branch" is void.
+- [x] ~~**⚠ `CLAUDE.md` correction pending.**~~ *(done 2026-08-04)* It stated
+      `J4.2 → R54 0R0 → VDD_BUFF`. **As built, `J4.2` goes straight to `VDD_BUFF` with no series
+      part**, and `R54` is **1K5** feeding **`D2`**, a ~2 mA `VBUS` power LED. Verified against
+      the board: `R54` p1=`VBUS` p2=`Net-(D2-A)`; `J4` p2=`VDD_BUFF`. CLAUDE.md's rail diagram,
+      the two-shunt warning and the "separate nets" note are all corrected.
 - [ ] **Convert `VB` and `VN` in `pmic.kicad_sch` from local labels to power symbols.** Safe
       today (both PMIC-internal, both flagged), but it is the identical failure mode that
       stranded three `U3` `VCC` pins on 2026-07-31 — a local label is sheet-scoped and will not
