@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 """Layout-discipline checks that KiCad's DRC cannot express.
 
-Usage:  python3 tools/check_layout.py [board.kicad_pcb] [--quiet]
+Usage:  python3 tools/check_layout.py [board.kicad_pcb] [--quiet] [--drc]
 Exit code 1 if any check fails, so it works as a pre-commit hook.
 """
 import sys, os, math, json, re
 from collections import defaultdict
 
 GRID   = 0.1      # mm, the anchor grid for placed points
+GRIDS_OK=(0.1,0.05)  # mm, grid families accepted for placement. 0.05 admitted 2026-08-05:
+                  # fine-pitch escapes cannot always land on 0.1 and the snap pass targets 0.05.
 NOISE  = 0.0005   # mm, "within half a micron of a grid line but not on it"
 ANG_TOL= 0.05     # degrees
+RUNT   = min(GRIDS_OK)  # mm, shortest *deliberate* segment == one step of the FINEST accepted
+                  # grid. Anything shorter proves an endpoint is off every accepted grid, so it
+                  # was not placed by hand - it is a reroute leftover. This is derived, not
+                  # tuned: widening GRIDS_OK necessarily loosens the runt net by the same factor.
 
 def tokenize(s):
     out=[];i=0;n=len(s)
@@ -43,15 +49,24 @@ def val(n,k,i=1):
 
 def load(path):
     tree=parse(tokenize(open(path).read()))
-    pads=set()
+    pads=set(); padgeo=[]
     for fp in kids(tree,'footprint'):
         at=kid(fp,'at'); ox,oy=float(at[1]),float(at[2])
         oa=float(at[3]) if len(at)>3 else 0.0
         r=math.radians(-oa)
+        ref=next((p[2] for p in kids(fp,'property') if len(p)>2 and p[1]=='Reference'),'?')
         for pd in kids(fp,'pad'):
             a=kid(pd,'at'); px,py=float(a[1]),float(a[2])
             dx=px*math.cos(r)-py*math.sin(r); dy=px*math.sin(r)+py*math.cos(r)
             pads.add((round(ox+dx,6),round(oy+dy,6)))
+            # Pad ANGLES are absolute in this file - the footprint rotation is already
+            # folded in (DECISIONS.md 2026-08-01). Pad POSITIONS are relative and rotate.
+            # Adding oa here is the known-wrong model that once claimed 88 phantom shorts.
+            sz=kid(pd,'size'); lay=kid(pd,'layers') or []; rr=val(pd,'roundrect_rratio')
+            padgeo.append(dict(c=(ox+dx,oy+dy), a=float(a[3]) if len(a)>3 else 0.0,
+                               shape=pd[3], w=float(sz[1]), h=float(sz[2]),
+                               rr=float(rr) if rr else 0.25, layers=set(lay[1:]),
+                               net=val(pd,'net') or '', ref=ref, num=pd[1]))
     segs=[]
     for s in kids(tree,'segment'):
         a=kid(s,'start'); b=kid(s,'end')
@@ -62,15 +77,65 @@ def load(path):
         a=kid(v,'at')
         vias.append(dict(p=(float(a[1]),float(a[2])), size=float(val(v,'size')),
                          drill=float(val(v,'drill')), net=val(v,'net')))
-    return segs, vias, pads
+    return segs, vias, pads, padgeo
+
+def in_pad(p,pd):
+    """point inside pad copper. All shapes on this board are convex, so a segment with
+    both endpoints inside is wholly inside."""
+    qx,qy=p[0]-pd['c'][0], p[1]-pd['c'][1]; ra=math.radians(pd['a'])
+    u=qx*math.cos(ra)-qy*math.sin(ra); v=qx*math.sin(ra)+qy*math.cos(ra)
+    hw,hh=pd['w']/2,pd['h']/2; s=pd['shape']
+    if s=='circle': return math.hypot(u,v)<=hw+1e-9
+    if s=='rect':   return abs(u)<=hw+1e-9 and abs(v)<=hh+1e-9
+    if s in ('roundrect','oval'):
+        r=pd['rr']*min(pd['w'],pd['h']) if s=='roundrect' else min(hw,hh)
+        if abs(u)>hw+1e-9 or abs(v)>hh+1e-9: return False
+        du=max(abs(u)-(hw-r),0.0); dv=max(abs(v)-(hh-r),0.0)
+        return du*du+dv*dv<=r*r+1e-9
+    return False
+
+def pad_support(pd,dx,dy):
+    """pad half-extent along a unit direction, in the pad's own frame"""
+    ra=math.radians(pd['a'])
+    u=dx*math.cos(ra)-dy*math.sin(ra); v=dx*math.sin(ra)+dy*math.cos(ra)
+    if pd['shape']=='circle': return pd['w']/2
+    return abs(u)*pd['w']/2+abs(v)*pd['h']/2
+
+def pad_swallows(s,padgeo):
+    """(pad, spilt) if this segment's centreline lies in a same-net pad. spilt = the swept
+    copper escapes the pad edge, which DOES alter the fabricated pad outline."""
+    for pd in padgeo:
+        if pd['net']!=s['net']: continue
+        if not (s['layer'] in pd['layers'] or '*.Cu' in pd['layers']): continue
+        if not (in_pad(s['a'],pd) and in_pad(s['b'],pd)): continue
+        vx,vy=s['b'][0]-s['a'][0], s['b'][1]-s['a'][1]; L=math.hypot(vx,vy)
+        nx,ny=(-vy/L,vx/L) if L>1e-12 else (1.0,0.0)
+        spilt=[c for c in [(q[0]+g*nx*s['w']/2, q[1]+g*ny*s['w']/2)
+                           for q in (s['a'],s['b']) for g in (1,-1)] if not in_pad(c,pd)]
+        return pd,spilt
+    return None,None
 
 def ang(p,q): return math.degrees(math.atan2(q[1]-p[1], q[0]-p[0])) % 360
 def is_diag(a): return abs((a % 90) - 45) < ANG_TOL
 def on45(a):    return min(a % 45, 45 - (a % 45)) < ANG_TOL
 def T(p):       return (round(p[0],4), round(p[1],4))
 
+def pt_seg(p,a,b):
+    """distance from point p to segment ab"""
+    vx,vy=b[0]-a[0],b[1]-a[1]; ll=vx*vx+vy*vy
+    if ll==0: return math.dist(p,a)
+    u=max(0.0,min(1.0,((p[0]-a[0])*vx+(p[1]-a[1])*vy)/ll))
+    return math.hypot(p[0]-(a[0]+u*vx), p[1]-(a[1]+u*vy))
+
+def edge_gap(s,t):
+    """copper edge-to-edge gap between two track segments (centreline dist - half-widths).
+    Endpoint-based, so it under-reports only for crossing segments - which DRC catches."""
+    d=min(pt_seg(s['a'],t['a'],t['b']), pt_seg(s['b'],t['a'],t['b']),
+          pt_seg(t['a'],s['a'],s['b']), pt_seg(t['b'],s['a'],s['b']))
+    return d-(s['w']+t['w'])/2
+
 def check(path):
-    segs, vias, pads = load(path)
+    segs, vias, pads, padgeo = load(path)
     idx=defaultdict(list)
     for i,s in enumerate(segs):
         idx[T(s['a'])].append((i,'a')); idx[T(s['b'])].append((i,'b'))
@@ -101,9 +166,9 @@ def check(path):
             if all(abs(c-round(c/g)*g) < 1e-7 for c in v['p']): fam=g; break
         if fam is None:
             F.append(('via-off-any-grid', P, f"net {v['net']}, lands on no grid down to 0.0125 mm"))
-        elif fam != GRID:
+        elif fam not in GRIDS_OK:
             F.append(('via-off-anchor-grid', P, f"net {v['net']}, on the {fam} mm sub-grid, "
-                      f"not the {GRID} mm anchor grid"))
+                      f"finer than the accepted {'/'.join(str(g) for g in GRIDS_OK)} mm grid(s)"))
 
     # --- segment angles --------------------------------------------------
     for s in segs:
@@ -112,6 +177,79 @@ def check(path):
         if not on45(a):
             F.append(('segment-off-45', T(s['a']),
                       f"net {s['net']}, {a:.3f} deg, len {math.dist(s['a'],s['b']):.3f} mm"))
+
+    # --- runt segments: reroute leftovers ---------------------------------
+    # These are NOT dangling stubs - they are wired at both ends, sitting mid-run
+    # at a corner, which is what makes them render as a "bump". KiCad's own
+    # Cleanup Tracks & Vias will not remove them: it only deletes dangling ends
+    # and merges *collinear* pairs, and a runt at a corner is neither.
+    swallowed=0
+    for s in segs:
+        ln=math.dist(s['a'],s['b'])
+        if ln>=RUNT-1e-6: continue   # eps: a clean one-step segment must not trip on float error
+        # A runt wholly inside its own pad's copper is invisible in the artwork - gerber is a
+        # union, so it contributes nothing. Rerouting it would move the pad entry point (a real
+        # change to exit angle and escape clearance) to fix a no-op. Counted, not listed.
+        # Spilling past the pad edge is the opposite: it reshapes the pad, and DRC is relaxed
+        # to 0.13-0.15 mm at exactly the fine-pitch escapes where that bites (scratch-001.kicad_dru).
+        pd,spilt=pad_swallows(s,padgeo)
+        if pd is not None:
+            if spilt:
+                F.append(('track-runt-spill', T(s['a']),
+                          f"net {s['net']}, {s['layer']}, len {ln*1000:.1f} um inside pad "
+                          f"{pd['ref']}.{pd['num']} but {len(spilt)}/4 copper corners escape it"))
+            else: swallowed+=1
+            continue
+        gap=min((edge_gap(s,t) for t in segs
+                 if t['layer']==s['layer'] and t['net']!=s['net']), default=float('inf'))
+        # is it collinear with a neighbour (an invisible split) or a real kink?
+        kink=False
+        for e in ('a','b'):
+            p=T(s[e]); q=T(s['b'] if e=='a' else s['a'])
+            if p==q: continue
+            out=ang(p,q)
+            for i,e2 in idx.get(p,[]):
+                t=segs[i]
+                if t is s or t['layer']!=s['layer']: continue
+                o=T(t['b'] if e2=='a' else t['a'])
+                if o==p: continue
+                d=abs(ang(p,o)-out)%360; d=min(d,360-d)
+                if abs(d-180)>=ANG_TOL: kink=True
+        F.append(('track-runt', T(s['a']),
+                  f"net {s['net']}, {s['layer']}, len {ln*1000:.1f} um "
+                  f"(< one {RUNT} mm grid step), w {s['w']:.3f}, "
+                  f"{'kinks the run' if kink else 'collinear split'}, "
+                  f"nearest foreign track {gap:.3f} mm"))
+
+    # --- trace enters a pad off-centre far enough to hang over its edge ----
+    # Only meaningful when the trace WOULD fit inside the pad if centred. A 0.3 mm track into
+    # U1's 0.2799 mm pad must overhang - that is the netclass against the land pattern, not a
+    # routing error, and flagging it would bury the real case in 50+ inevitabilities.
+    for s in segs:
+        L=math.dist(s['a'],s['b'])
+        if L<1e-9: continue
+        nx,ny=-(s['b'][1]-s['a'][1])/L, (s['b'][0]-s['a'][0])/L
+        for pd in padgeo:
+            if pd['net']!=s['net']: continue
+            if not (s['layer'] in pd['layers'] or '*.Cu' in pd['layers']): continue
+            ins=[e for e in ('a','b') if in_pad(s[e],pd)]
+            if len(ins)!=1: continue
+            p=s[ins[0]]
+            room=pad_support(pd,nx,ny)
+            if s['w']/2 > room-1e-6: continue          # cannot fit even centred
+            over=abs((p[0]-pd['c'][0])*nx+(p[1]-pd['c'][1])*ny) + s['w']/2 - room
+            if over>0.005:
+                F.append(('pad-entry-offset', T(p),
+                          f"net {s['net']}, {s['layer']}, pad {pd['ref']}.{pd['num']} - "
+                          f"{s['w']:.2f} mm trace enters off-centre and overhangs the pad edge "
+                          f"by {over*1000:.0f} um (it would fit centred)"))
+
+    if swallowed:
+        F.append(('track-runt-in-pad', None, f"{swallowed} runt(s) lie wholly inside their own "
+                  f"pad's copper - invisible in the artwork, safe to leave. KiCad's "
+                  f"Tools > Cleanup Tracks & Vias > 'Delete tracks fully inside pads' clears "
+                  f"them - but that checkbox has no length limit and takes 51 segments on this "
+                  f"board, including 3 inside U1's EPAD. Prefer selective deletion"))
 
     # --- acute corners (same layer, included angle < 90) ------------------
     for pt,lst in idx.items():
@@ -142,14 +280,44 @@ def check(path):
                   f"(pad-centre endpoints excluded - those follow the land pattern)"))
     return F
 
+# Reported but never gated. Via grid placement is a judgement call, not a defect: the four GND
+# stitching vias at y=128.05 sit on a 7.62 mm (0.300 in) pitch because their legs land on J5.26 /
+# .20 / .14 / .8 - every third pin of a 2.54 mm header. They follow an imperial land pattern, and
+# snapping them to a metric grid would be bending the board to suit the rule. Keep the visibility,
+# drop the block. (2026-08-05)
+ADVISORY = {'via-off-any-grid','via-off-anchor-grid'}
+
 def fingerprint(F):
     """Stable identity per finding. Aggregate rules keep a count instead."""
     fp=defaultdict(int); loc=set()
     for rule,l,det in F:
+        if rule in ADVISORY: continue
         if l is None:
             m=re.match(r'(\d+)',det); fp[rule]=int(m.group(1)) if m else fp[rule]+1
         else: loc.add(f"{rule}|{l[0]:.4f},{l[1]:.4f}")
     return {'located':sorted(loc),'counted':dict(fp)}
+
+def run_drc(path, severity='error'):
+    """Invoke KiCad's own DRC. Opt-in (--drc) because it is ~100x slower than these checks and,
+    unlike them, is PATH-SENSITIVE: kicad-cli resolves .kicad_dru, .kicad_pro, fp-lib-table and
+    lib/ from files sitting beside the board under the same basename. Copy a board somewhere
+    without them and DRC silently drops every custom rule - phantom clearance errors with the
+    first two missing, phantom lib_footprint_issues with the last two."""
+    import shutil, subprocess
+    if not shutil.which('kicad-cli'):
+        print("drc: kicad-cli not found, skipped"); return 0
+    d=os.path.dirname(os.path.abspath(path)); base=os.path.basename(path)[:-len('.kicad_pcb')]
+    missing=[f for f in (f"{base}.kicad_dru",f"{base}.kicad_pro","fp-lib-table")
+             if not os.path.exists(os.path.join(d,f))]
+    if missing:
+        print(f"drc: WARNING - {', '.join(missing)} not beside the board; "
+              f"custom rules and libraries will not resolve")
+    r=subprocess.run(['kicad-cli','pcb','drc',f'--severity-{severity}','--exit-code-violations',
+                      '-o','/dev/null',path], capture_output=True, text=True)
+    for ln in r.stdout.splitlines():
+        if re.search(r'violation|unconnected', ln, re.I): print(f"drc: {ln.strip()}")
+    if r.returncode: print(f"drc: FAILED (severity={severity})")
+    return 1 if r.returncode else 0
 
 def main():
     args=[a for a in sys.argv[1:] if not a.startswith('--')]
@@ -170,6 +338,8 @@ def main():
         try: base=json.load(open(bl))
         except FileNotFoundError:
             print(f"no baseline at {bl} - run with --update-baseline first"); return 1
+        # stale baseline entries for now-advisory rules must not count as "fixed"
+        base['located']=[x for x in base['located'] if x.split('|')[0] not in ADVISORY]
         new=[x for x in cur['located'] if x not in set(base['located'])]
         grew=[(k,v,base['counted'].get(k,0)) for k,v in cur['counted'].items()
               if v > base['counted'].get(k,0)]
@@ -177,7 +347,7 @@ def main():
             fixed=len(set(base['located']))-len(set(cur['located']))
             print(f"layout check: no new findings"
                   + (f" ({fixed} fewer than baseline - consider --update-baseline)" if fixed>0 else ""))
-            return 0
+            return run_drc(path) if '--drc' in sys.argv else 0
         print("layout check: NEW findings not in the baseline\n")
         for x in new:
             rule,loc=x.split('|'); print(f"    {rule:22s} at ({loc})")
@@ -188,17 +358,20 @@ def main():
         return 1
     by=defaultdict(list)
     for rule,loc,det in F: by[rule].append((loc,det))
-    order=['via-mid-diagonal','via-off-any-grid','segment-off-45','acute-corner',
-           'via-off-anchor-grid','grid-noise']
+    order=['via-mid-diagonal','via-off-any-grid','track-runt-spill','pad-entry-offset','track-runt','segment-off-45',
+           'acute-corner','via-off-anchor-grid','track-runt-in-pad','grid-noise']
     for rule in order:
         if rule not in by: continue
-        print(f"\n{rule}  ({len(by[rule])})")
+        print(f"\n{rule}  ({len(by[rule])})"
+              + ("   [advisory - reported, never gated]" if rule in ADVISORY else ""))
         for loc,det in by[rule][:40 if not quiet else 5]:
             print(f"    {str(loc) if loc else '':22s} {det}")
         if len(by[rule])>(40 if not quiet else 5):
             print(f"    ... {len(by[rule])-(40 if not quiet else 5)} more")
     print(f"\n{len(F)} finding(s) across {len(by)} rule(s)" if F else "\nclean")
-    return 1 if F else 0
+    rc = 1 if [f for f in F if f[0] not in ADVISORY] else 0
+    if '--drc' in sys.argv: rc = run_drc(path) or rc
+    return rc
 
 if __name__=='__main__':
     sys.exit(main())

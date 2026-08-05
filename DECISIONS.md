@@ -2376,3 +2376,306 @@ generates it; the gate caught it within one commit.
   and custom footprints are where that lands parts backwards.
 - **`L2` (`LQH44PN4R7MPOL`) uses `L_APV_ANR4018.step`** as a dimensional stand-in on an assumed
   ~1.8 mm height. Verify against the Murata datasheet.
+
+## 2026-08-05 — `track-runt`: reroute leftovers are found by length, not by proximity
+
+Reroutes in the GUI leave short segments behind, wired at both ends, sitting mid-run at a
+corner. They render as a visible **bump** on an otherwise straight run — first noticed on the
+`+3V3` runs. `tools/check_layout.py` gains a `track-runt` rule; **27 findings**, deliberately
+*not* baselined, to be fixed by hand.
+
+### The threshold is derived, not tuned
+
+**The shortest segment that can be placed deliberately is one step of the finest accepted grid.**
+Anything shorter proves an endpoint is off *every* accepted grid, so no hand placed it — it is a
+leftover. `RUNT = min(GRIDS_OK)` therefore needs no calibration.
+
+⚠ **Amended the same day: `GRIDS_OK = (0.1, 0.05)`, so `RUNT` is 0.05 mm, not 0.1.** Fine-pitch
+escapes cannot always land on 0.1 mm and the snap pass targets 0.05. This dropped
+`via-off-anchor-grid` from 29 to 6 (the remainder are on 0.025/0.0125) and left
+`via-off-any-grid` at 19 untouched — correct, since those land on no grid at all.
+**Widening the accepted grid necessarily loosens the runt net by the same factor**: on the
+pre-fix board it caught 4 instead of 10. Some of that loss is right — 0.0707 mm is 0.05·√2, a
+legitimate diagonal step — but a pure length test can no longer separate that from 0.0519 mm,
+which sits between a 0.05 orthogonal step and a 0.0707 diagonal one and so has an endpoint off
+every accepted grid. An endpoint-on-grid test recovers 3 of the 6 at zero cost on the current
+board; noted as available, not yet adopted.
+
+Against the original 0.1 mm-only threshold it landed in a real gap in the data:
+below 0.1 mm every segment is junk (0.1 µm, 1.2 µm, 14.7 µm, 35.4 µm, 70.7 µm), while at 0.1 mm
+and above the lengths are clean grid steps and legitimate 45° chamfers — 0.1414 mm is one
+diagonal step, 0.2828 mm is two. This makes `track-runt` the **located** counterpart to the
+aggregate `grid-noise` rule: same root cause, but it names the segment instead of counting
+coordinates.
+
+⚠ The comparison needs an epsilon (`ln >= RUNT - 1e-6`). Without it a clean one-grid-step
+segment trips the rule on float error — `math.dist` over `(129.6, 93.0) → (129.7, 93.0)` returns
+0.09999999999999432. Two legitimate segments were flagged before the epsilon went in.
+
+### Two working assumptions that were wrong
+
+**They are not dangling stubs.** A check for endpoints touching no other segment, via, pad, or
+T-junction finds **zero** on this board. All 27 are connected at *both* ends. That is exactly why
+they read as a bump rather than a whisker, and it is why the search had to be for short segments
+rather than for loose ends.
+
+**Proximity does not discriminate.** The initial rule was "short *and* close to other copper".
+Measuring edge-to-edge gap to the nearest foreign-net track for all 27, the minimum is
+**0.350 mm** — every one is comfortably clear, so a proximity gate would have caught none of
+them. Length alone does the work. The gap is still reported per finding, as triage for a future
+runt that does land in a tight escape.
+
+### KiCad's own cleanup does not cover this
+
+`Cleanup Tracks & Vias` deletes dangling ends and merges *collinear* pairs. **22 of the 27 kink
+the run** and are neither, so they survive it. The rule reports which class each finding is in;
+the 5 collinear splits are invisible on the board and are the only ones cleanup would take.
+
+Separately there are **26 mergeable collinear joints** board-wide — harmless, invisible, and
+exactly what cleanup handles. Left out of the checker rather than add 26 baseline entries of
+noise.
+
+### Open
+
+- **27 `track-runt` findings unfixed**; the pre-commit hook blocks until they are cleared or
+  accepted with `--update-baseline`. Fixing them will also draw down the `grid-noise` count,
+  which stands at 109 coordinates.
+
+### Addendum — pad-aware classification: 19 runts, only 6 actionable
+
+A runt wholly inside its own pad's copper is **invisible in the fabricated artwork** — gerber is
+a union, so it contributes nothing. Verified against the *swept copper rectangle*, not just the
+centreline: all 13 such runts have all four corners inside the pad, zero spill. Rerouting one
+would move the pad entry point — a real change to exit angle and escape clearance — to fix a
+no-op, so they are counted as `track-runt-in-pad` and left off the fix list. KiCad's
+`Tools → Cleanup Tracks & Vias → "Delete tracks fully inside pads"` clears them — but see the
+warning below before using it.
+
+⚠ **Do not use that checkbox as a blanket sweep.** Verified against KiCad 10.0.5's own strings,
+its tooltip is *"Delete tracks that have both start and end positions inside of a pad"* — the
+same centreline test used here, but with **no length limit**. On this board it removes **51**
+segments, not 13: 1.8 mm inside `L1.1`, 1.77 mm ×2 and 1.06 mm inside `U1.49`, and 35 others
+above the runt threshold. All are electrically safe in isolation, since pad copper subsumes
+them — but three of them sit inside the **`U1` EPAD**, which is on **`VN`, not `GND`**
+(`DECISIONS.md` 2026-07-2x, line ~1353), and this project has a documented history of EPAD/`VN`
+connectivity regressions that **ERC and DRC both stay green through**. A global checkbox is the
+wrong instrument there. Delete selectively, or leave them — they cost nothing.
+
+(The label previously recorded here, *"Delete tracks in pad areas"*, does not exist in KiCad 10.)
+
+The opposite case gets its own located rule, `track-runt-spill`: copper escaping the pad edge
+**reshapes the pad**, and `scratch-001.kicad_dru` relaxes clearance to 0.13–0.15 mm at exactly
+the fine-pitch escapes where that bites. Currently zero.
+
+**`pad-entry-offset`** covers what the runt rule structurally could not see: a *long* trace that
+enters a pad off-centre and hangs over its edge. Found by eye at `C4.1` — a 3.15 mm VBUS run
+entering at `x=130.625` against a pad centreline of `131.050`, overhanging the pad edge by
+**75 µm**, with a redundant 0.601 mm diagonal walking to the pad centre inside the copper. Both
+coordinates sit on the 0.025 mm sub-grid.
+
+⚠ The rule fires **only when the trace would fit inside the pad if centred**. Without that guard
+it reports 55 findings, ~50 of them inevitable: `U1`'s pads are **0.2799 mm** wide and the
+netclass track is 0.3 mm, so that copper must overhang — it is the land pattern against the
+netclass, not a routing error. With the guard: **exactly one finding board-wide**, the one
+spotted by eye. Independent agreement between the visual catch and the geometric rule.
+
+### Pad-exit obliquity surveyed, nothing to fix
+
+457 track-to-pad exits: 413 near-perpendicular (<15°), 32 at 15–45°, 12 at 45–60°, and **none
+above 60°**. No grazing exits anywhere, so no acid traps from pad entry. The 13 exits within
+0.1 mm of a pad corner are benign — the two at 0.000 mm are `U1.49` (the RGZ48 thermal pad,
+4.1 mm) and `J4.1` (a 0.1" header). No rule added; the metric found nothing worth gating on.
+
+### The pad-geometry model was calibrated before its findings were trusted
+
+Per the 2026-08-01 lesson. Running the point-in-pad test both ways against a DRC-clean board:
+the correct model (pad angles **absolute**) gives 557 endpoints in their own-net pad and
+**0 foreign**; the known-wrong model (footprint rotation double-counted) gives **88 foreign** —
+reproducing the exact phantom-short count from 2026-08-01. The 88 is the historical bug,
+recovered independently.
+
+⚠ **KiCad 10 stores nets as name strings**, `(net "/Connectors/EPD-D0")`, in both segments and
+pads — no net number, so there is no number→name table to consult. Indexing element 2 for a pad
+net silently yields `None`, which makes every pad compare unequal to every track and inverts the
+calibration to 0 own-net / 557 foreign. It looks exactly like a rotation error and is not one.
+
+### Snap sweep: grid-noise 232 → 0
+
+The reroute session re-seeded the sub-micron residue that the 2026-08-04 sweep had driven to 8.
+A second sweep cleared it: **217 coordinate pairs moved, largest displacement 441 nm**, across
+204 track endpoints and 13 via centres. `grid-noise` **232 → 0** — below the previously
+documented floor of 8 — and `via-off-any-grid` **19 → 6**. DRC stayed at **0 violations, 0
+unconnected**. Total findings 39 → 26.
+
+The sweep is de-noising, not re-placing: a coordinate moves **only if it already lies within
+0.5 µm of a grid line**, so nothing is relocated to a coarser grid and no deliberate placement
+changes. Edits are textual on the numeric tokens only — no s-expr round-trip, which would risk
+reformatting the whole board — with a line-count assertion as a guard.
+
+**354 endpoints sitting on pad centres were left alone**, per the 2026-08-04 finding that
+snapping those pulls the track off a pad whose land pattern answers to the datasheet, not to a
+grid. Skipping them is what took the move count from 283 to 217.
+
+**The 6 remaining `via-off-any-grid` are not residue** — they are off-grid by more than the
+0.5 µm window, so the sweep correctly declined them. Four are GND at `y=128.05` on
+`x = 145.57 / 153.19 / 160.81 / 168.43`: an exact **7.62 mm (0.300 inch)** pitch. These are
+imperial-referenced placements, not noise, and should be judged as such rather than snapped.
+
+⚠ **`fp-lib-table` and `lib/` are load-bearing for DRC too.** The trial copy carried
+`.kicad_dru` and `.kicad_pro` as CLAUDE.md requires, and DRC still reported **6 violations** —
+all `lib_footprint_issues`, "the current configuration does not include the footprint library
+'Inkwell'". They vanished once `fp-lib-table` and `lib/` were copied alongside. Same class of
+trap as the `.kicad_dru` one, a different sidecar: **anything that copies a `.kicad_pcb`
+elsewhere for DRC needs the library tables too**, or it reports phantom footprint errors on a
+clean board. Verified: 0 violations with them present.
+
+### KiCad overwrote the snap — an absent `.lck` is not proof of safety
+
+The snapped board was written at **12:20:08**; KiCad saved its own held copy at **12:41:23** and
+the sweep was gone — `grid-noise` back to 131, `track-runt` back to 2. This is the 2026-08-04
+failure repeating, and the reason it was not anticipated is worth recording: **`~<board>.kicad_pcb.lck`
+existed and then vanished, and its absence was read as "safe to write."** It is not. The lock
+tracks an open PCB *editor window*; the application still held the board in memory and re-emitted
+it on save. **The only safe precondition is `pgrep kicad` returning nothing.**
+
+Nothing was lost, because the snapped board had already been staged — `git show :scratch-001.kicad_pcb`
+held it intact at 26 findings. **Staging is a usable checkpoint against this failure mode.**
+
+### The two via-grid rules are advisory, never gated
+
+`via-off-any-grid` and `via-off-anchor-grid` are now in `ADVISORY`: still printed in the report
+and marked as such, but excluded from the fingerprint, so they can never block a commit. The evidence that settled it:
+the four GND stitching vias at `y=128.05` have legs landing on **`J5.26` / `.20` / `.14` / `.8`** —
+every third pin of a 2.54 mm header, which is exactly the 7.62 mm (0.300 in) pitch flagged
+earlier. They follow an imperial land pattern. Snapping them to a metric grid would be bending
+the board to suit the rule.
+
+⚠ **A via cannot be nudged without breaking 45° unless the nudge is parallel to every leg.**
+Translating a via moves one end of each leg while the far end stays, so the angular error is
+roughly `nudge / leg_length`. A 25 µm nudge on a 0.8 mm leg is 1.8°; on `~{PMIC-INT}`'s 108 µm
+stub, 4.3°. Of 16 off-grid vias only **one** (`136.875, 91.925` — single leg at 135°, nudge
+collinear at 315°) is angle-neutral. The rest need the interactive router, which reflows the legs;
+a script that translates endpoints cannot. This is why the rules are advisory rather than fixed.
+
+### Second snap, and the zero-length segments it creates
+
+86 coordinate pairs moved, largest **80.6 nm** — the top entry being `122.800057, 120.550057`,
+the *exact* coordinate recorded on 2026-08-04 as a fresh GUI artifact. **That generator is still
+active**, one editing session later.
+
+The sweep again collapsed near-zero segments to exactly zero (3 of them), which DRC read as one
+`track_dangling` and one `tracks_crossing`. `tools/…/rmzero.py` drops any segment whose start
+equals its end. Net effect: DRC **11 → 10**, an improvement over the pre-snap board, not a
+regression.
+
+### ⚠ 8 of 10 remaining DRC violations were stale zone fills, not defects
+
+`kicad-cli pcb drc --refill-zones` (no `--save-board`, board md5 unchanged) drops the count
+**10 → 2**. Every via-against-GND-zone `clearance` and `hole_clearance` at *"actual 0.0000 mm"*
+was a stale fill. **Read "actual 0.0000 mm" against a zone as stale-fill until proven otherwise.**
+
+The fill was **not** saved from the CLI deliberately: `DECISIONS.md` requires confirming after
+every zone fill that U1's EPAD and PBKG still net to `VN` and no GND pour touches the 16 thermal
+vias — a failure that **ERC and DRC both stay green through**, so a CLI refill would be an
+unverifiable change. Refill in the GUI and run that check.
+
+**The 2 genuine violations, both from the 12:41 editing session:**
+- `track_dangling` — `(131.5, 108.8) → (131.2, 108.8)`, B.Cu, `+3V3`, 0.3 mm. The `131.5` end has
+  no peer segment, no via and no pad. A true dangling stub, and one the `track-runt` rule cannot
+  see: at 0.3 mm it is far above the runt threshold. Dangling-end detection is a separate check.
+- `track_not_centered_on_via` — track ends at `y=117.45`, via centre is `y=117.40`. A 0.05 mm
+  shortfall. (DRC reports the track at `131.9501`; that string does not occur in the file — it is
+  DRC's own rounding, not residue.)
+
+⚠ **The pre-commit hook will block on DRC, not just the layout check** — 9 errors under
+`--severity-error`, 8 of them the stale fills. Refilling zones in the GUI is a prerequisite for
+committing this board, not an optional tidy-up.
+
+### `snap.py` extended to footprint origins — and it needs a fixed point
+
+The sweep originally covered track endpoints and via centres only. **Footprint origins carry the
+same residue**, and the CPL inherits it: `fab/scratch-001-CPL.csv` carried `C12` at `146.6001`
+and `C19` at `127.4501` straight out of the placement file. 12 origins were off by 57–58 nm
+(`C12/19/20/21/23/24/27/29`, `R13/44/53`, `U2`).
+
+A further **15 origins are off by ~5 µm and are deliberate**: they sit on 2.54 / 5.08 mm
+spacings — the same imperial placement as the `J5` stitching vias. Outside the 0.5 µm window,
+so the sweep declines them by construction. No special-casing needed.
+
+⚠ **Snapping an origin moves its pads, which orphans every track endpoint that was sitting on a
+pad centre.** Those endpoints lose their pad-centre exclusion and become snappable — so one pass
+leaves the board *worse* by that measure: `grid-noise` went 0 → 57 after the origin pass. A
+second pass cleared it (37 endpoints), a third moved nothing. `snap.py` now **iterates to a fixed
+point** rather than leaving a half-done board behind.
+
+Both scripts **refuse to run while KiCad is open**, checking `pgrep -f 'bin/kicad|pcbnew'` rather
+than the `.lck` file — the distinction that cost a full sweep earlier the same day.
+
+### Removed `power_flags.kicad_sch`
+
+A 161-byte orphan: no symbols, no `lib_symbols`, **zero `PWR_FLAG` instances**, and referenced by
+nothing — the root sheet lists only `connectors` / `pmic` / `power`. The four required flags live
+in `power.kicad_sch` (18), `pmic.kicad_sch` (12) and `connectors.kicad_sch` (6), so the CLAUDE.md
+requirement is unaffected. The filename implied it held them; it never did.
+
+### `fab/` is generated and stays out of the commit
+
+Regenerated by `tools/make-fab.sh` from the board, so committing it alongside a board change just
+duplicates state that can be rebuilt. Three files remain tracked from earlier releases
+(`-BOM-jlcpcb.csv`, `-BOM-search.csv`, `-CPL.csv`); untracking them is a separate decision.
+
+### Correction: KiCad 10 *does* have a `track_angle` constraint
+
+The 2026-08-04 entry claims "there is no constraint type for track angle or connectivity
+topology". **The first half is wrong.** KiCad 10.0.5 ships `DRC_TEST_PROVIDER_TRACK_ANGLE` with a
+"Checking track angles..." pass and a `track_angle` constraint. Verified empirically on a trial
+copy, not asserted from the binary alone:
+
+```
+(rule "probe" (constraint track_angle (min 90)))   -> 18 violations
+   12 @ actual 45.000 deg   the board's normal 45 deg corners
+    6 @ actual  0.000 deg
+(rule "probe" (constraint track_angle (min 44)))   ->  6 violations, all 0.000 deg
+```
+
+It measures the **turn angle between two connected segments**, not absolute heading. The 6 at
+0.000° are 3 distinct collinear joints (each reported once per segment ordering) — at
+`(139.1, 98.6)` `PMIC-VCOM-CTRL`, `(150.5, 94.75)` `VDD_BUFF`, `(131.95, 117.9)` `+3V3`. These
+are the redundant collinear splits noted earlier and left out of `check_layout.py`; **DRC can
+express them natively.**
+
+What this does *not* replace: `segment-off-45` tests a segment's **absolute** heading against
+45°, which `track_angle` cannot see — a run at 12° with consistent 90° corners passes
+`track_angle` and fails ours. `acute-corner` is the closer overlap and could plausibly move into
+`.kicad_dru`. Runts, pad classification, `pad-entry-offset` and grid families remain outside the
+vocabulary entirely.
+
+### Why DRC cannot take custom Python rules
+
+The engine is C++ and its rule vocabulary is **closed**. `.kicad_dru` is declarative, with 16
+constraint types (`assertion`, `clearance`, `creepage`, `diff_pair_gap`, `diff_pair_uncoupled`,
+`disallow`, `edge_clearance`, `length`, `min_resolved_spokes`, `physical_clearance`,
+`physical_hole_clearance`, `skew`, `text_height`, `thermal_relief_gap`, `track_angle`,
+`via_count`) served by a fixed set of `DRC_TEST_PROVIDER_*` classes.
+
+The `pcbnew` SWIG API exposes `WriteDRCReport(BOARD, filename, units, reportAllTrackErrors)` and
+`PCB_MARKER`, so Python can **invoke** DRC and **read** its results — but there is no registration
+hook for a rule or a test provider. The newer IPC API (`libkiapi.so.10.0.5` is installed; the
+`kipy` bindings are not) drives KiCad from outside over a socket, which is the same relationship:
+a client, not a participant.
+
+**So the boundary is: Python can drive DRC and read its output; it cannot extend it.** Anything
+outside the closed vocabulary has to be computed externally against the `.kicad_pcb` — which is
+precisely what `check_layout.py` is, and why it is not redundant with DRC.
+
+### `check_layout.py --drc`
+
+Added as **opt-in**, not default. The geometry checks are ~100x faster and have no external
+dependency; DRC spawns a process and is **path-sensitive** — `kicad-cli` resolves `.kicad_dru`,
+`.kicad_pro`, `fp-lib-table` and `lib/` from beside the board by basename. `--drc` warns when
+those are missing rather than silently reporting a clean board under default rules. The
+pre-commit hook keeps running the two separately, so a DRC failure stays distinguishable from a
+layout-discipline failure.
+
+⚠ Fixed while wiring it up: the non-baseline path returned `1 if F else 0`, so a board whose only
+findings were **advisory** would still have exited non-zero.

@@ -28,3 +28,4 @@ fab/drc.rpt
 fab/pos-raw.csv
 *-drc.rpt
 *-gerbers.zip
+__pycache__/
