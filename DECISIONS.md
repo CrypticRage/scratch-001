@@ -2194,3 +2194,185 @@ and the land pattern was verified against the original TI package drawing. **Not
 2026-08-01 pad-rotation fault, where 44 footprints had pads counter-rotated 90° against their
 bodies and every other check passed. If this warning ever needs silencing, exclude the single
 item — never the rule.
+
+## 2026-08-04 — Fab release: part numbers, BOM resync, thermal-via tenting, layout gate
+
+### `TPS65186RGZR` → `RGZT`: the same part, and the only one that can be built
+
+`RGZR` and `RGZT` are the identical die in the identical package — TI's own package table
+gives both as VQFN, package drawing **RGZ**, 48 pins. The suffix encodes **reel quantity
+only**: 2500 vs 250. JLC stocks both:
+
+```
+TPS65186RGZR   C165903    Extended   stock  4   $7.05
+TPS65186RGZT   C2863185   Extended   stock 62   $3.55
+```
+
+The decision was not really about the 2× price. **`RGZR` had 4 in stock against a 5-board
+minimum order** — the part the BOM specified could not have built even the smallest run.
+Footprint `Inkwell:RGZ48_4P1X4P1` fits either without change.
+
+Part numbers across the four TI devices were normalised to the convention CLAUDE.md already
+stated but only `SN74AUC16244` followed — **base part as `Value`, full ordering code in `MPN`**.
+`U1` `TPS65186` / `TPS65186RGZT`, `U2` `TPS7A2633` / `TPS7A2633DRVR`, `U5` `TPS7A2618` /
+`TPS7A2618DRVR`. The PMIC **library symbol had carried no `MPN` field at all**, so a fresh
+placement inherited nothing; it does now. Symbol *names* were left alone — renaming them would
+touch every `lib_id` for no electrical gain, and the symbol legitimately describes the RGZ
+package either way.
+
+### The BOM had drifted from the board
+
+Three errors, all of which would have reached the assembler:
+
+- **`J3`** was in the BOM and absent from the board since 2026-08-01.
+- **`R47` / `R55`** — the BOM still listed `R47`, the exact error commit `9e5ab7c` identified in
+  `PASSIVES.md` and the channel map. The board has `R55`. A 33R series resistor on the EPD data
+  bus would have gone unplaced while a non-existent designator was ordered.
+- **`J5` footprint** read `PinHeader_2x16_..._Horizontal`; the board is `..._Vertical_SMD`.
+
+Regenerated from the board, which is authoritative for designator, value and footprint. Curated
+columns (`MPN`, `LCSC Part#`, `Voltage`, `Dielectric`, `Tolerance`, `TCR`, `DNP`,
+`DatasheetCritical`) were merged on **(Value, Footprint)**, never on designator — per CLAUDE.md's
+rule that a repurposed designator must not inherit a stale part number. Zero curated values were
+lost. 39 rows / 104 placements → **38 rows / 103 placements**, matching the board exactly.
+
+### Sourcing: what was substituted and what was held
+
+LCSC coverage went 22 → 69 of 103 placements. Ten rows moved to JLC Basic parts — eight
+UNI-ROYAL `0603WAF` resistors and two MLCCs — removing roughly thirty Extended feeder fees,
+which on a $7 bare board is the dominant assembly cost at this quantity.
+
+Three capacitor rows were **not** substituted:
+
+- **`C29` (`1u` 0603).** The only Basic candidate is `CL10A105KB8NNNC`. In Samsung's scheme the
+  middle letter is the dielectric — **`A` = X5R against the specified `B` = X7R**. `C29` is the
+  `VDD_BUFF` bulk cap CLAUDE.md requires; a silent dielectric downgrade there is exactly the
+  class of substitution the `DatasheetCritical` column exists to prevent.
+- **`10u`/0805 and `100n`/0805** had no match in the reference list used. That list is ~691 parts
+  against JLC's much larger Basic library, so "no match" means "not found here", not "not Basic".
+
+⚠ **The four 0.1 % `RT0603BRD` rows are now marked `DatasheetCritical`.** They were unprotected,
+and tracing them showed they are not all the same thing:
+
+```
+R2 1M0   VDDH -> Net-(U1-VDDH_FB)  ┐ VDDH feedback divider
+R3 41K2  Net-(U1-VDDH_FB) -> GND   ┘
+R5 1M0   VEE  -> Net-(U1-VEE_FB)   ┐ VEE feedback divider
+R6 52K3  Net-(U1-VEE_FB)  -> GND   ┘
+R4 43K0  Net-(U1-TS) -> GND          shunt across the 10K NTC (TH1) on the PMIC's TS pin
+```
+
+`R4` sets no rail — it linearises the thermistor curve the PMIC reads, which drives **VCOM
+temperature compensation**. A 1 % substitute moves rails in the first four cases and the apparent
+panel temperature in the fifth. Both fail silently.
+
+`J4`/`J7` resolved to `C49257` (BOOMELE `2.54-1*3PPin`, through-hole, gold-plated, 3 A).
+
+### `J5` → DNP: the footprint has no part behind it
+
+`J5` is `PinHeader_2x16_P2.54mm_Vertical_SMD` — 32 SMD pads, no holes. No 2.54 mm **2×16 SMD**
+dual-row header could be found in LCSC's catalogue; the SMD dual-row range is sparse and small
+(2×2, 2×3, 2×6, and 2×20 receptacles). It is the logic-analyzer probe header, so fit-on-demand
+is defensible: set **DNP in the schematic, board and BOM together** so the CPL drops it too.
+
+Note the board had *already* carried `(attr smd dnp)` on `J5` from an earlier pcbnew edit, with
+the schematic disagreeing. That was cleared as accidental before this was understood, then
+re-applied deliberately once it was. The lesson is the flag belongs in eeschema — set on the
+board alone it is invisible to ERC and silently drops the part from the CPL.
+
+### U1 thermal vias tented bottom-side
+
+The 16 barrels in U1's 4.1 mm exposed pad were declared `(layers "*.Cu" "*.Mask")` — mask
+openings on **both** faces. Two consequences: solder drains through 16 open 0.3 mm pipes during
+reflow, thinning the thermal joint and beading on the underside; and the back of the board
+carried **16 exposed `VN` (−16 V) rings** in an otherwise empty area, which is a probing hazard
+on a bench coupon.
+
+Changed to `(layers "*.Cu" "F.Mask")` in both the library footprint and the board copy. B.Mask
+apertures under the pad go **16 → 0**; F.Mask is unchanged so the barrels still wet into the
+joint from above.
+
+Two things this decision is *not*:
+
+- **Not a copper problem.** Pouring copper — the instinct that worked for `vn_epad_escape` —
+  cannot close a drilled hole. The pad already has 4.1 mm of solid F.Cu plus plated barrels; more
+  copper just widens the ring around the same open pipe. It is a mask-layer fix.
+- **Not reachable from JLC's `Via Covering` dropdown.** Those 16 holes are *pads* in the
+  footprint, not vias, so the fab's via-plugging option never applies to them. Had they been real
+  vias, `Epoxy Filled & Capped` would have been the textbook via-in-pad answer — at extra cost,
+  and unnecessary here because the footprint already carries a windowpaned paste pattern
+  (12 `fp_poly` on F.Mask, 36 on F.Paste) that limits solder volume.
+
+⚠ At 0.3 mm the fab's mask will probably bridge the opening but is not guaranteed to seal it.
+That does not undermine the fix: solder beads on the underside because it finds a **wettable
+copper ring**. With the ring masked there is nothing to wet.
+
+### Layout discipline: a grid system, and a gate for what DRC cannot express
+
+The board carried three colliding coordinate families: the 0.1 mm routing grid; land-pattern
+half-pitch residue (U3's 7.425 mm row span lands on 0.0125, U1 and J2 on 0.025/0.05); and
+2.54 mm imperial headers, which never agree with a metric grid. **No single grid can hold pads,
+and that is not fixable.** The rule adopted is to grid the *decisions*, not the *pads*: every
+point you place (via centre, elbow vertex, free endpoint) sits on 0.1 mm, and the first segment
+off a pad is a breakout allowed to absorb the residue.
+
+A sweep snapped each coordinate to the finest grid family it was already within 0.5 µm of —
+322 of 325 junction points and all 18 footprint origins, largest move **624 nm**, three points
+gated out because snapping them would have breached clearance. Sub-micron contamination went
+**575 → 8** free points. The residual floor is 53 coordinates that sit on pad centres, where
+snapping would pull the track *off* the pad; removing those would mean editing land patterns to
+suit a grid rather than the datasheet, which is backwards.
+
+The sweep collapsed several near-zero segments to exactly zero, and DRC flagged two as dangling.
+**Seven zero-length segments** were removed board-wide.
+
+`tools/check_layout.py` plus a pre-commit hook now gate this. It covers what DRC structurally
+cannot express — there is no constraint type for track angle or connectivity topology, and
+`assertion` exposes no such property. It blocks on **new** findings against
+`tools/layout-baseline.json` only, so it never blocks on the standing backlog.
+
+Its first useful catch corrected an earlier undercount: five vias sit mid-run on a diagonal, not
+two. A test comparing only F.Cu-against-B.Cu legs missed three that sit mid-run on a **same-layer
+collinear diagonal** — the case most visible by eye.
+
+⚠ **Anything that copies a `.kicad_pcb` elsewhere must copy `scratch-001.kicad_dru` and
+`.kicad_pro` beside it under the same basename.** KiCad resolves custom rules and netclasses by
+filename. The pre-commit hook originally extracted the staged board as `staged.kicad_pcb`, lost
+every escape-area relaxation, and reported **116 phantom clearance errors** on a board that is
+DRC-clean.
+
+### Two process notes
+
+**KiCad overwrote an external edit, exactly as CLAUDE.md warns.** A stub removal was written to
+disk, reported success, and vanished twelve seconds later when KiCad saved its held copy —
+restoring the segment and recomputing every zone fill. Diagnosed by elimination: `kicad-cli pcb
+drc` and `export gerbers --check-zones` both leave the board byte-identical (verified by md5), so
+the recomputed fills could only have come from the GUI. **Checking for a running KiCad once at
+the start of an edit is not a lock.**
+
+**The 57 nm coordinate residue is not purely historical.** It was assumed to be fallout from the
+`9e5ab7c` re-anchor, but a GUI edit on this date produced a fresh 80.6 nm stub at `C3.1` whose
+endpoint was `122.800057, 120.550057` — the same signature. Something in the editing path still
+generates it; the gate caught it within one commit.
+
+### CLAUDE.md corrected
+
+- The rail diagram said `J4.2 → R54 0R0 → VDD_BUFF`. **As built `J4.2` goes straight to
+  `VDD_BUFF` with no series part**, and `R54` is `1K5` feeding `D2`, the ~2 mA `VBUS` power LED —
+  verified on the board as `R54` p1=`VBUS` p2=`Net-(D2-A)`. Every sentence reasoning about "`R54`
+  sits on the `J4.2` branch" was void, including the two-shunt fault analysis, which now reads
+  correctly: **nothing limits that fault.** `STATUS.md` had carried this as pending.
+- The `lib/*.bak` sibling convention is **retired**; `.gitignore` already excluded `*.bak*`, so
+  the two documents contradicted each other.
+
+### Open
+
+- **19 BOM rows / 33 placements still without an LCSC part**, ten of them `DatasheetCritical`.
+- **Surface finish undecided.** ENIG is +$16.90 against a $7 board. The hinge is who places `U1`:
+  JLC's line handles 0.5 mm pitch on HASL routinely, but hand-placing a QFN-48 with a 4.1 mm
+  thermal pad on a domed HASL finish is where it bites.
+- **CPL rotation unverified for the five custom footprints** (`RGZ48_4P1X4P1`, `DRV0006A` ×2,
+  `FH34SRJ-34S`, both coils). JLC's part orientation often differs from KiCad's by 90° or 180°,
+  and custom footprints are where that lands parts backwards.
+- **`L2` (`LQH44PN4R7MPOL`) uses `L_APV_ANR4018.step`** as a dimensional stand-in on an assumed
+  ~1.8 mm height. Verify against the Murata datasheet.
