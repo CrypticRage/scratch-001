@@ -18,3 +18,12 @@ scratch-001-backups/
 # generated reports
 DRC.rpt
 report.txt
+
+# fab build intermediates - tools/make-fab.sh regenerates these deterministically.
+# The two upload CSVs under fab/ stay tracked: small, diffable, and a record of
+# what was actually sent. The zip is binary and fully derived, so tag a commit if
+# you need to pin exactly what an order was built from.
+fab/gerber/
+fab/drc.rpt
+*-drc.rpt
+*-gerbers.zip
