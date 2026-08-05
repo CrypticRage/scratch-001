@@ -116,6 +116,9 @@ def pad_swallows(s,padgeo):
     return None,None
 
 def ang(p,q): return math.degrees(math.atan2(q[1]-p[1], q[0]-p[0])) % 360
+def sep(a,b):
+    """included angle between two headings leaving a shared point, 0..180"""
+    d=abs(a-b)%360; return min(d,360-d)
 def is_diag(a): return abs((a % 90) - 45) < ANG_TOL
 def on45(a):    return min(a % 45, 45 - (a % 45)) < ANG_TOL
 def T(p):       return (round(p[0],4), round(p[1],4))
@@ -287,10 +290,21 @@ def check(path):
             if o==pt: continue
             by[s['layer']].append((ang(pt,o), s['net']))
         for lay,ds in by.items():
-            if len(ds)!=2: continue
-            d=abs(ds[0][0]-ds[1][0])%360; d=min(d,360-d)
-            if d < 90-ANG_TOL:
-                F.append(('acute-corner', pt, f"net {ds[0][1]}, {lay}, included {d:.1f} deg"))
+            hs=[h for h,_ in ds]
+            # A leg with a collinear partner is part of a straight through-run, so a 45 deg leg
+            # teeing off it is ordinary routing on a 45 deg grid, not an acid trap - the board
+            # is full of them and flagging them is noise (2026-08-05). A true V corner has no
+            # through-run. Testing per-leg rather than "exactly 2 legs" also catches the
+            # 3-leg-no-through-run case, e.g. (126.8, 121.35) headings [0, 45, 270].
+            thru={k for k in range(len(hs))
+                  if any(j!=k and abs(sep(hs[k],hs[j])-180)<ANG_TOL for j in range(len(hs)))}
+            for m in range(len(hs)):
+                for n in range(m+1,len(hs)):
+                    if m in thru or n in thru: continue
+                    d=sep(hs[m],hs[n])
+                    if d < 90-ANG_TOL:
+                        F.append(('acute-corner', pt, f"net {ds[m][1]}, {lay}, included "
+                                  f"{d:.1f} deg between headings {hs[m]:.0f} and {hs[n]:.0f}"))
 
     # --- sub-micron grid contamination -----------------------------------
     noisy=0

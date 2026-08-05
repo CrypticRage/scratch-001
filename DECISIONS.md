@@ -2758,3 +2758,25 @@ construction rather than by luck.
 **The general lesson:** two segments overlapping is a reliable signal that something is
 redundant, but *not* of which one. Automating the deletion needs the anchor test; without it the
 cleanup silently trades an invisible cosmetic defect for a real DRC error.
+
+### 45° legs teeing off a straight run are ordinary routing, not acid traps
+
+On a 45° routing grid, a branch leaving a straight run makes a 45° included angle with one arm of
+that run. That is normal and this board is full of it — `VDD_BUFF` at `(150.5, 93.4)` headings
+`[90, 135, 270]`, `VBUS` at `(128.4, 97.6)` `[45, 90, 270]`, `/PMIC/VB` at `(133.55, 104.75)`
+`[0, 44, 180]`. In each the two collinear headings are the through-run and the third is the leg.
+
+**The DRU rule was the source of the noise, not `check_layout.py`.** `track_angle` evaluates every
+*pair* of segments at a joint and knows nothing about joint topology, so `(min 90)` cannot tell a
+tee from a V. Lowered to `(min 44)`: 45° legs pass, 0° overlaps and genuinely sharp wedges still
+fail. DRC warnings drop **72 → 50**, and what remains is the collinear-split backlog.
+
+`check_layout.py` can see the topology, so it keeps the acute check — but the old form was both
+too narrow and slightly wrong. It required a joint to have **exactly two** legs, which excluded
+tees correctly but only by accident, and also missed genuine wedges at busier joints. It now
+tests per-pair and skips a pair when **either leg has a collinear partner**, i.e. is part of a
+through-run. Same 5 findings as before plus `(126.8, 121.35)` on `VBUS`, headings `[0, 45, 270]`:
+three legs, **no** through-run, so the 0/45 pair is a real wedge that the old rule never saw.
+
+The division of labour is now explicit: **DRC catches what is cheap and topology-free** (collinear
+splits, sharp wedges), **`check_layout.py` catches what needs to know the shape of the joint**.

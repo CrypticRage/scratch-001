@@ -65,9 +65,15 @@
 # violation is attributed to the LAST matching rule, so splitting them makes the report lie
 # about which rule fired.
 #
-# severity warning, deliberately: 72 violations exist today (26 collinear joints, 6 acute
-# corners, 3 overlaps), and the pre-commit hook gates on --severity-error. Escalate to error
-# once the backlog is cleared - the rule is then worth blocking on.
-(rule "track angle: acute, doubled-back, or redundantly split"
+# min is 44, NOT 90. track_angle evaluates every PAIR of segments at a joint and knows nothing
+# about joint topology, so (min 90) flags every 45 deg leg teeing off a straight run - ordinary
+# routing on a 45 deg grid, and this board is full of it (VDD_BUFF at 150.5, VBUS at 128.4,
+# /PMIC/VB at 133.55). 44 lets those through while still catching 0 deg overlaps and any
+# genuinely sharp wedge. True V corners with no through-run are caught by check_layout.py's
+# acute-corner, which CAN see the topology.
+#
+# severity warning, deliberately: the pre-commit hook gates on --severity-error, and the
+# collinear-split backlog (26 joints) is harmless. Escalate to error once that is cleared.
+(rule "track angle: doubled-back or redundantly split"
   (severity warning)
-  (constraint track_angle (min 90) (max 179)))
+  (constraint track_angle (min 44) (max 179)))
