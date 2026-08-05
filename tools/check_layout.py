@@ -251,6 +251,34 @@ def check(path):
                   f"them - but that checkbox has no length limit and takes 51 segments on this "
                   f"board, including 3 inside U1's EPAD. Prefer selective deletion"))
 
+    # --- duplicate overlapping copper -------------------------------------
+    # Two segments leaving a shared point on the same layer and net with the SAME heading:
+    # the shorter lies entirely inside the longer, so it contributes nothing. Invisible on
+    # screen - it sits exactly under another track - and well above any runt threshold, so
+    # neither the eye nor track-runt finds it. KiCad's track_angle reports these as 0 deg
+    # but misses the case where a third segment shares the joint (DECISIONS.md 2026-08-05).
+    for pt,lst in idx.items():
+        by=defaultdict(list)
+        for i,e in lst:
+            s=segs[i]; o=T(s['b'] if e=='a' else s['a'])
+            if o==pt: continue
+            by[(s['layer'],s['net'])].append((ang(pt,o), i))
+        for (lay,net),ds in by.items():
+            for m in range(len(ds)):
+                for n in range(m+1,len(ds)):
+                    d=abs(ds[m][0]-ds[n][0])%360; d=min(d,360-d)
+                    if d>=ANG_TOL: continue
+                    s1,s2=segs[ds[m][1]],segs[ds[n][1]]
+                    L1=math.dist(s1['a'],s1['b']); L2=math.dist(s2['a'],s2['b'])
+                    sh,lg=(s1,s2) if L1<=L2 else (s2,s1)
+                    covered = sh['w']<=lg['w']+1e-9
+                    F.append(('track-overlap', pt,
+                              f"net {net}, {lay}, {min(L1,L2):.3f} mm segment lies inside a "
+                              f"{max(L1,L2):.3f} mm one at {ds[m][0]:.0f} deg"
+                              + ("" if covered else
+                                 f" - but it is WIDER ({sh['w']} vs {lg['w']}), so deleting it "
+                                 f"would remove copper")))
+
     # --- acute corners (same layer, included angle < 90) ------------------
     for pt,lst in idx.items():
         by=defaultdict(list)
@@ -358,7 +386,7 @@ def main():
         return 1
     by=defaultdict(list)
     for rule,loc,det in F: by[rule].append((loc,det))
-    order=['via-mid-diagonal','via-off-any-grid','track-runt-spill','pad-entry-offset','track-runt','segment-off-45',
+    order=['track-overlap','via-mid-diagonal','via-off-any-grid','track-runt-spill','pad-entry-offset','track-runt','segment-off-45',
            'acute-corner','via-off-anchor-grid','track-runt-in-pad','grid-noise']
     for rule in order:
         if rule not in by: continue

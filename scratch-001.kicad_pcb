@@ -26207,7 +26207,7 @@
 	)
 	(segment
 		(start 162 109.975)
-		(end 162 111)
+		(end 162 110.8)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/Connectors/EPD-D2")
@@ -29166,14 +29166,6 @@
 		(uuid "8b5facea-3f07-4365-812b-f9d04ae772d2")
 	)
 	(segment
-		(start 150.5 94.75)
-		(end 150.5 95.45)
-		(width 0.3)
-		(layer "F.Cu")
-		(net "VDD_BUFF")
-		(uuid "8eec23e5-d5bd-467e-9e9a-a4d164f3d7de")
-	)
-	(segment
 		(start 154.2 96.4)
 		(end 153.975 96.175)
 		(width 0.3)
@@ -30820,14 +30812,6 @@
 		(layer "F.Cu")
 		(net "+3V3")
 		(uuid "7ecf52c2-9bcd-49ba-9452-1e31d7c9789b")
-	)
-	(segment
-		(start 131.95 117.9)
-		(end 131.95 117.45)
-		(width 0.3)
-		(layer "F.Cu")
-		(net "+3V3")
-		(uuid "8dc0dc2f-0716-4f51-9705-18cd95ee7175")
 	)
 	(segment
 		(start 132.125 94.975)
@@ -32934,7 +32918,7 @@
 		(uuid "f9b00960-5a71-4e69-9b19-686defc7d36b")
 	)
 	(segment
-		(start 139.1 98.6)
+		(start 139.1 98.1)
 		(end 139.1 98.05)
 		(width 0.2)
 		(layer "F.Cu")

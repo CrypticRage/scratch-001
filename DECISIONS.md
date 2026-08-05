@@ -2718,3 +2718,43 @@ same net, same layer, same heading from a shared point — is strictly more comp
 
 `acute-corner` therefore should **not** be retired from `check_layout.py` in favour of the DRU
 rule; the DRU rule is a useful second net, not a replacement.
+
+### `track-overlap`: detecting duplicate copper, and why "delete the shorter" is wrong
+
+`check_layout.py` gains `track-overlap`: two segments leaving a shared point on the same layer
+and net with the **same heading**, so the shorter lies entirely inside the longer. Found all four
+on this board where the DRU `track_angle` rule found three — it misses the case where a third
+segment shares the joint.
+
+⚠ **The obvious repair is wrong, and it was applied before being checked.** Deleting the shorter
+segment produced **4 new `track_not_centered_on_via` errors** on a board that had been DRC-clean.
+The reason: in 2 of the 4 cases the shorter segment is the one that **lands on a via**, while the
+longer **overshoots past it**:
+
+```
+(162.0, 111.0)  EPD-D2          via at (162.0, 110.8)
+                0.200 mm ENDS on the via;  1.025 mm passes through to pad R39.2
+(139.1, 98.6)   PMIC-VCOM-CTRL  via at (139.1, 98.1)
+                0.500 mm ENDS on the via;  0.550 mm overshoots to 98.05
+```
+
+Deleting the shorter orphans the via. **Which segment is redundant depends on what its far end
+anchors, not on its length.** `rmzero.py` now refuses to drop the shorter when its far endpoint
+carries a via or a pad; that alone took the candidate list from 4 to the 2 that were genuinely
+safe, and those were removed with DRC unchanged at 0 errors.
+
+The correct repair for the other two is not deletion but **trimming the longer segment back to
+the via**, so the via becomes a shared endpoint instead of being passed over:
+
+```
+093b484b  end   (162.0, 111.0) -> (162.0, 110.8)   1.025 -> 0.825 mm
+430d1a5d  start (139.1, 98.6)  -> (139.1, 98.1)    0.550 -> 0.050 mm
+```
+
+Connectivity is identical either way — `0 unconnected items` before and after. The second leaves
+a 0.050 mm segment, which is exactly one step of the 0.05 mm grid and so passes `track-runt` by
+construction rather than by luck.
+
+**The general lesson:** two segments overlapping is a reliable signal that something is
+redundant, but *not* of which one. Automating the deletion needs the anchor test; without it the
+cleanup silently trades an invisible cosmetic defect for a real DRC error.
