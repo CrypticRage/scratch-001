@@ -47,8 +47,37 @@ KiCad GUI — *not* by generating s-expr. Do not hand-place or wire components b
   netclasses by filename. Without them DRC silently drops every escape-area relaxation and
   reports ~116 phantom clearance errors.
 - KiCad and Claude Code operate on the **same files**. KiCad rewrites the entire
-  `.kicad_sch` on save and will clobber external edits made while it holds unsaved changes.
-  **Never co-edit.** Workflow: user saves/closes in KiCad → you read/write → user reloads.
+  `.kicad_sch` / `.kicad_pcb` on save and will clobber external edits made while it holds
+  unsaved changes. **Never co-edit.** "Ask the user" is not a protocol — on 2026-08-05 pcbnew
+  was closed when a task began, the user reopened and saved mid-task, and a `--save-board`
+  write survived only by luck. Use **`tools/board_guard.py`** instead, every time:
+
+  ```bash
+  python3 tools/board_guard.py check scratch-001.kicad_pcb   || exit 1   # before reading
+  S=$(python3 tools/board_guard.py stamp scratch-001.kicad_pcb)
+  # ... read, compute the edit ...
+  python3 tools/board_guard.py verify scratch-001.kicad_pcb "$S" || exit 1  # before writing
+  ```
+
+  Two independent signals, because neither alone is sufficient:
+  - **Lock files.** KiCad writes `~<filename>.lck` beside a file an editor has open, and
+    `~<project>.kicad_pro.lck` whenever the **manager** is running. ⚠ The project lock does
+    **not** mean the board is open — manager-up-with-pcbnew-closed shows only the `.kicad_pro`
+    lock. Contents are `{"hostname","username"}` with **no pid**, so a crashed KiCad leaves a
+    stale lock indistinguishable from a live one. Advisory, never proof.
+  - **The mtime tripwire.** The real protection, and the only one that catches KiCad saving
+    *between* your read and your write. `stamp` then `verify`; if it moved, re-read and redo
+    rather than overwrite. Refuses even when content is byte-identical, and says which case
+    it saw.
+
+  `_autosave-<name>.kicad_pcb` means KiCad is holding **unsaved** edits — a write from here
+  destroys them. `check` treats that as a hard stop.
+
+  ⚠ **Moving copper invalidates zone fills.** Fills are stored, not recomputed on load, so a
+  via nudged even 5 µm can violate clearance against its own stale plane cutout — this
+  produced two `clearance` errors on 2026-08-05 from a 5 µm move. Refill after any copper
+  edit: `kicad-cli pcb drc --refill-zones --save-board <board>`. That is itself a write, so
+  it needs the same guard.
 - Fab/assembly target: **JLCPCB**. Solder: **SAC305** reflow.
 
 ## Two hard rules

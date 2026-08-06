@@ -2780,3 +2780,173 @@ three legs, **no** through-run, so the 0/45 pair is a real wedge that the old ru
 
 The division of labour is now explicit: **DRC catches what is cheap and topology-free** (collinear
 splits, sharp wedges), **`check_layout.py` catches what needs to know the shape of the joint**.
+
+## 2026-08-05 — `track_angle` loses its `max`; a full-severity DRC view for the CLI
+
+### `(max 179)` removed: 72 % of what it reported could never be cleared
+
+The collinear-split half of the rule was retired. It was never a defect check — the comment in
+the DRU said as much ("Harmless; Cleanup Tracks & Vias merges them") — and the assumption that
+cleanup would eventually drain the backlog turned out to be false.
+
+Of the **43 distinct joints** it flagged (46 warnings; most joints report once, not twice — the
+earlier "divide by two" reading was wrong):
+
+| anchored by | count | Cleanup can merge it? |
+|---|---|---|
+| nothing — bare 2-leg split | 12 | yes |
+| a via at the joint | 13 | no |
+| a pad at the joint | 15 | no |
+| 3-leg T / branch | 3 | no — not a split at all |
+
+KiCad's **Merge co-linear tracks** will not merge across a via, into a pad, or at a 3-leg
+junction, so **31 of 43 were permanently unfixable**. Worse, the 13 via cases are a single
+*deliberate* structure repeated — the EPD series-resistor fan-out, where a track passes straight
+through a via and continues on the same layer: `(153.0, 107.6)` `EPD-SPV`, `(154.0, 110.8)`
+`EPD-CKV`, `(155.0, 107.6)` `EPD-MODE1`, and ten more. Flagging correct routing 13 times buried
+the findings that matter.
+
+**Nothing is lost by dropping `max`.** The 0° duplicate-copper case is caught by the `min` side —
+0 < 44 — not by `max`. Verified by duplicating a fully-connected `GND` segment at
+`(127.725, 123.825)`: DRC reports `actual 0.000°` with `(min 44)` alone. An earlier attempt to
+test this with a *dangling* stub proved nothing — KiCad classifies that as `track_dangling` and
+skips angle evaluation entirely, so the test must use a segment connected at both ends.
+
+Standing `track_angle` count is now **0**, which finally makes the long-deferred escalation to
+`severity error` feasible. Collinear splits are now purely a tidiness matter for Cleanup, and
+duplicate copper keeps its second, topology-aware detector in `check_layout.py`'s
+`track-overlap`.
+
+### `tools/drc.py` — the CLI was hiding two whole categories
+
+`kicad-cli pcb drc` prints a bare violation count, and its default severity set omits
+**exclusions**, so `Found 0 violations` is ambiguous between "clean" and "everything you care
+about is excluded". Separately, checks the project has switched **off** never appear as
+violations at any severity, so from the CLI there was no way to learn that
+`missing_courtyard`, `footprint_filters_mismatch`, `footprint_type_mismatch` and
+`tuning_profile_track_geometries` are not being run at all.
+
+`tools/drc.py` runs `--severity-all` and groups the result by severity then type, then lists the
+unconnected items and the disabled checks. Exit 1 on any **error** so it can gate; `--strict`
+also fails on warnings; exclusions never gate, having been suppressed deliberately.
+
+It also guards the sidecar trap: if `.kicad_dru` / `.kicad_pro` are not beside the board under
+the same basename, it says so on stderr **regardless of `--quiet`**. Without them a board reports
+**118 phantom clearance errors**, and a silent run would present that as a real finding.
+
+### `acute-corner`: a pad at the vertex fills the wedge
+
+All six `acute-corner` findings sat on a **pad centre**, and none was an acid trap. The rule
+measured the angle between two segment *centrelines* at a shared vertex without asking what
+copper occupies that vertex.
+
+An acid trap needs a narrow **non-copper** V intruding into copper. For two tracks of half-width
+`h` diverging at θ, the inner edges do not meet at the vertex — they meet at
+`d = h / sin(θ/2)` along the bisector, `0.392 mm` for two 0.3 mm tracks at 45°. When both legs
+leave from inside a pad, that apex is buried in pad copper: the gap only opens at the pad edge
+and **widens** outward. Nothing to trap etchant, and no acute copper spike either.
+
+| vertex | pad | apex | inside pad edge by |
+|---|---|---|---|
+| (139.6, 109.6) | C7.1 | 0.392 | 0.425 mm |
+| (140.8, 90.125) | C35.1 | 0.392 | 0.113 mm |
+| (133.0, 88.2) | Q5.2 | 0.261 | 0.200 mm |
+| (126.8, 121.35) | C24.2 | 0.392 | 0.088 mm |
+| (130.65, 92.0) | C31.2 | 0.392 | 0.350 mm |
+| (128.3712, 76.23) | J6.2 | 0.392 | 0.488 mm |
+
+`wedge_apex()` solves the inner-edge intersection directly rather than assuming equal widths,
+and `wedge_buried()` tests the apex with the existing `in_pad()`, so **roundrect corner radii
+are honoured** instead of approximated by a bounding rectangle. It requires a **same-net** pad:
+different-net copper cannot fill a wedge, it would be a short.
+
+This refines, rather than contradicts, the 3-leg entry above. That was about *topology* —
+`(126.8, 121.35)` has legs `[0, 45, 270]` and no through-run, so the 0/45 pair really is a V that
+the old "exactly two legs" test missed. Burial is a second, physical question, and it clears that
+one too, by the thinnest margin of the six (0.088 mm).
+
+Verified isolated: the pre-change checker reports identical findings on the current board, and
+the post-change checker on the pre-change board reports "6 fewer than baseline" and nothing else.
+
+### Cleanup pass and rebaseline, 17:29 routing session
+
+Snapped 57 nm drag residue off `EPD-XOE` (B.Cu, five endpoints), `GND` (F.Cu, 189/246 nm at
+`(133.299811, 106.399754)` — the largest seen on this board) and `VBUS` (F.Cu, 1 nm), and
+absorbed a **0.1 µm runt** at `(165.3, 106.9)`. Both legs either side of that runt ran at −135°,
+so it was merged away rather than snapped, removing the redundant joint as well.
+
+**A snapped track endpoint must drag its via with it.** Snapping the `GND` corner to
+`(133.6, 106.7)` while the via stayed at `(133.600057, 106.7)` produced a
+`track_not_centered_on_via` **error** — a clean board turned briefly broken by a 57 nm move.
+Vias carry the same residue as the tracks that placed them and are easy to miss because they
+live in a different s-expr block. Check both.
+
+The pad-centre rule from earlier in the day held: `133.299811` (U1.41) and `130.575001` (U1.27)
+are land-pattern x-coordinates and were left alone; only the *free* corners were moved. The
+vertical `GND` run is now 0.014° off true as a result, well inside `ANG_TOL`.
+
+Baseline rewritten: **6 `acute-corner` entries removed** (the pad-burial refinement above) and
+**1 `via-mid-diagonal` added** at `(128.4, 99.95)`. That one is accepted deliberately, not
+overlooked: it is a real 4-way junction where an F.Cu run passes straight through (225°/45°)
+while B.Cu branches two ways (270°/45°) on a 0.8 mm via. Note the rule's own wording separates
+it from the three already in the baseline — those read "cross-layer run", this one
+"same-layer F.Cu run", i.e. the F.Cu track does not need the via and would be continuous without
+it. Electrically fine on a power net; revisit if the via was not intended.
+
+## 2026-08-05 — `vdd_buff_island` corner; a real concurrency guard
+
+### The cropped corner was the fill, not the outline
+
+`vdd_buff_island`'s outline is and always was a plain rectangle,
+`(155.4, 95.8) (164.6, 95.8) (164.6, 98.2) (155.4, 98.2)`. The visible chamfer was in the
+**filled** polygon: the GND via at `(165, 95.4)` (0.6 mm) sits 0.566 mm diagonally off the
+corner, and the zone's own `connect_pads (clearance 0.5)` forced the fill 0.3 + 0.5 = **0.8 mm**
+off its centre. No outline edit could have fixed that — any outline reaching the corner takes
+the same bite.
+
+Zone clearance cut **0.5 → 0.2 mm** (netclass Default; a 1.8/3.3 V rail against GND, so 0.5 was
+generous). Keepout falls to 0.5 mm and the corner survives:
+
+```
+before  164.313,95.814 → 164.319,95.822 → 164.378,95.910 → 164.490,96.022 → 164.578,96.081 → 164.6,96.122
+after   164.586,95.814 → 164.6,95.849            (ordinary min_thickness rounding)
+```
+
+### Keep the island, but not for the usual reason
+
+Plane capacitance is **not** the argument: 9.2 × 2.4 mm over ~0.2 mm prepreg is about **4 pF**.
+The island earns its place because B.Cu sits directly over the `GND_plane_In2` pour (this board
+carries GND on *both* inner layers), giving a continuous low-inductance return under U3's
+switching pins and spreading current to four VCC pins with no series bottleneck. Wide traces
+could match it, but would need a hand fan-out to 4 VCC pins and 5 caps, each branch adding
+inductance.
+
+**What actually limits this rail is neither.** Every decoupling cap's GND pad is far from the
+nearest GND via — C23 1.478, C25 1.408, C26 1.353, C27 1.500, C29 1.600 mm — and the caps sit
+~5 mm laterally from the pins they serve (C23/C27 at x=152, C25/C26 at x=167.9, against VCC pins
+at x=157.25/162.75). At roughly a nH per mm that return path dominates the decoupling loop for a
+16-bit AUC buffer with ~1 ns edges, and swamps any pour-vs-trace difference. Fix the vias first.
+
+### `tools/board_guard.py`: co-editing needed a mechanism, not a convention
+
+"Never co-edit, ask the user" failed in practice. pcbnew was closed when a task started, the
+user reopened and saved at 18:45, and a `kicad-cli --save-board` write from 18:25 survived only
+by luck. The guard replaces the convention:
+
+- **Lock files** are advisory. KiCad writes `~<filename>.lck` per open file and
+  `~<project>.kicad_pro.lck` for the manager. The project lock does **not** imply the board is
+  open — with the manager up and pcbnew closed, only the `.kicad_pro` lock exists. Contents are
+  `{"hostname","username"}`, **no pid**, so a stale lock from a crash is indistinguishable from
+  a live one.
+- **The mtime tripwire** is the real protection: `stamp` before reading, `verify` before
+  writing, abort if it moved. It catches the save-between-read-and-write race that no lock
+  check can, and needs no assumption about KiCad's lock naming.
+
+### Zone fills are stored, not recomputed
+
+Snapping the `VDD_BUFF` via 5 µm from `(171.925057, 108.65)` to `(171.92, 108.65)` produced two
+`clearance` errors at 0.2954 mm against a 0.3 mm requirement — the via had moved but
+`GND_plane` / `GND_plane_In2` were still filled around its **old** position. Any copper move
+needs `kicad-cli pcb drc --refill-zones --save-board` afterwards. Same failure family as the
+`track_not_centered_on_via` error earlier today: **a coordinate edit must carry everything
+anchored to that coordinate** — vias, and now zone fills.

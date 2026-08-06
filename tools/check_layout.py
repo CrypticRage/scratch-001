@@ -94,6 +94,52 @@ def in_pad(p,pd):
         return du*du+dv*dv<=r*r+1e-9
     return False
 
+def wedge_apex(pt,h1,w1,h2,w2):
+    """Apex of the NON-COPPER wedge between two tracks leaving pt at headings h1/h2.
+
+    The vertex itself is never the apex: each track contributes half its width, so the
+    two inner edges only meet some distance out along the bisector. For equal widths
+    that distance is (w/2)/sin(theta/2) - 0.392 mm for two 0.3 mm tracks at 45 deg.
+    Returns None if the edges are parallel (no apex).
+    """
+    u1=(math.cos(math.radians(h1)), math.sin(math.radians(h1)))
+    u2=(math.cos(math.radians(h2)), math.sin(math.radians(h2)))
+    bx,by=u1[0]+u2[0], u1[1]+u2[1]          # bisector, points INTO the wedge
+    bl=math.hypot(bx,by)
+    if bl<1e-9: return None                  # anti-parallel: no wedge
+    bx,by=bx/bl,by/bl
+    def inward_normal(u):
+        d=bx*u[0]+by*u[1]                    # strip the along-track component
+        nx,ny=bx-d*u[0], by-d*u[1]
+        n=math.hypot(nx,ny)
+        return (nx/n,ny/n) if n>1e-9 else None
+    n1,n2=inward_normal(u1),inward_normal(u2)
+    if n1 is None or n2 is None: return None
+    p1=(pt[0]+n1[0]*w1/2, pt[1]+n1[1]*w1/2)  # inner edge of track 1
+    p2=(pt[0]+n2[0]*w2/2, pt[1]+n2[1]*w2/2)
+    det=-(u1[0]*u2[1]-u1[1]*u2[0])
+    if abs(det)<1e-9: return None
+    dx,dy=p2[0]-p1[0], p2[1]-p1[1]
+    t=(-dx*u2[1]+u2[0]*dy)/det
+    return (p1[0]+t*u1[0], p1[1]+t*u1[1])
+
+def wedge_buried(pt,h1,w1,h2,w2,lay,net,padgeo):
+    """True if a same-net pad at this vertex fills the wedge, so no notch ever forms.
+
+    Two tracks fanning out of a pad look acute measured centreline-to-centreline, but
+    the pad body occupies the apex and the gap only opens - widening - at the pad edge.
+    That is ordinary routing, not an acid trap (2026-08-05: all 6 findings were this).
+    Uses in_pad(), so roundrect corner radii are honoured rather than approximated.
+    """
+    a=wedge_apex(pt,h1,w1,h2,w2)
+    if a is None: return False
+    for pd in padgeo:
+        if pd['net']!=net: continue
+        if not (lay in pd['layers'] or '*.Cu' in pd['layers']): continue
+        if T(pd['c'])!=T(pt): continue
+        if in_pad(a,pd): return True
+    return False
+
 def pad_support(pd,dx,dy):
     """pad half-extent along a unit direction, in the pad's own frame"""
     ra=math.radians(pd['a'])
@@ -288,9 +334,9 @@ def check(path):
         for i,e in lst:
             s=segs[i]; o=T(s['b'] if e=='a' else s['a'])
             if o==pt: continue
-            by[s['layer']].append((ang(pt,o), s['net']))
+            by[s['layer']].append((ang(pt,o), s['net'], s['w']))
         for lay,ds in by.items():
-            hs=[h for h,_ in ds]
+            hs=[h for h,_,_ in ds]
             # A leg with a collinear partner is part of a straight through-run, so a 45 deg leg
             # teeing off it is ordinary routing on a 45 deg grid, not an acid trap - the board
             # is full of them and flagging them is noise (2026-08-05). A true V corner has no
@@ -302,9 +348,12 @@ def check(path):
                 for n in range(m+1,len(hs)):
                     if m in thru or n in thru: continue
                     d=sep(hs[m],hs[n])
-                    if d < 90-ANG_TOL:
-                        F.append(('acute-corner', pt, f"net {ds[m][1]}, {lay}, included "
-                                  f"{d:.1f} deg between headings {hs[m]:.0f} and {hs[n]:.0f}"))
+                    if d >= 90-ANG_TOL: continue
+                    # A pad at the vertex fills the wedge - see wedge_buried().
+                    if wedge_buried(pt, hs[m], ds[m][2], hs[n], ds[n][2],
+                                    lay, ds[m][1], padgeo): continue
+                    F.append(('acute-corner', pt, f"net {ds[m][1]}, {lay}, included "
+                              f"{d:.1f} deg between headings {hs[m]:.0f} and {hs[n]:.0f}"))
 
     # --- sub-micron grid contamination -----------------------------------
     noisy=0

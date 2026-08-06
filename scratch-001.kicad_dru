@@ -51,15 +51,13 @@
 
 # Track angle. KiCad measures the INCLUDED angle between two connected segments, so the
 # values do not read the way "corner angle" suggests:
-#     180  collinear split - a joint mid-run that changes nothing. Harmless; Cleanup
-#          Tracks & Vias merges them. 26 joints on this board.
+#     180  collinear split - a joint mid-run that changes nothing. NOT CHECKED, see below.
 #     135  the ordinary 45 deg bend. The overwhelming majority. NOT a defect.
 #      90  right-angle corner.
 #      45  acute corner - the acid-trap case.
 #       0  both segments leave the joint in the SAME direction, i.e. the shorter one lies
-#          entirely inside the longer: duplicate overlapping copper. Invisible on screen
-#          and missed by tools/check_layout.py entirely. 3 joints found on 2026-08-05
-#          (+3V3, PMIC-VCOM-CTRL, VDD_BUFF).
+#          entirely inside the longer: duplicate overlapping copper. Invisible on screen.
+#          3 joints found on 2026-08-05 (+3V3, PMIC-VCOM-CTRL, VDD_BUFF).
 #
 # ONE rule, not two: constraints from several track_angle rules resolve together but every
 # violation is attributed to the LAST matching rule, so splitting them makes the report lie
@@ -72,8 +70,23 @@
 # genuinely sharp wedge. True V corners with no through-run are caught by check_layout.py's
 # acute-corner, which CAN see the topology.
 #
-# severity warning, deliberately: the pre-commit hook gates on --severity-error, and the
-# collinear-split backlog (26 joints) is harmless. Escalate to error once that is cleared.
+# (max 179) REMOVED 2026-08-05. It flagged collinear splits, which are cosmetic, and 31 of the
+# 43 it reported could never be cleared: KiCad's Cleanup > Merge co-linear tracks refuses to
+# merge across a via (13), into a pad (15), or at a 3-leg junction (3). Only 12 were bare
+# 2-leg splits that cleanup could actually take. The 13 via cases are one deliberate structure
+# repeated - the EPD series-resistor fan-out, where a track passes straight through a via and
+# continues (153.0/107.6, 154.0/110.8, 155.0/107.6 ...). Permanent noise, not backlog, and it
+# buried the findings that matter.
+#
+# Dropping max does NOT lose the 0 deg duplicate-copper case: 0 < 44, so (min 44) still fires
+# on it - verified 2026-08-05 by duplicating a connected GND segment, which reported
+# "actual 0.000 deg". Redundant collinear splits are now purely a tidiness matter for
+# Cleanup Tracks & Vias, and duplicate copper is additionally covered by check_layout.py's
+# track-overlap rule, which can see joint topology.
+#
+# severity warning, deliberately: the pre-commit hook gates on --severity-error. With max
+# removed the standing count is 0, so escalating this to error is now actually feasible -
+# do it once the board has been through a full routing pass without regressions.
 (rule "track angle: doubled-back or redundantly split"
   (severity warning)
-  (constraint track_angle (min 44) (max 179)))
+  (constraint track_angle (min 44)))
