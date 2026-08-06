@@ -3296,3 +3296,42 @@ counts identical before and after (405 / 606 / 649); `kicad-cli sch export netli
 
 **Still without an MPN field: `J4`, `J7`** (BOM has `2.54-1*3PPin`). Adding a property node is
 a structural edit rather than a value edit, so it was not done automatically.
+
+---
+
+## 2026-08-05 (cont.) — PG-to-GND tie on `U2`/`U5`: tried, reverted
+
+Recorded so it is not re-proposed. The idea was sound; the cost was not visible until it was
+wired up.
+
+**The proposal.** `DRV0006A` pin 3 is `PG` on every LDO family we can currently fit, and is
+left floating (`unconnected-(U2-PG-Pad3)`, `unconnected-(U5-PG-Pad3)`). Tying it to GND would
+have made **`TLV757P`** usable in that land as well, since that family puts `GND` on pin 3 and
+`NC` on pin 5 — the mirror of ours. Worth something: this footprint ruled out two candidates in
+a single evening, `LP5910-1.8` on input voltage (3.3 V absolute max against `U5`'s 3.3 V rail)
+and `TLV757P` on exactly this pin. Grounding an unread open-drain output is electrically free —
+the internal FET pulls to a node already at GND, so no state draws current.
+
+**Why it was reverted.** `PG` is typed `open_collector`, correctly — the pin types on this
+project were deliberately audited. Every `PWR_FLAG` is typed `power_output`. KiCad's ERC flags
+that pair **net-wide**, so a grounded `PG` conflicts with the mandatory `PWR_FLAG` on `GND`
+regardless of where either sits. There is no placement that satisfies both. The options reduce
+to carrying two permanent ERC exclusions, or not tying the pin.
+
+**Two fixes considered and rejected:**
+
+- **Deleting the `PWR_FLAG` from `GND`** (tried first, and it does silence the error). It also
+  removes the only ERC driver from the board's largest net — 105 pads — which kills the
+  unpowered-net check exactly where a floating rail would be most damaging. `CLAUDE.md` requires
+  `PWR_FLAG` on `VIN`, `VB`, `VN`, `GND`; that requirement stands.
+- **Retyping `PG` to `passive`.** Silences it permanently, and makes the symbol lie about a real
+  open-drain output. It would also disable detection if a future revision wired `PG` to a
+  push-pull driver — the case ERC should catch.
+
+**As-built:** `no_connect` on both `PG` pins, `PWR_FLAG` on `GND` intact, **ERC clean with no
+exclusions**.
+
+**If a future stockout forces `TLV757P`**, the path is open and the price is known: tie pin 3 to
+GND and exclude the two resulting `open_collector` / `power_output` violations. A bounded,
+documented cost — not a blocker. It was simply not worth paying speculatively while two
+in-stock, pin-compatible parts (`TPS7A2533DRVR`, `LP5912-1.8DRVR`) are fitted.
