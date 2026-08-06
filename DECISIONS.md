@@ -3393,3 +3393,37 @@ matching the BOM `Comment`. Dry-run by default, `--apply` to write.
 
 Verified: 3 fields updated, 0 Value mismatches, schematic-vs-BOM drift ZERO across 100 refs;
 BOM 34 rows, CPL 98 placements, DRC clean. `J4`/`J7`/`J5` still carry no `MPN` field.
+
+---
+
+## 2026-08-06 — BOM consistency is now a release gate; `make-fab.sh` split up
+
+**The gate.** `MPN` and `LCSC Part#` are independent columns in `scratch-001-BOM.csv` and
+nothing kept them in step. That is exactly how `C7461` sat against `BAT54S-7-F` for weeks
+before turning out to be an `SN74AHC157` logic mux — a TSSOP-16 that would have been fitted
+where a SOT-23 Schottky belongs.
+
+`tools/check_bom.py` resolves every LCSC code against the JLCPCB catalogue and fails the build
+when the catalogue's manufacturer part does not match the `MPN` column. It runs immediately
+after the DRC gate, before any gerber work, so a bad pair costs nothing.
+
+- **Comparison is on alphanumerics only**, since punctuation and case vary between vendors.
+  One allowlisted pair: `2.54-1*3PPin` vs JLC's `2.54-1*3P针`. Keep that list short — every
+  entry is a check switched off.
+- **Zero stock is reported, not failed.** `J6` is bought from DigiKey and hand-soldered; a
+  stock number is a purchasing fact, not a correctness one.
+- **A missing catalogue is skipped, not failed.** It is a 775 MB file belonging to a
+  third-party KiCad plugin, absent on a fresh clone. A gate that cannot run on a clean
+  checkout is a gate that gets deleted.
+
+Verified against a deliberately sabotaged BOM: pointing `D1`/`D5` at the AUC buffer's code and
+`C29` at a nonexistent one produced one mismatch, one unknown, exit 1.
+
+**The split.** The 40-line Python heredoc is out of `make-fab.sh` and into
+`tools/make_fab_bom.py`. The shell script is now 58 lines of kicad-cli invocations plus two
+gates; the part logic is testable on its own and no longer wrapped in `<<'PY'`. Outputs
+verified **byte-identical** across the refactor — CPL, assembly BOM and search BOM all
+unchanged.
+
+`HAND_SOLDER` stays in the shell script and is passed as an argument, so the one thing a human
+needs to change is still in the file they open.

@@ -22,6 +22,10 @@ echo "==> DRC gate"
 kicad-cli pcb drc --severity-error --exit-code-violations -o "$OUT/drc.rpt" "$PCB" \
   || { echo "DRC errors - fix before releasing"; exit 1; }
 
+echo "==> BOM consistency gate"
+python3 tools/check_bom.py "$BASE-BOM.csv" \
+  || { echo "BOM: an LCSC code does not name its MPN - fix before releasing"; exit 1; }
+
 echo "==> Gerbers"
 # --check-zones     refill pours before plotting; stale fills otherwise ship silently
 # --no-x2/--no-netlist  plain RS-274X; JLC's parser is happiest with it
@@ -40,49 +44,7 @@ kicad-cli pcb export pos --output "$OUT/pos-raw.csv" --format csv --units mm \
   --side both --exclude-dnp "$PCB" >/dev/null
 
 echo "==> CPL + BOM in JLCPCB format"
-python3 - "$BASE" "$HAND_SOLDER" <<'PY'
-import csv,sys
-base=sys.argv[1]
-hand={d.strip() for d in sys.argv[2].split(',') if d.strip()}
-def placed(r):
-    ds={d.strip() for d in r['Designator'].split(',') if d.strip()}
-    return r['DNP'].strip().upper()!='Y' and not (ds & hand)
-bom=list(csv.DictReader(open(f"{base}-BOM.csv")))
-fit=set()
-for r in bom:
-    if not placed(r): continue
-    fit |= {d.strip() for d in r['Designator'].split(',') if d.strip()}
-raw=[r for r in csv.DictReader(open('fab/pos-raw.csv')) if r['Ref'] in fit]
-with open(f'fab/{base}-CPL.csv','w',newline='') as fh:
-    w=csv.writer(fh); w.writerow(['Designator','Mid X','Mid Y','Layer','Rotation'])
-    for r in raw:
-        w.writerow([r['Ref'],f"{float(r['PosX']):.4f}",f"{float(r['PosY']):.4f}",
-                    r['Side'].capitalize(),f"{float(r['Rot'])%360:.2f}"])
-n=0
-with open(f'fab/{base}-BOM-jlcpcb.csv','w',newline='') as fh:
-    w=csv.writer(fh); w.writerow(['Comment','Designator','Footprint','LCSC Part #'])
-    for r in bom:
-        if not placed(r): continue
-        l=r['LCSC Part#'].strip()
-        w.writerow([r['Comment'],r['Designator'],r['Footprint'],'' if l=='TBD' else l]); n+=1
-# search BOM: MPN in its own column (JLC rejects MPNs in the LCSC column) so the
-# stock/price tool at jlcpcb.com/parts/bom-tool has something specific to match on.
-F=['Comment','Designator','Footprint','Quantity','Manufacturer Part Number','LCSC Part #','Status']
-with open(f'fab/{base}-BOM-search.csv','w',newline='') as fh:
-    w=csv.DictWriter(fh,fieldnames=F); w.writeheader()
-    for r in bom:
-        l=r['LCSC Part#'].strip(); l='' if l=='TBD' else l
-        w.writerow({'Comment':r['Comment'],'Designator':r['Designator'],
-            'Footprint':r['Footprint'].split(':')[-1],'Quantity':r['Qty'],
-            'Manufacturer Part Number':r['MPN'].strip(),'LCSC Part #':l,
-            'Status':('DNP' if r['DNP'].strip().upper()=='Y' else
-                      'hand-solder' if not placed(r) else
-                      'sourced' if l else 'NEEDS PART')})
-todo=sum(1 for r in bom if r['DNP'].strip().upper()!='Y'
-         and (not r['LCSC Part#'].strip() or r['LCSC Part#'].strip()=='TBD'))
-print(f"    CPL {len(raw)} placements | BOM {n} rows | {todo} without an LCSC part"
-      f" | hand-soldered, excluded: {sorted(hand) or chr(45)}")
-PY
+python3 tools/make_fab_bom.py "$BASE" "$HAND_SOLDER"
 
 echo "==> Zip"
 rm -f "$ZIP"
