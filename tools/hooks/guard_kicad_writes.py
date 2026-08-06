@@ -44,12 +44,19 @@ KICAD = ('.kicad_pcb', '.kicad_sch')
 # that names no shell write token at all. A read-only pcbnew script is rare enough that
 # defaulting it to "blocked while KiCad holds the file" is the right trade.
 WRITE_HINTS = (
-    '--save-board', '--save', 'sed -i', 'tee ', 'truncate', ' dd ',
-    'cp ', 'mv ', 'rm ', 'import pcbnew',
+    '--save-board', '--save', 'sed -i', 'import pcbnew',
 )
 
 # A redirect that actually targets a KiCad file, e.g. `... > foo.kicad_pcb`.
 REDIRECT = re.compile(r'>>?\s*[^\s;|&]*\.kicad_(?:pcb|sch)')
+
+# ⚠ cp/mv/rm/tee/... must have the KiCad file as THEIR OWN argument. Matching these as
+# bare substrings anywhere in the command was the second false positive of the same shape
+# as the bare '>': `rm -rf some/worktree` in a compound command that merely *mentioned* a
+# schematic blocked a read-only netlist export on 2026-08-06. Bound the match to one simple
+# command -- no ; | & or newline may intervene.
+FILE_CMD = re.compile(
+    r'\b(?:cp|mv|rm|tee|dd|truncate|install|ln)\b[^;|&\n]*\.kicad_(?:pcb|sch)')
 
 
 def guard_ok(path, repo):
@@ -72,7 +79,8 @@ def candidates(tool, ti):
         found = re.findall(r'[^\s\'"|;&()<>]+(?:\.kicad_pcb|\.kicad_sch)', cmd)
         if not found:
             return []
-        if not any(h in cmd for h in WRITE_HINTS) and not REDIRECT.search(cmd):
+        if (not any(h in cmd for h in WRITE_HINTS)
+                and not REDIRECT.search(cmd) and not FILE_CMD.search(cmd)):
             return []                          # read-only inspection -- let it through
         return found
     return []

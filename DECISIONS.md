@@ -3335,3 +3335,37 @@ exclusions**.
 GND and exclude the two resulting `open_collector` / `power_output` violations. A bounded,
 documented cost — not a blocker. It was simply not worth paying speculatively while two
 in-stock, pin-compatible parts (`TPS7A2533DRVR`, `LP5912-1.8DRVR`) are fitted.
+
+---
+
+## 2026-08-06 — Hand-soldered parts excluded in the generator, not in the output
+
+`J1`, `J4`, `J6`, `J7` are through-hole; JLC's SMT line cannot place them. They are bought
+separately and hand-soldered — `J1` and `J6` from DigiKey, where both are cheaper and far
+better stocked than at JLC (`USB4085-GF-A` 97,152 @ $0.77 vs 3,676 @ $1.41;
+`PPPC202LFBN-RC` 17,395 @ $1.89 vs **zero** @ $4.21).
+
+**The failure worth recording is procedural, not electrical.** These exclusions were applied by
+editing `fab/scratch-001-BOM-jlcpcb.csv` directly on 2026-08-05. `tools/make-fab.sh` regenerates
+that file from `scratch-001-BOM.csv`, so the next run silently restored every excluded part —
+and a zero-stock `J6` went into a live JLC parts cart before anyone noticed. The file gave no
+hint it was derived.
+
+**Fix:** `HAND_SOLDER="J1,J4,J6,J7"` at the top of `tools/make-fab.sh`, applied to **both** the
+assembly BOM and the CPL so JLC neither quotes nor attempts them. Emptying the variable hands
+them back to JLC's PTH service. The `-BOM-search.csv` still lists them, labelled `hand-solder`,
+so they stay visible to the sourcing pass rather than disappearing.
+
+**Generalisation:** anything under `fab/` is output. Editing it is writing to a cache. If a
+selection needs to persist, it belongs in the generator or in `scratch-001-BOM.csv`.
+
+Verified: BOM 34 rows, CPL 98 placements (102 fitted − 4 hand-soldered), 0 rows without an
+LCSC part, DRC gate clean.
+
+### `10K0` (`R13`/`R14`/`R51`) — left on `C25804`, deliberately
+
+JLC flags `0603WAF1002T5E` as pre-order with **MOQ 4,714** ($8.96 for the reel). It is the
+**only** Basic 10 kΩ 0603 in the catalogue — every alternative is Extended, so the trade is a
+per-unique-part fee against a pre-order wait, not price. `RC0603FR-0710KL` (**C98220**, Yageo,
+11.3 M in stock) is the drop-in if the wait ever matters; it is also the part `PASSIVES.md`
+originally specified before the plugin substituted UNI-ROYAL.
