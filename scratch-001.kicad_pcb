@@ -228,7 +228,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -245,6 +245,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/16c3c251-a1c2-4324-ae42-3bc5dc1d37ff")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -407,7 +413,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -424,6 +430,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/d471c9a2-8ac3-4d54-b0e4-6b3678032d3c")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -586,7 +598,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -603,6 +615,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/59c01ab0-a3dc-4a34-9855-2b1ece4f92a5")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -764,7 +782,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -781,6 +799,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/425b1b21-8979-416b-be20-2192560a21b5")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -930,7 +954,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT54S-7-F"
+		(property "MPN" "BAT54SLT1G"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -947,6 +971,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/a5d4bfd5-94c9-4c74-ae88-5f939b2ff951")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1333,7 +1363,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1350,6 +1380,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/a9b4f895-64bd-4338-b62e-2d5aadf519b0")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1538,7 +1574,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21B106KAYQNNE"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1555,6 +1591,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/10aea5c3-ae89-4149-a35b-ecff577a2a68")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1747,6 +1789,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/8b7084e6-afa1-4723-af01-53c05e8b8b99")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1909,7 +1957,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1926,6 +1974,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/05b128f4-e313-4059-bebd-08d817b70803")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2114,7 +2168,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71H105KA12L"
+		(property "MPN" "CC0805KKX7R0BB105"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2131,6 +2185,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/8e1ec67c-2a85-4f6c-ad3c-4aaf4fa3de54")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2280,7 +2340,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71H475KA88L"
+		(property "MPN" "HHV1206R7475K101NSPJ"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2323,6 +2383,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/e37db82a-1b31-4bb9-b48a-6bc76849e2e0")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2427,7 +2493,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7A2618"
+		(property "Value" "LP5912-1.8"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2439,7 +2505,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/tps7a26"
+		(property "Datasheet" "https://www.ti.com/lit/gpn/lp5912"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2450,7 +2516,7 @@
 				)
 			)
 		)
-		(property "Description" "1.8 V fixed-output 500 mA LDO, WSON-6 (DRV). TPS7A26 family. Package marking 1X8P - visually identical to the 3.3 V TPS7A2633 (1WRP); check MPN, not appearance."
+		(property "Description" "1.8 V fixed-output 500 mA low-noise LDO, WSON-6 (DRV). 12 uVrms vs the TPS7A26 300 uVrms. Pin-identical to TPS7A2633DRVR. WARNING input is 6.5 V recommended / 7 V absolute max - safe on the regulated +3V3_EPD feeding U5, NOT safe on a rail fed directly from USB VBUS."
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2461,7 +2527,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPS7A2618DRVR"
+		(property "MPN" "LP5912-1.8DRVR"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2478,6 +2544,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/5ca16b6d-5bd0-42bd-81fa-e6c8a8bd85b2")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "6" "4" "1" "3" "2" "5" "7")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2773,7 +2845,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2790,6 +2862,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/71c9b4c9-a13c-4f2a-9699-c532ee6c4c7d")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2894,7 +2972,7 @@
 				)
 			)
 		)
-		(property "Value" "SN74AUC16244"
+		(property "Value" "SN74AVC16244"
 			(at 0 7.2 90)
 			(layer "F.Fab")
 			(uuid "b96aa822-cd35-4130-be7b-7f8366417181")
@@ -2905,7 +2983,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/sn74auc16244"
+		(property "Datasheet" "https://www.ti.com/lit/gpn/sn74avc16244"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2916,7 +2994,7 @@
 				)
 			)
 		)
-		(property "Description" "16-bit buffer/driver, 3-state, AUC family. VCC 0.8-2.7 V, optimised 1.65-1.95 V. tpd 0.7-1.8 ns @1.8 V. TSSOP-48 (DGG)"
+		(property "Description" "16-bit buffer/driver, 3-state, AVC family. VCC 1.2-3.6 V - covers BOTH J4 positions, unlike AUC whose 2.7 V recommended max excludes the 3V3 leg. tpd 1.7 ns @3.3 V. Pinout identical to SN74AUC16244, all 48 pins. TSSOP-48 (DGG)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2939,7 +3017,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74AUC16244DGGR"
+		(property "MPN" "SN74AVC16244DGGR"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2955,6 +3033,19 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/b1e1c0ac-4982-45f1-8f41-492c25d47c16")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "48" "25" "24" "47" "46" "44" "43" "41" "40" "38" "37" "36"
+					"35" "33" "32" "30" "29" "27" "26" "2" "3" "5" "6" "8" "9" "11" "12"
+					"13" "14" "16" "17" "19" "20" "22" "23"
+				)
+			)
+			(unit
+				(name "B")
+				(pins "42" "31" "18" "7" "45" "39" "34" "28" "21" "15" "10" "4")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3728,7 +3819,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71H475KA88L"
+		(property "MPN" "HHV1206R7475K101NSPJ"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3771,6 +3862,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/ff037d33-0ea5-4822-b024-ea46ec6020a6")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3929,6 +4026,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/f8bf7f18-778c-46ed-9d10-fe4fde4f021e")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4231,7 +4334,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4248,6 +4351,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/fac23f15-5c75-4a0b-9669-9404cbe3f5f2")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4410,7 +4519,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603JR-070RL"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4427,6 +4536,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/6c7eac5d-8a11-4866-8961-db5b4a8430bd")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4589,7 +4704,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4606,6 +4721,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/211a3375-1c0c-4509-9d72-4f659d0ce094")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4759,6 +4880,15 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/edcced7f-7ee7-45e0-9225-12ac1044a0c6")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "5" "7" "9" "11" "13" "15" "17" "19" "21" "23" "25" "27"
+					"29" "31" "2" "4" "6" "8" "10" "12" "14" "16" "18" "20" "22" "24" "26"
+					"28" "30" "32"
+				)
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6540,7 +6670,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6557,6 +6687,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/6ae8a4cd-76cf-4584-91dd-23c0a81270a2")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6719,7 +6855,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6736,6 +6872,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/447ac788-904b-430b-8085-9b4e8f3f41ab")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6897,7 +7039,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6914,6 +7056,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/7a4db1d7-7f60-4e30-a11f-57e1ebd822ee")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7063,7 +7211,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71H475KA88L"
+		(property "MPN" "HHV1206R7475K101NSPJ"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7106,6 +7254,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/15590ed9-330e-4232-bcc0-6e9393531db5")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7268,7 +7422,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7285,6 +7439,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/2ed1dd20-ae90-4ff5-b91b-f76ba8395bd1")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7434,7 +7594,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71H475KA88L"
+		(property "MPN" "HHV1206R7475K101NSPJ"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7477,6 +7637,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/c65820eb-de7f-4cbf-8d20-2ae95bc9ddaa")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7666,7 +7832,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7683,6 +7849,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/86fe58a7-4fd8-4d11-a6a7-f24528fcf37e")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7845,7 +8017,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-074K7L"
+		(property "MPN" "0603WAF4701T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7862,6 +8034,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/5f99806f-643e-45c7-8485-d93c66df6488")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8037,7 +8215,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0603BRD0752K3L"
+		(property "MPN" "ERA3AEB5232V"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8054,6 +8232,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/55eab563-2ac6-40b9-8bf2-e8cba450d648")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8216,7 +8400,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-075K1L"
+		(property "MPN" "0603WAF5101T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8233,6 +8417,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/86433477-6eb9-4161-a5f5-fa47d777d296")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8421,7 +8611,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71E475KA73L"
+		(property "MPN" "HGC0805R7475K500NSLJ"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8438,6 +8628,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/0810c83c-9f70-413e-b075-cb13455a4f81")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8587,7 +8783,7 @@
 				)
 			)
 		)
-		(property "MPN" "19-217/R6C-AL1M2VY/3T"
+		(property "MPN" "KT-0603R"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8617,6 +8813,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/06364782-6db7-4b51-a671-4715565cf768")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8857,7 +9059,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8874,6 +9076,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/1df74f1d-71e2-4556-98c2-21d95cc73ae7")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9036,7 +9244,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9053,6 +9261,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/e44b5cd3-a80e-4e9c-b713-6506e7930b07")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9228,7 +9442,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0603BRD0741K2L"
+		(property "MPN" "ARG03BTC4122"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9245,6 +9459,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/cb0d393e-423c-4f11-bf51-b98729c94222")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9394,7 +9614,7 @@
 				)
 			)
 		)
-		(property "MPN" "NCP18XH103F03RB"
+		(property "MPN" "NCP18XH103D03RB"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9411,6 +9631,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/f84fa3ab-e177-473d-98df-53f34b3c3502")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9569,6 +9795,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/b0ef4ed4-9c72-4070-bcb3-8de536cda24f")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "SH" "A1" "A12" "B1" "B12" "A4" "A9" "B4" "B9" "A5" "B5")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10064,6 +10296,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/297912d1-9774-44d1-a55c-550871f70fb9")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10226,7 +10464,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603JR-070RL"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10243,6 +10481,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/e814f1fe-49a7-4930-aef7-4a96b54de753")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10405,7 +10649,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071K5L"
+		(property "MPN" "0603WAF1501T5E"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10422,6 +10666,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/e957f9e4-3c5e-46b5-91a7-9df4bbfd1e9d")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10576,6 +10826,12 @@
 		(path "/0c10fb8c-4db6-4d34-9d02-f3dc4daa15e1")
 		(sheetname "/")
 		(sheetfile "scratch-001.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -10686,6 +10942,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/b861371b-6244-458d-bd2e-4ce43b540f50")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10942,7 +11204,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10959,6 +11221,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/145b738c-1d9b-4e0e-bd44-1d3fae3a2bbe")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11108,7 +11376,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71H225KA88L"
+		(property "MPN" "CL31B225KCHSNNE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11151,6 +11419,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/b3b31590-e7da-46bc-9abc-c40ad7cfcc69")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11305,6 +11579,12 @@
 		(path "/761275c6-8672-4ff5-adc7-a682bc5372c2")
 		(sheetname "/")
 		(sheetfile "scratch-001.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -11412,7 +11692,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71H475KA88L"
+		(property "MPN" "HHV1206R7475K101NSPJ"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11455,6 +11735,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/28cd3b82-5cd1-4de4-be37-4170866279fa")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11617,7 +11903,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11634,6 +11920,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/28873023-99ac-4c71-b8cf-252878dcc908")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11822,7 +12114,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71E475KA73L"
+		(property "MPN" "HGC0805R7475K500NSLJ"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11839,6 +12131,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/42338f14-dda7-4c86-934e-d19b6a38ff8e")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11997,6 +12295,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/a0f2f6a3-108d-4c6a-94f9-6de91d5fa156")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12286,7 +12590,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71H475KA88L"
+		(property "MPN" "HHV1206R7475K101NSPJ"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12329,6 +12633,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/3c6e9521-f282-4d5a-af6a-49aab766995f")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12478,7 +12788,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71H225KA88L"
+		(property "MPN" "CL31B225KCHSNNE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12521,6 +12831,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/963ca1dc-3c3a-48b2-bc23-9c1acfc46e37")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12683,7 +12999,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12700,6 +13016,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/618f0223-49c7-488c-b35c-ccb377392b21")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12862,7 +13184,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12879,6 +13201,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/41f3c762-6c52-4a1a-b91d-242911d691fc")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13068,7 +13396,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13085,6 +13413,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/47cb40bc-1191-437e-9b96-67ec00b21d66")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13247,7 +13581,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13264,6 +13598,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/b61ae44f-7b35-4e6f-936d-a8173c19e4c8")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13417,6 +13757,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/edac5c81-5357-4312-ba1b-d2de78188905")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13699,7 +14045,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21B106KAYQNNE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13716,6 +14062,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/57437185-a27e-4758-a2c4-7a4038f71656")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13904,7 +14256,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13921,6 +14273,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/8672aa71-3b05-499d-a494-aa46f2a7af78")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14109,7 +14467,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14126,6 +14484,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/17abaccb-62f4-48ed-b690-f9ceffe02689")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14314,7 +14678,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H103KA01D"
+		(property "MPN" "GRM1885C1H103JA01D"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14331,6 +14695,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/b7707018-ae90-4da8-a280-192f69669e1d")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14493,7 +14863,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14510,6 +14880,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/96255735-8036-4318-9577-3880ff977847")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14698,7 +15074,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14715,6 +15091,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/12842259-0128-4b16-8e31-7765db8639bf")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14869,6 +15251,12 @@
 		(path "/889503fe-eab5-463c-9a4d-aa060793ef2d")
 		(sheetname "/")
 		(sheetfile "scratch-001.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -14983,6 +15371,16 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/6b013670-b063-4c35-90ef-f46f5bd924cb")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "40" "42" "37" "35" "36" "34" "44" "43" "47" "45" "10" "5" "22"
+					"17" "18" "12" "9" "11" "13" "15" "19" "6" "8" "48" "41" "33" "23" "49"
+					"27" "25" "28" "29" "31" "30" "32" "3" "4" "1" "7" "46" "14" "16" "24"
+					"2" "20" "21" "26" "39" "38"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -16735,7 +17133,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16752,6 +17150,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/b77003a1-acc6-44a1-805d-c2385b6298b2")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16940,7 +17344,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16957,6 +17361,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/f6f3599c-0083-481f-b8da-2c5d8dfd012e")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17119,7 +17529,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-075K1L"
+		(property "MPN" "0603WAF5101T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17136,6 +17546,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/65e6a4eb-aca5-46f1-9617-4367bc3c60ec")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17297,7 +17713,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17314,6 +17730,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/5a931eaf-aa42-4abf-b0a6-5267264382e7")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17463,7 +17885,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206L150TH"
+		(property "MPN" "1206L150THWR"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17480,6 +17902,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/b880b250-7776-4c3c-8600-dfc47ca88804")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17669,7 +18097,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71H104KA01L"
+		(property "MPN" "CL21B104KCFNNNE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17686,6 +18114,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/4bb444f4-3bb4-469c-9284-f48aa0826a53")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17848,7 +18282,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17865,6 +18299,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/472a4a70-4413-4171-a004-9e6b2b646aa0")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18027,7 +18467,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18044,6 +18484,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/9a7b0e0c-586e-4b20-941e-f81f458d0da1")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18206,7 +18652,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18223,6 +18669,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/d12d8e0d-25e1-4f88-97c5-1985036765a9")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18412,7 +18864,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18429,6 +18881,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/f0a588be-0cd7-4674-a6ac-51b6cecfc91e")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18617,7 +19075,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18634,6 +19092,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/a83aff3b-593f-4465-954e-e59bb6664334")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18796,7 +19260,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18813,6 +19277,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/93c3e29f-9999-4f20-90dd-20128d471913")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18975,7 +19445,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18992,6 +19462,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/0af33873-c6ea-4e06-b2f2-2481bda288f0")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19180,7 +19656,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21B106KAYQNNE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19197,6 +19673,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/30e91705-8ab1-44a7-a2d3-a0b02203af03")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19385,7 +19867,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71E475KA73L"
+		(property "MPN" "HGC0805R7475K500NSLJ"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19402,6 +19884,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/ce5bf74d-2731-4a61-ab40-7ce21da25f13")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19568,6 +20056,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/ff1039c1-439f-42b8-996d-c2747d914126")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19941,7 +20435,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71H475KA88L"
+		(property "MPN" "HHV1206R7475K101NSPJ"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19984,6 +20478,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/f45eeab7-df54-4e0a-ac0f-08d0b466a752")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20146,7 +20646,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20163,6 +20663,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/82d31b4b-ee56-424e-8571-4e5fec111087")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20325,7 +20831,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20342,6 +20848,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/0709e8be-2efc-4382-b468-be1e0c1adc6b")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20530,7 +21042,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71E475KA73L"
+		(property "MPN" "HGC0805R7475K500NSLJ"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20547,6 +21059,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/f0e35718-89d1-4f92-8b1a-e4adf34d1fac")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20701,6 +21219,12 @@
 		(path "/f206f21d-22c0-4bce-9529-f34024a29ab7")
 		(sheetname "/")
 		(sheetfile "scratch-001.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -20820,7 +21344,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20837,6 +21361,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/67733bf7-9218-45e4-9fc4-d9b0d36aeed5")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21026,7 +21556,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21B106KAYQNNE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21043,6 +21573,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/543868a7-bf9a-419f-a19b-b57f81a434d5")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21192,7 +21728,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT54S-7-F"
+		(property "MPN" "BAT54SLT1G"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21209,6 +21745,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/478dafab-ec71-4829-8e55-17866ce7ccab")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21621,7 +22163,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21638,6 +22180,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/6d29e888-2cef-4ddd-a2ad-465ef4335189")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21826,7 +22374,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21B106KAYQNNE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21843,6 +22391,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/8e659f53-a9e8-4c13-ba83-d5e1f9743201")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22018,7 +22572,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0603BRD0743KL"
+		(property "MPN" "ERA3AEB433V"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22035,6 +22589,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/51082393-634f-4c75-9b92-da3457fb022c")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22223,7 +22783,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H103KA01D"
+		(property "MPN" "GRM1885C1H103JA01D"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22240,6 +22800,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/d4584c08-ecce-4b9c-bb8a-3a1ff6124bd1")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22402,7 +22968,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22419,6 +22985,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/fc4ad76a-ad4d-405e-951d-3f00b3ac2fce")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22581,7 +23153,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22598,6 +23170,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/bf70e4db-89b8-416e-9a5f-611260322900")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22735,7 +23313,7 @@
 				)
 			)
 		)
-		(property "MPN" "LQH44PN4R7MPOL"
+		(property "MPN" "LQH44PN4R7MPRL"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22752,6 +23330,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/2f62605f-2268-42ba-b66a-8ea90635b6cf")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22942,7 +23526,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B105KA8NNNC"
+		(property "MPN" "CL10B105KB8NQNC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22959,6 +23543,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/2cf67877-24d3-4abb-b375-a4296ae16443")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23121,7 +23711,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23138,6 +23728,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/85a86316-fdbd-40f2-b443-53273eb63868")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23299,7 +23895,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23316,6 +23912,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/082ef3d9-1c2a-4ca5-bf5c-cf3e22215147")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23504,7 +24106,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21B106KAYQNNE"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23521,6 +24123,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/1e2a1e72-886d-4894-b196-6a50e6cf8087")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23658,7 +24266,7 @@
 				)
 			)
 		)
-		(property "MPN" "NR4012T2R2M"
+		(property "MPN" "NRS4018T2R2MDGJ"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23675,6 +24283,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/0e8cae1b-d15b-45e9-a2bc-374b127bbed2")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23839,7 +24453,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23856,6 +24470,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/2d530e95-c776-449f-b13f-08c0b09d8100")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24018,7 +24638,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-074K7L"
+		(property "MPN" "0603WAF4701T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24035,6 +24655,12 @@
 		(path "/29d86874-9570-4cf3-bfc2-adc4e8dd4539/722f766f-d01f-4a55-a439-d1b5e245c119")
 		(sheetname "/PMIC/")
 		(sheetfile "pmic.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24197,7 +24823,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24214,6 +24840,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/460f98ed-480b-4ea5-92dd-4fdde6f58688")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24376,7 +25008,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24393,6 +25025,12 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/c8cd2f00-6f91-4598-865a-41ca63cbe366")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24497,7 +25135,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7A2633"
+		(property "Value" "TPS7A2533"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24509,7 +25147,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/tps7a26"
+		(property "Datasheet" "https://www.ti.com/lit/gpn/tps7a25"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24520,7 +25158,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3 V fixed-output 300 mA LDO, WSON-6 (DRV). TPS7A25 family - pin-identical to the TPS7A26 (OUT/NC/PG/EN/GND/IN), same 18 V input and 2 uA Iq, 300 mA instead of 500 mA. Chosen for U2 because the 18 V rating is real protection on a rail fed straight from USB VBUS."
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24531,7 +25169,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPS7A2633DRVR"
+		(property "MPN" "TPS7A2533DRVR"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24548,6 +25186,12 @@
 		(path "/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b/c80fde01-4b81-4583-9a18-594cff1a4882")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "6" "4" "1" "3" "2" "5" "7")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24840,6 +25484,15 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/5f5b588b-fc0d-442d-b0d8-cd33400672b2")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14" "15"
+					"16" "17" "18" "19" "20" "21" "22" "23" "24" "25" "26" "27" "28" "29"
+					"30" "31" "32" "33" "34"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25292,6 +25945,15 @@
 		(path "/8e135494-c228-4010-967d-f9596cb6eb65/8187d511-d7d9-4bc1-b93c-432707827061")
 		(sheetname "/Connectors/")
 		(sheetfile "connectors.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "5" "7" "9" "11" "13" "15" "17" "19" "21" "23" "25" "27"
+					"29" "31" "33" "35" "37" "39" "2" "4" "6" "8" "10" "12" "14" "16" "18"
+					"20" "22" "24" "26" "28" "30" "32" "34" "36" "38" "40"
+				)
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line

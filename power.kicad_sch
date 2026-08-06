@@ -1429,7 +1429,294 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Inkwell IC:SN74AUC16244"
+		(symbol "Inkwell IC:LP5912-1.8DRVR"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 21.082 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Value" "LP5912-1.8"
+				(at 0 18.034 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Footprint" "Inkwell:DRV0006A"
+				(at -25.4 23.114 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/gpn/lp5912"
+				(at -25.4 25.4 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Description" "1.8 V fixed-output 500 mA low-noise LDO, WSON-6 (DRV). 12 uVrms vs the TPS7A26 300 uVrms. Pin-identical to TPS7A2633DRVR. WARNING input is 6.5 V recommended / 7 V absolute max - safe on the regulated +3V3_EPD feeding U5, NOT safe on a rail fed directly from USB VBUS."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "LP5912-1.8DRVR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "LP5912 LP5912-1.8 LP5912-1.8DRVR LDO regulator fixed 1.8V 1V8 low-noise WSON DRV"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "DRV0006A DRV0006A_NV"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LP5912-1.8DRVR_0_1"
+				(polyline
+					(pts
+						(xy -12.7 15.24) (xy -12.7 -10.16)
+					)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -12.7 -10.16) (xy 12.7 -10.16)
+					)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 12.7 15.24) (xy -12.7 15.24)
+					)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 12.7 -10.16) (xy 12.7 15.24)
+					)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin input line
+					(at 17.78 1.27 180)
+					(length 5.08)
+					(name "FB_NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 17.78 6.35 180)
+					(length 5.08)
+					(name "PG"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -17.78 6.35 0)
+					(length 5.08)
+					(name "EN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 17.78 -3.81 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -17.78 11.43 0)
+					(length 5.08)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "LP5912-1.8DRVR_1_1"
+				(pin power_out line
+					(at 17.78 11.43 180)
+					(length 5.08)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 -6.35 180)
+					(length 5.08)
+					(name "PAD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Inkwell IC:SN74AVC16244"
 			(pin_names
 				(offset 0.254)
 			)
@@ -1448,7 +1735,7 @@
 					)
 				)
 			)
-			(property "Value" "SN74AUC16244"
+			(property "Value" "SN74AVC16244"
 				(at 0 28.702 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1469,7 +1756,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/gpn/sn74auc16244"
+			(property "Datasheet" "https://www.ti.com/lit/gpn/sn74avc16244"
 				(at 0 50.038 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1480,7 +1767,7 @@
 					)
 				)
 			)
-			(property "Description" "16-bit buffer/driver, 3-state, AUC family. VCC 0.8-2.7 V, optimised 1.65-1.95 V. tpd 0.7-1.8 ns @1.8 V. TSSOP-48 (DGG)"
+			(property "Description" "16-bit buffer/driver, 3-state, AVC family. VCC 1.2-3.6 V - covers BOTH J4 positions, unlike AUC whose 2.7 V recommended max excludes the 3V3 leg. tpd 1.7 ns @3.3 V. Pinout identical to SN74AUC16244, all 48 pins. TSSOP-48 (DGG)"
 				(at 0 47.498 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1491,7 +1778,7 @@
 					)
 				)
 			)
-			(property "MPN" "SN74AUC16244DGGR"
+			(property "MPN" "SN74AVC16244DGGR"
 				(at 0 41.91 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1502,7 +1789,7 @@
 					)
 				)
 			)
-			(symbol "SN74AUC16244_1_1"
+			(symbol "SN74AVC16244_1_1"
 				(rectangle
 					(start -6.35 26.924)
 					(end 6.35 -26.924)
@@ -2163,7 +2450,7 @@
 					)
 				)
 			)
-			(symbol "SN74AUC16244_2_1"
+			(symbol "SN74AVC16244_2_1"
 				(rectangle
 					(start -6.35 10.922)
 					(end 6.35 -10.922)
@@ -2394,7 +2681,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Inkwell IC:TPS7A2618DRVR"
+		(symbol "Inkwell IC:TPS7A2533DRVR"
 			(pin_names
 				(offset 0.254)
 			)
@@ -2413,7 +2700,7 @@
 					)
 				)
 			)
-			(property "Value" "TPS7A2618"
+			(property "Value" "TPS7A2533"
 				(at 0 18.034 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2435,7 +2722,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/gpn/tps7a26"
+			(property "Datasheet" "https://www.ti.com/lit/gpn/tps7a25"
 				(at -25.4 25.4 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2447,7 +2734,7 @@
 					)
 				)
 			)
-			(property "Description" "1.8 V fixed-output 500 mA LDO, WSON-6 (DRV). TPS7A26 family. Package marking 1X8P - visually identical to the 3.3 V TPS7A2633 (1WRP); check MPN, not appearance."
+			(property "Description" "3.3 V fixed-output 300 mA LDO, WSON-6 (DRV). TPS7A25 family - pin-identical to the TPS7A26 (OUT/NC/PG/EN/GND/IN), same 18 V input and 2 uA Iq, 300 mA instead of 500 mA. Chosen for U2 because the 18 V rating is real protection on a rail fed straight from USB VBUS."
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2458,7 +2745,7 @@
 					)
 				)
 			)
-			(property "MPN" "TPS7A2618DRVR"
+			(property "MPN" "TPS7A2533DRVR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2479,7 +2766,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "TPS7A2618 TPS7A2618DRVR TPS7A26 LDO regulator fixed 1.8V 1V8 WSON DRV"
+			(property "ki_keywords" "TPS7A2533 TPS7A2533DRVR TPS7A25 LDO regulator fixed 3.3V 3V3 WSON DRV"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2501,7 +2788,7 @@
 					)
 				)
 			)
-			(symbol "TPS7A2618DRVR_0_1"
+			(symbol "TPS7A2533DRVR_0_1"
 				(polyline
 					(pts
 						(xy -12.7 15.24) (xy -12.7 -10.16)
@@ -2641,294 +2928,7 @@
 					)
 				)
 			)
-			(symbol "TPS7A2618DRVR_1_1"
-				(pin power_out line
-					(at 17.78 11.43 180)
-					(length 5.08)
-					(name "OUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 17.78 -6.35 180)
-					(length 5.08)
-					(name "PAD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Inkwell IC:TPS7A2633DRVR"
-			(pin_names
-				(offset 0.254)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 21.082 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.524 1.524)
-					)
-				)
-			)
-			(property "Value" "TPS7A2633"
-				(at 0 18.034 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.524 1.524)
-					)
-				)
-			)
-			(property "Footprint" "Inkwell:DRV0006A"
-				(at -25.4 23.114 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.ti.com/lit/gpn/tps7a26"
-				(at -25.4 25.4 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "TPS7A2633DRVR"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_locked" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "TPS7A2601DRVR"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "DRV0006A DRV0006A_NV"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TPS7A2633DRVR_0_1"
-				(polyline
-					(pts
-						(xy -12.7 15.24) (xy -12.7 -10.16)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -12.7 -10.16) (xy 12.7 -10.16)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 12.7 15.24) (xy -12.7 15.24)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 12.7 -10.16) (xy 12.7 15.24)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin input line
-					(at 17.78 1.27 180)
-					(length 5.08)
-					(name "FB_NC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin open_collector line
-					(at 17.78 6.35 180)
-					(length 5.08)
-					(name "PG"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -17.78 6.35 0)
-					(length 5.08)
-					(name "EN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 17.78 -3.81 180)
-					(length 5.08)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -17.78 11.43 0)
-					(length 5.08)
-					(name "IN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "TPS7A2633DRVR_1_1"
+			(symbol "TPS7A2533DRVR_1_1"
 				(pin power_out line
 					(at 17.78 11.43 180)
 					(length 5.08)
@@ -6466,7 +6466,7 @@
 				)
 			)
 		)
-		(property "MPN" "19-217/R6C-AL1M2VY/3T"
+		(property "MPN" "KT-0603R"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -6759,7 +6759,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21B106KAYQNNE"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -6962,7 +6962,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -7165,7 +7165,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -7756,7 +7756,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B105KA8NNNC"
+		(property "MPN" "CL10B105KB8NQNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -8349,7 +8349,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -8552,7 +8552,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71H104KA01L"
+		(property "MPN" "CL21B104KCFNNNE"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -8756,7 +8756,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21B106KAYQNNE"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -8959,7 +8959,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21B106KAYQNNE"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -9141,7 +9141,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Inkwell IC:TPS7A2618DRVR")
+		(lib_id "Inkwell IC:LP5912-1.8DRVR")
 		(at 86.36 168.91 0)
 		(unit 1)
 		(body_style 1)
@@ -9162,7 +9162,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7A2618"
+		(property "Value" "LP5912-1.8"
 			(at 86.36 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9184,7 +9184,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/tps7a26"
+		(property "Datasheet" "https://www.ti.com/lit/gpn/lp5912"
 			(at 60.96 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -9196,7 +9196,7 @@
 				)
 			)
 		)
-		(property "Description" "1.8 V fixed-output 500 mA LDO, WSON-6 (DRV). TPS7A26 family. Package marking 1X8P - visually identical to the 3.3 V TPS7A2633 (1WRP); check MPN, not appearance."
+		(property "Description" "1.8 V fixed-output 500 mA low-noise LDO, WSON-6 (DRV). 12 uVrms vs the TPS7A26 300 uVrms. Pin-identical to TPS7A2633DRVR. WARNING input is 6.5 V recommended / 7 V absolute max - safe on the regulated +3V3_EPD feeding U5, NOT safe on a rail fed directly from USB VBUS."
 			(at 86.36 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -9207,7 +9207,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPS7A2618DRVR"
+		(property "MPN" "LP5912-1.8DRVR"
 			(at 86.36 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -9404,7 +9404,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-075K1L"
+		(property "MPN" "0603WAF5101T5E"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -9585,7 +9585,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603JR-070RL"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -9711,7 +9711,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -9892,7 +9892,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -10382,7 +10382,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-075K1L"
+		(property "MPN" "0603WAF5101T5E"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -10507,7 +10507,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -10709,7 +10709,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71H105KA12L"
+		(property "MPN" "CC0805KKX7R0BB105"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -10834,7 +10834,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21B106KAYQNNE"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -11352,7 +11352,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -11651,7 +11651,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Inkwell IC:SN74AUC16244")
+		(lib_id "Inkwell IC:SN74AVC16244")
 		(at 227.33 109.22 0)
 		(unit 2)
 		(body_style 1)
@@ -11672,7 +11672,7 @@
 				)
 			)
 		)
-		(property "Value" "SN74AUC16244"
+		(property "Value" "SN74AVC16244"
 			(at 227.33 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11693,7 +11693,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/sn74auc16244"
+		(property "Datasheet" "https://www.ti.com/lit/gpn/sn74avc16244"
 			(at 227.33 59.182 0)
 			(hide yes)
 			(show_name no)
@@ -11704,7 +11704,7 @@
 				)
 			)
 		)
-		(property "Description" "16-bit buffer/driver, 3-state, AUC family. VCC 0.8-2.7 V, optimised 1.65-1.95 V. tpd 0.7-1.8 ns @1.8 V. TSSOP-48 (DGG)"
+		(property "Description" "16-bit buffer/driver, 3-state, AVC family. VCC 1.2-3.6 V - covers BOTH J4 positions, unlike AUC whose 2.7 V recommended max excludes the 3V3 leg. tpd 1.7 ns @3.3 V. Pinout identical to SN74AUC16244, all 48 pins. TSSOP-48 (DGG)"
 			(at 227.33 61.722 0)
 			(hide yes)
 			(show_name no)
@@ -11715,7 +11715,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74AUC16244DGGR"
+		(property "MPN" "SN74AVC16244DGGR"
 			(at 227.33 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12106,7 +12106,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206L150TH"
+		(property "MPN" "1206L150THWR"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -12366,7 +12366,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Inkwell IC:TPS7A2633DRVR")
+		(lib_id "Inkwell IC:TPS7A2533DRVR")
 		(at 86.36 118.11 0)
 		(unit 1)
 		(body_style 1)
@@ -12387,7 +12387,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7A2633"
+		(property "Value" "TPS7A2533"
 			(at 86.36 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12409,7 +12409,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/tps7a26"
+		(property "Datasheet" "https://www.ti.com/lit/gpn/tps7a25"
 			(at 60.96 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -12421,7 +12421,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3 V fixed-output 300 mA LDO, WSON-6 (DRV). TPS7A25 family - pin-identical to the TPS7A26 (OUT/NC/PG/EN/GND/IN), same 18 V input and 2 uA Iq, 300 mA instead of 500 mA. Chosen for U2 because the 18 V rating is real protection on a rail fed straight from USB VBUS."
 			(at 86.36 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -12432,7 +12432,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPS7A2633DRVR"
+		(property "MPN" "TPS7A2533DRVR"
 			(at 86.36 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -13255,7 +13255,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603JR-070RL"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -13359,7 +13359,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071K5L"
+		(property "MPN" "0603WAF1501T5E"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -13723,7 +13723,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -13848,7 +13848,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CL10B104KC8NNNC"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -14031,7 +14031,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)

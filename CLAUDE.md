@@ -160,16 +160,23 @@ pulsed 40 MHz buffer rail). Do not delete them, and do not add a second link bet
 
 - Project-local libraries under `lib/`, registered in `sym-lib-table` and referenced
   portably via `${KIPRJMOD}`:
-  - `lib/inkwell_ic.kicad_sym` — lib nickname **`Inkwell IC`**; 4 symbols:
-    `TPS65186RGZR` (PMIC), `TPS7A2633DRVR` (fixed 3.3 V LDO), `SN74AUC16244`,
-    plus **`TPS7A2618DRVR`** (fixed 1.8 V LDO, added 2026-07-29 as a derived symbol,
-    `extends "TPS7A2633DRVR"`) for the 1.8 V rail. All *fixed* TPS7A26 variants share one
-    pinout; only the *adjustable* `TPS7A2601` differs, in exactly one pin — **pin 2 is `FB` on
-    the adjustable and `NC` on the fixed; pin 4 is `EN` on both.** The adjustable part is
-    **not** the one to use here.
-    ⚠ 3.3 V and 1.8 V are visually identical — marking `1WRP` vs `1X8P`. **Both symbols carry
-    an explicit `MPN` field** (added to the 3.3 V parent at the same time, so a fresh placement
-    of either is unambiguous); never let the Value field alone distinguish them.
+  - `lib/inkwell_ic.kicad_sym` — lib nickname **`Inkwell IC`**; 7 symbols:
+    `TPS65186RGZR` (PMIC), `SN74AUC16244` + derived **`SN74AVC16244`** (as-built from
+    2026-08-05; pinout identical across all 48 pins), and the LDO family — `TPS7A2633DRVR` (the parent,
+    fixed 3.3 V) plus three derived symbols that all `extends "TPS7A2633DRVR"`:
+    `TPS7A2618DRVR` (1.8 V, added 2026-07-29), and **`TPS7A2533DRVR`** + **`LP5912-1.8DRVR`**
+    (added 2026-08-05 for the as-built parts — see `DECISIONS.md` 2026-08-05).
+    All *fixed* TPS7A26 variants share one pinout; only the *adjustable* `TPS7A2601` differs,
+    in exactly one pin — **pin 2 is `FB` on the adjustable and `NC` on the fixed; pin 4 is `EN`
+    on both.** The adjustable part is **not** the one to use here.
+    ⚠ 3.3 V and 1.8 V are visually identical — marking `1WRP` vs `1X8P`. **Every symbol carries
+    an explicit `MPN` field**; never let the Value field alone distinguish them.
+
+    **The `DRV0006A` land is shared by three TI LDO families, but not all of them fit.**
+    Verified pinouts: `TPS7A25`, `TPS7A26` and `LP591x` are all `1=OUT 2=NC 3=PG 4=EN 5=GND
+    6=IN` — interchangeable. **`TLV757P` is not**: its pin 3 is `GND` and pin 5 is `NC`, and on
+    this board **pin 3 is unconnected**, so a TLV757P would have no ground at all. ⚠ Check the
+    pinout, not the package, before substituting anything into this footprint.
   - `lib/inkwell_power.kicad_sym` — lib nickname **`Inkwell Power`**; 10 flat-bar power
     symbols: `+3V3`, `+3V3_BUFF`, `+3V3_EPD`, `VBUS_IN`, `VBUS_SW`, `VCOM`, `VDDH`, `VEE`,
     `VNEG`, `VPOS`; comments stripped for parser compatibility; pin numbers/names hidden
@@ -237,9 +244,23 @@ inherit a stale part number.
 
 ## Power front-end (as-built)
 
-USB-C `USB_C_Receptacle_PowerOnly_6P` → dual 5.1 kΩ CC Rd → `VBUS` → **TPS7A2633DRVR**
-fixed-3.3 V LDO. LDO: EN hard-tied to VIN; PG/NC tied to GND (thermal); CIN/COUT =
-10 µF + 100 nF each. **VBUS inrush cap ≤ 10 µF** at the connector.
+USB-C `USB_C_Receptacle_PowerOnly_6P` → dual 5.1 kΩ CC Rd → `VBUS` → **`TPS7A2533DRVR`**
+fixed-3.3 V LDO (`U2`; was `TPS7A2633DRVR` until 2026-08-05 — same pinout, same 18 V input,
+300 mA instead of 500 mA). LDO strapping: **EN hard-tied to VIN; `NC` (pin 2) tied to GND for
+thermal; `PG` (pin 3) left UNCONNECTED**; CIN/COUT = 10 µF + 100 nF each.
+**VBUS inrush cap ≤ 10 µF** at the connector.
+
+⚠ Earlier revisions of this file said "PG/NC tied to GND". That was wrong — only `NC` is
+grounded, verified against pad nets on both `U2` and `U5` (`unconnected-(U2-PG-Pad3)`,
+`unconnected-(U5-PG-Pad3)`). The distinction is not cosmetic: it is what makes `TLV757P`
+unusable in this footprint, because that family puts `GND` on pin 3.
+
+**Keep the 18 V input family on `U2`.** It sits directly downstream of USB `VBUS`, where
+hot-plug cable ringing is real. `U5` is different — it is fed from the already-regulated
+`+3V3_EPD`, so it runs **`LP5912-1.8DRVR`** (12 µVrms against the TPS7A26's 300 µVrms) on the
+rail that feeds panel `VDD` *and* the 40 MHz buffer `VCC`.
+⚠ **Do not move `LP5912` onto a VBUS-fed rail** — its input is 6.5 V recommended / **7 V
+absolute max**.
 
 ## Design log
 

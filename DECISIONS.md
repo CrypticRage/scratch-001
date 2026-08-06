@@ -2950,3 +2950,349 @@ Snapping the `VDD_BUFF` via 5 µm from `(171.925057, 108.65)` to `(171.92, 108.6
 needs `kicad-cli pcb drc --refill-zones --save-board` afterwards. Same failure family as the
 `track_not_centered_on_via` error earlier today: **a coordinate edit must carry everything
 anchored to that coordinate** — vias, and now zone fills.
+
+---
+
+## 2026-08-05 — BOM grade revision; `J1` stays through-hole and is hand-soldered
+
+Three things settled together, all driven by finally having **live JLCPCB stock data locally**:
+the `kicad-jlcpcb-tools` plugin ships the full catalogue as `current-parts-fts5.db`
+(767,381 parts, dated 2026-08-05). Every part number below was checked against it rather than
+against a vendor page or a numbering scheme, and rail assignments were re-derived from
+`scratch-001.kicad_pcb` pad nets so each choice is justified against the voltage the part
+actually sees.
+
+### 1. The plugin's generated BOM had five stop-ship errors
+
+Worth recording because none of them would have been caught by DRC, and two were silent:
+
+| Ref | Plugin assigned | Actual part | Failure |
+|---|---|---|---|
+| `L2` | `CL31B475KBHNNNE` (C51205) | 4.7 µ**H** inductor | a 4.7 µ**F** 1206 **capacitor** on the boost inductor's 4 × 4 mm land |
+| `TH1` | `0603WAF1002T5E` (C25804) | 10 kΩ **NTC** | a fixed 10 kΩ resistor — `U1/TS` reads a constant ~25 °C, thermal shutdown never trips |
+| `D1` `D5` | `SN74AHC157PWRG4` (C7461) | BAT54S | a TSSOP-16 logic mux for SOT-23 Schottkys; **C7461 is not in the catalogue at all** |
+| `J1` | `TYPE-C-31-M-12` (C165948) | — | an **SMT** connector against a **through-hole** footprint |
+| `U3` | `SN74AUC16244DGGR` | — | correct part, **zero stock** |
+
+**`TH1` and `L2` are the instructive pair.** `L2` fails loudly — the boost converter simply
+cannot work. `TH1` fails *silently*: the board powers up, the rails come up, and nothing at
+bring-up reveals that over-temperature protection is disconnected. A BOM error that still
+"works" is worse than one that doesn't.
+
+The `D1`/`D5` code came from **our own BOM**, not the plugin — `C7461` was already sitting in
+`scratch-001-BOM.csv` against `BAT54S-7-F` and had gone stale. Same class of failure as the
+`19-217/R6C-AL1M2VY/3T` LED (`C72044`), also delisted. **Recorded LCSC codes rot; MPNs don't.**
+The BOM now carries both, and the MPN is the authority.
+
+### 2. Grade upgrade applied — Tier 1 and Tier 2
+
+Full tables in `PASSIVES.md` §Revision 2026-08-05. The reasoning, in short:
+
+- **For MLCCs the lever is dielectric and voltage, not tolerance** — as `PASSIVES.md` already
+  argued. Every capacitor moved on one or both of those axes; none moved on tolerance.
+- **`C2`/`C9` → C0G** (`GRM1885C1H103JA01D`). These are charge-pump *drive* caps; transferred
+  charge per cycle is proportional to *actual* capacitance, so DC-bias and temperature stability
+  are functional parameters here. C0G has neither derating nor aging; X7R has both. Chosen over
+  a 100 V X7R alternative — the nodes are regulated, not stressed to rating, so stability was
+  the better purchase than voltage margin.
+- **`C4`/`C16`/`C19`/`C21`/`C33`/`C34` → 25 V X7R** (`CL21B106KAYQNNE`). This closes the
+  standing `PASSIVES.md` open item asking whether a 10 µF / 25 V / 0805 X7R could be sourced.
+  It can — 289,928 in stock. Removes the only +85 °C part from a board whose PMIC dissipates
+  into the same copper.
+- **All ten 100 n 0603 → 100 V** (`CL10B104KC8NNNC`) at $0.017, essentially the price of the
+  50 V part. Preserves the one-part-number discipline while doubling margin on `C5`/`C10`.
+- **`R2`–`R6` restored to ±0.1 % / 25 ppm.** The plugin had silently dropped all four to ±1 % /
+  100 ppm thick film — exactly the substitution `PASSIVES.md` warns against, because it puts
+  `VDDH` back on the 24.74–25.71 V spread against a 24 / 25 / 26 V `VGG` window.
+  `RT0603BRD071ML` is in stock (87,175), which also closes the standing 1 MΩ availability
+  warning.
+
+**Deliberately not upgraded:** `D1`/`D5` stay at 30 V — `BAS40-04` would add reverse margin but
+its higher forward drop comes off `VDDH` headroom on a rail already dialled to the `VGG` window,
+and BAT54S is TI's own choice for this pump. `D3`/`D6` stay `PMEG4010CEH`; every better option
+is SOD-123**FL**, a different land. `Q5` stays genuine Alpha & Omega `AO3401A`.
+
+**Tier 3 not taken.** The ±0.1 % parts for the 33 Ω terminators, 150 Ω probe taps, USB-C `Rd`
+and the pull-ups all exist and are in stock; they are tabulated in `PASSIVES.md` so the question
+does not have to be researched again. The 2026-07-30 reasoning for leaving them at ±1 % is
+unchanged — driver `Z_out` and trace `Z0` spread swamp them by an order of magnitude.
+
+### 3. `J1` stays through-hole and is hand-soldered
+
+`Connector_USB:USB_C_Receptacle_GCT_USB4085` is fully through-hole — sixteen 0.4 mm drills in
+two staggered rows (0.85 mm pitch, rows 1.35 mm apart) plus four oval shell posts. JLC's
+standard SMT assembly will not place it. The alternative was switching to an SMT receptacle
+with a KiCad-shipped footprint and an exact in-stock MPN — `TYPE-C-31-M-12` (C165948),
+`GT-USB-7010ASV` (C2988369) or `HC-TYPE-C-16P-01A` (C2894897).
+
+**Kept through-hole.** Reasons, in order of weight:
+
+1. **Mechanically it is the better connector for this board.** Four shell posts through 1.6 mm
+   of FR4 versus SMT pads that lift when a cable is pulled sideways. This is a bench coupon that
+   will be cable-cycled hundreds of times.
+2. **THT is the easier hand-solder of the two.** 0.85 mm pitch with pins that protrude, against
+   0.5 mm SMT pads partly under the shell.
+3. **`J4`, `J6` and `J7` are through-hole anyway.** Converting `J1` to SMT removes one item from
+   a hand-solder list of four — it does not eliminate the step.
+4. **Switching costs a re-place, a reroute, a DRC run and a `layout-baseline.json` rebaseline**
+   against $1.23/board.
+
+Geometry checked before committing: `J1` pad field spans x 121.47–125.83, y 84.88–93.52 at the
+top-left board corner. Top-side neighbours (`D2` 2.6 mm, `R8` 3.4 mm) are irrelevant — soldering
+happens from the bottom. The only back-side parts are `J2` and `J6`; **`J6`'s nearest pad is
+6.6 mm from `J1`'s**, which is workable, but **solder `J1` before fitting `J6`** so the socket
+body is not fouling the iron.
+
+`fab/scratch-001-BOM-jlcpcb.csv` therefore **excludes `J1`, `J4`, `J6`, `J7`** (hand-soldered)
+and `J5` (DNP). Their absence is deliberate and is recorded in `PASSIVES.md` so a future reader
+does not "fix" it.
+
+### Open after this entry
+
+- **`L1` has no part.** `NR4012T2R2M` is not in the JLC catalogue, and a substitute **cannot be
+  picked from the database**: JLC's `SMD,4x4mm` is a body size, not a land pattern, and this
+  board's two inductor lands differ (`L_NR4012_4x4mm` 1.1 × 3.7 mm pads at ±1.5 mm;
+  `L_LQH44PN_4x4mm` 1.45 × 3.3 mm at ±1.475 mm). Candidates and the land/height check they
+  need are in `PASSIVES.md`. ⚠ Do not accept `FNR4012S2R2MT` (C167776) — 104 mΩ against the
+  specified part's ~46 mΩ, on a board where `STATUS.md` already flags `IPOS`/`INEG` near ceiling.
+- **`U3` is a sourcing blocker.** `SN74AUC16244DGGR` is at zero JLC stock; `SN74AVC16244DGGR`
+  has 64 units at $5.65. Both are at DigiKey (AUC ~$1.90).
+
+  ⚠ **This is not purely a price question.** `SN74AUC16244` recommended VCC is **0.8–2.7 V**
+  (3.6 V abs max); `SN74AVC16244` is **1.2–3.6 V**. `U3`'s VCC is `VDD_BUFF`, which by design
+  *is* panel `VDD` — so in `J4`'s **`3V3` position** (ED060XC3) the AUC runs above its
+  recommended maximum, with no datasheet guarantee on levels or timing. The AUC is the better
+  and cheaper part **if this build is committed to the 1.8 V KC1**; choosing it retires `J4`'s
+  `3V3` leg, which `CLAUDE.md` currently presents as equally supported. Note also that
+  `DECISIONS.md` 2026-07-05 says `SN74AVC16244` while the BOM and symbol library say
+  `SN74AUC16244` — that inconsistency predates this entry and needs resolving either way.
+
+---
+
+## 2026-08-05 (cont.) — `L1` resolved from TI's recommended-components table; switch-node rule encoded
+
+Follow-up to the entry above, which left `L1` open on the grounds that a substitute "cannot be
+picked from the database". That was too strong — the answer was in a datasheet already in the
+repo, not in the catalogue.
+
+**TPS65186 datasheet Table 3 (§9.2.2) names four inductors.** Their JLC availability decided
+both positions at once:
+
+| TI part | Value | Size | Mfr | At JLC |
+|---|---|---|---|---|
+| `LQH44PN4R7MP0` | 4.7 µH | 4×4×1.65 | Murata | only `LQH44PN4R7MP0L` (C98027) — 0 stock, **flagged not-RoHS** |
+| `NR4018T4R7M` | 4.7 µH | 4×4×1.8 | Taiyo Yuden | C92936 — 0 stock |
+| `VLS252015ET-2R2M` | 2.2 µH | 2×2.5×1.5 | TDK | C136232 — 1,263 |
+| `NR4012T2R2M` | 2.2 µH | 4×4×1.2 | Taiyo Yuden | not in catalogue |
+
+**`L2` is retroactively confirmed.** `LQH44PN4R7MPRL` (C5752196), already selected above on
+DCR grounds, is the RoHS reel version of TI's own `LQH44PN4R7MP0`. That pick is now vendor-backed
+rather than a judgement call.
+
+**`L1` = `NRS4018T2R2MDGJ` (C92959)** — Taiyo Yuden, 2.2 µH, **42 mΩ typ / 50.4 mΩ max**,
+2.2 A rms / 3.0 A Isat, 4.0 × 4.0 mm, **1.80 mm max height**. TI's stocked 2.2 µH alternate `VLS252015ET-2R2M` was **rejected on two counts**: it
+is a 2.0 × 2.5 mm part that cannot sit on `L_NR4012_4x4mm`, and at **160 mΩ / 1.25 A** it is the
+weakest inductor on TI's own list — listed because DCDC1 is a 250 mA converter with a 1.5 A
+switch limit, i.e. adequate rather than good. The useful signal in the table is that TI builds
+this design on the **Taiyo Yuden NR 4 × 4 family**, which is the family `L_NR4012_4x4mm` was
+drawn for; `NRS4018T2R2MDGJ` is that family at 2.2 µH and beats the originally specified
+`NR4012T2R2M` on both DCR and Isat.
+
+⚠ **Land and height are still unverified** — `NRS4018` and `NR4012` are different sub-series
+(1.8 mm vs 1.2 mm tall). Recorded in the BOM as `sourced - LAND CHECK PENDING`. Family
+membership is a strong prior, not proof; assuming land compatibility from a shared body size is
+precisely the error that put a capacitor on `L2`.
+
+### `IPOS`/`INEG` — an earlier attribution corrected
+
+The entry above cites `STATUS.md` flagging `IPOS`/`INEG` "near ceiling" as an argument for
+inductor DCR headroom. `STATUS.md:252` is specifically about the **VPOS/VNEG LDOs** — 166/160 mA
+worst case against 120 mA rated. It is a downstream load argument, which does bear on converter
+headroom, but it is **not** an inductor saturation flag. The DCR argument stands on its own.
+
+### TI layout rule 3 encoded in `tools/check_layout.py`
+
+*"Inductor traces must be kept on the PCB top layer free of any vias."* — datasheet p.47.
+Two new rules, `inductor-trace-off-top` and `inductor-trace-via`. The board already complies
+(`Net-(D3-A)` 5 segments, `Net-(D6-K)` 7, all `F.Cu`, zero vias), so the baseline is unchanged —
+the rules exist to keep it that way through future routing sessions.
+
+**Scope is the switch node only, and is derived structurally.** `L1` also sits on `VBUS` and
+`L2` on `GND`; scoping by "any net touching an inductor pad" would report the whole board. A net
+qualifies as a switch node if it is on an inductor pad, is not `GND`, and carries ≤ 4 pads.
+Measured: `VBUS` 13 pads, `GND` 105, `Net-(D3-A)` 3, `Net-(D6-K)` 3 — a wide margin either side
+of the threshold. Deliberately **not** keyed on the `Net-(...)` auto-name, which vanishes the
+moment someone labels the net; a check that silently stops looking is worse than no check.
+
+### A latent display bug in `check_layout.py`, found by testing the new rule
+
+`main()` prints findings by walking a hardcoded `order` list. **Any rule not in that list was
+counted in the summary and gated against the baseline, but never displayed.** The new rules hit
+this immediately: a negative test showed "21 finding(s) across 6 rule(s)" while printing only
+four rule blocks. Fixed by appending unlisted rules to `order` rather than dropping them.
+
+Worth recording as a class: the failure presents as *a check that found nothing*, which is
+indistinguishable from a clean board unless you deliberately inject a violation. **A rule is not
+"encoded" until it has been shown to fire.**
+
+---
+
+## 2026-08-05 — LDO family changed: `U2` → TPS7A2533, `U5` → LP5912-1.8
+
+Both TPS7A26 parts were unbuyable at JLCPCB — `TPS7A2633DRVR` (`U2`) at **zero** stock,
+`TPS7A2618DRVR` (`U5`) at 113 — which alone blocked assembly. Replacements were selected by
+**verified pinout**, not by package name.
+
+### The `DRV0006A` land is shared by families that are not interchangeable
+
+Pin functions read out of each TI datasheet rather than assumed from the package:
+
+| Family | 1 | 2 | 3 | 4 | 5 | 6 | Drop-in? |
+|---|---|---|---|---|---|---|---|
+| TPS7A26 *(was)* | OUT | NC | PG | EN | GND | IN | — |
+| **TPS7A25** | OUT | NC | PG | EN | GND | IN | **yes** |
+| **LP5912** | OUT | NC | PG | EN | GND | IN | **yes** |
+| TLV757P | OUT | NC | **GND** | EN | **NC** | IN | **no** |
+
+**`TLV75718PDRVR` is the trap.** Best price in the class ($0.298 @10) and 6,144 at JLC — and it
+would not power up. Its `GND` is pin 3, and on this board **pin 3 is unconnected**
+(`unconnected-(U2-PG-Pad3)`, `unconnected-(U5-PG-Pad3)`); its `NC` lands on pin 5, where our
+GND actually is. The part would have no ground connection at all. This also corrects
+`CLAUDE.md`, which claimed "PG/NC tied to GND" — only `NC` is grounded.
+
+**`LP5910-1.8DRVR` is the other trap.** It has the best JLC stock of any 1.8 V part in this
+package — **23,422** — and its input range is **1.3 V to 3.3 V**. `U5` is fed from `+3V3_EPD`
+at 3.3 V, i.e. exactly its absolute maximum with zero margin, and `+3V3` comes from `U2` whose
+±1 % tolerance reaches 3.333 V. Rejected on the spec, not on availability.
+
+### As selected
+
+| | Was | Now | LCSC | JLC | DigiKey |
+|---|---|---|---|---|---|
+| `U2` 3.3 V | TPS7A2633DRVR (0) | **TPS7A2533DRVR** | C2867820 | 5,612 | 6,204 |
+| `U5` 1.8 V | TPS7A2618DRVR (113) | **LP5912-1.8DRVR** | C2876234 | 622 | 5,039 |
+
+**Two families deliberately, not one.**
+
+- **`U2` keeps the 18 V input rating.** It is the first active device downstream of USB `VBUS`,
+  where hot-plug cable ringing is a real transient. TPS7A25 is the same silicon family as the
+  part it replaces — 18 V, 2 µA I_Q, same 300 µVrms noise and 62 dB PSRR — differing only in
+  300 mA vs 500 mA. LP5912 would have traded that headroom away for 6.5 V recommended / 7 V
+  absolute max. Not a trade worth making on the connector-facing rail.
+- **`U5` buys noise instead.** Its input is `+3V3_EPD`, already regulated, so an 18 V rating is
+  wasted there. LP5912-1.8 delivers **12 µVrms against 300 µVrms — 25× lower** — on the one
+  rail that feeds panel `VDD` and the 40 MHz buffer `VCC` through `VDD_BUFF`, and it is 500 mA
+  rather than 300 mA.
+
+**The 300 mA downgrade on `U2` has ample margin.** `U2` feeds the PMIC's 3.3 V plus the `V3P3`
+switch (~30–50 mA); `U5` feeds panel `VDD` (8.3 mA max, KC1 datasheet) plus buffer `VCC`. Both
+are an order of magnitude under 300 mA. Dropout is not close either: `U2` has 1.7 V of headroom
+against 340 mV at 300 mA, `U5` has 1.5 V against 250 mV.
+
+**I_Q rises from 2 µA to 30 µA on `U5`.** Irrelevant — this board is USB-powered, not battery.
+
+### Follow-up worth doing
+
+**Tie pin 3 to GND.** `PG` is an open-drain output that nothing on this board reads, so
+grounding it is harmless for TPS7A25/26 and LP5912 — and it would make the footprint accept
+**TLV757P** as well, opening a third family and the cheapest part in the class. Pin 3 is
+adjacent to pin 2, which is already GND, so it is a short trace. Real sourcing insurance on a
+footprint that has now been a constraint twice.
+
+### Not done here
+
+The schematic still links `U2`/`U5` to the old symbols. `TPS7A2533DRVR` and `LP5912-1.8DRVR`
+were added to `lib/inkwell_ic.kicad_sym` as derived symbols (`extends "TPS7A2633DRVR"`, since
+the pinout is identical) and the library parses clean under `kicad-cli`, but **re-linking the
+two placed symbols is a GUI operation** — it regenerates the schematic's `lib_symbols` cache,
+which hand-editing would not. Per `CLAUDE.md`, that stays manual.
+
+---
+
+## 2026-08-05 (cont.) — `L1` land check closed: `NRS4018T2R2MDGJ` fits
+
+The 2026-08-05 entries above left `L1` fitted but flagged `LAND CHECK PENDING`, on the grounds
+that `NRS4018` and `NR4012` are different sub-series and family membership is a prior rather
+than proof. Resolved against `datasheets/NRS4018T2R2MDGJ_SS.pdf`.
+
+**Terminal geometry:** `e` = 1.1 ±0.2 mm wide, `f` = 2.5 ±0.2 mm long, body 4.0 × 4.0, H max
+1.8 mm. Each terminal therefore occupies x ∈ [0.9, 2.0] from centre.
+
+**Against `L_NR4012_4x4mm`** (1.1 × 3.7 mm pads at ±1.5 mm, spanning [0.95, 2.05]): **1.05 mm
+of the 1.1 mm terminal is covered — ~95 %** — with 0.05 mm of pad proud of the body edge, and
+0.6 mm of fillet at each end of the 3.7 mm pad against a 2.5 mm terminal. It fits.
+
+**Corroboration:** KiCad ships one land, `L_Taiyo-Yuden_NR-40xx`, for the entire NR40 family
+across all heights — direct evidence the land does not vary with the last two digits. Its
+geometry (1.2 × 3.7 at ±1.4) gives 100 % terminal coverage against our 95 %. If
+`L_NR4012_4x4mm` is ever redrawn, match the stock land; there is no reason to redraw it now.
+
+**Height is a non-issue.** 1.8 mm vs the NR4012's 1.2 mm, but `L1` is on **F.Cu** while the Pi
+stacks on the **B.Cu** side via `J6` on 11 mm standoffs. The front face is open air. Nearest
+neighbour `D3` is 4.16 mm away.
+
+**Electrically better than the part it replaces:** 42 mΩ typ / 50.4 max against `NR4012T2R2M`'s
+~46 mΩ, and 3.0 A Isat max / 3.11 typ against ~2.3 A, feeding a DCDC1 with a 1.5 A switch limit.
+
+Every line in the BOM is now sourced. `fab/scratch-001-BOM-search.csv` shows 37 sourced + 1 DNP.
+
+---
+
+## 2026-08-05 (cont.) — `U3` settled on `SN74AVC16244DGGR`; 88 schematic MPN fields resynced
+
+### `U3`: AVC, not AUC
+
+The earlier entry left this open because it was never really a price question. `SN74AUC16244`
+is recommended for **0.8–2.7 V** VCC; `SN74AVC16244` for **1.2–3.6 V**. `U3`'s VCC is
+`VDD_BUFF`, which by design *is* panel `VDD`, selected by `J4`. So AUC is out of its
+recommended range in `J4`'s **`3V3`** position (ED060XC3) — the panel this board was
+originally captured against.
+
+**Chosen AVC, which covers both `J4` positions.** That keeps `CLAUDE.md`'s description of the
+selectable rail honest: both legs are supported, as documented, rather than one of them
+quietly becoming unusable. It also resolves the long-standing inconsistency where
+`DECISIONS.md` 2026-07-05 said `SN74AVC16244` while the BOM and symbol library said `AUC` —
+in favour of the older entry.
+
+**Pinout verified, not assumed**, against `datasheets/sn74auc16244.pdf` and
+`datasheets/sn74avc16244.pdf`: both DGG packages are
+`1OE,1Y1,1Y2,GND,1Y3,1Y4,VCC,2Y1…4OE` / `3OE,4A4,4A3,GND…2OE` — **identical across all 48
+pins**. A true drop-in; no layout or wiring change.
+
+⚠ A first pass at this comparison used a loose regex over the datasheet text and reported a
+mismatch at pin 22. That was an extraction artifact — pin 22 is `4Y3` on both parts. Scraping
+numbers out of PDF prose is not a pinout check; read the package drawing.
+
+**Costs of the change:** JLC stock is thin (**64** at $5.65) against DigiKey's deeper holding,
+and AVC is roughly 2.5× the AUC price. `U1`/`U3` sourcing is being revisited separately — the
+user is evaluating Chinese alternates for the PMIC and a possible second coupon revision.
+
+**Left alone:** the 33 Ω series terminators. Source-series termination wants
+`R + Z_out ≈ Z0`, and the 2026-07-30 argument — that driver `Z_out` spread and trace `Z0`
+tolerance swamp the resistor by an order of magnitude — holds for either family. Worth a scope
+check at bring-up, not a value change on paper.
+
+`lib/inkwell_ic.kicad_sym` gained `SN74AVC16244` as a derived symbol
+(`extends "SN74AUC16244"`). **Re-linking `U3` is a GUI step**, same as the LDOs.
+
+### MPN resync
+
+After the grade revision, **88 of 100** schematic MPN fields still carried pre-upgrade part
+numbers. `CLAUDE.md` makes the BOM the source of truth and the schematic fields a convenience
+copy, so this was drift rather than error — but 88 stale fields is a trap for anyone reading
+the schematic instead of the BOM.
+
+Resynced from `scratch-001-BOM.csv`. Each write was **gated on the instance `Value` matching
+the BOM `Comment`**, per `CLAUDE.md`'s rule that a repurposed designator must not inherit a
+stale part number. `lib_symbols` was excluded — those are cached library definitions, not
+instances.
+
+The gate earned its place immediately: **`U3` was skipped** on `sch=SN74AUC16244` vs
+`bom=SN74AVC16244`, correctly refusing to stamp an AVC part number onto a symbol still linked
+to the AUC one. It resolves itself when `U3` is re-linked.
+
+Verified: 176 changed lines across three sheets, **100 % of them MPN properties**; property
+counts identical before and after (405 / 606 / 649); `kicad-cli sch export netlist` succeeds.
+
+**Still without an MPN field: `J4`, `J7`** (BOM has `2.54-1*3PPin`). Adding a property node is
+a structural edit rather than a value edit, so it was not done automatically.

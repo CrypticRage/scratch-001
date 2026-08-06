@@ -3135,7 +3135,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Inkwell IC:SN74AUC16244"
+		(symbol "Inkwell IC:SN74AVC16244"
 			(pin_names
 				(offset 0.254)
 			)
@@ -3154,7 +3154,7 @@
 					)
 				)
 			)
-			(property "Value" "SN74AUC16244"
+			(property "Value" "SN74AVC16244"
 				(at 0 28.702 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3175,7 +3175,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/gpn/sn74auc16244"
+			(property "Datasheet" "https://www.ti.com/lit/gpn/sn74avc16244"
 				(at 0 50.038 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3186,7 +3186,7 @@
 					)
 				)
 			)
-			(property "Description" "16-bit buffer/driver, 3-state, AUC family. VCC 0.8-2.7 V, optimised 1.65-1.95 V. tpd 0.7-1.8 ns @1.8 V. TSSOP-48 (DGG)"
+			(property "Description" "16-bit buffer/driver, 3-state, AVC family. VCC 1.2-3.6 V - covers BOTH J4 positions, unlike AUC whose 2.7 V recommended max excludes the 3V3 leg. tpd 1.7 ns @3.3 V. Pinout identical to SN74AUC16244, all 48 pins. TSSOP-48 (DGG)"
 				(at 0 47.498 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3197,7 +3197,7 @@
 					)
 				)
 			)
-			(property "MPN" "SN74AUC16244DGGR"
+			(property "MPN" "SN74AVC16244DGGR"
 				(at 0 41.91 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3208,7 +3208,7 @@
 					)
 				)
 			)
-			(symbol "SN74AUC16244_1_1"
+			(symbol "SN74AVC16244_1_1"
 				(rectangle
 					(start -6.35 26.924)
 					(end 6.35 -26.924)
@@ -3869,7 +3869,7 @@
 					)
 				)
 			)
-			(symbol "SN74AUC16244_2_1"
+			(symbol "SN74AVC16244_2_1"
 				(rectangle
 					(start -6.35 10.922)
 					(end 6.35 -10.922)
@@ -8898,7 +8898,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -9001,7 +9001,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -9104,7 +9104,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -9207,7 +9207,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -9310,7 +9310,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -9490,7 +9490,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -9593,7 +9593,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -9698,7 +9698,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Inkwell IC:SN74AUC16244")
+		(lib_id "Inkwell IC:SN74AVC16244")
 		(at 102.87 86.36 0)
 		(unit 1)
 		(body_style 1)
@@ -9719,7 +9719,7 @@
 				)
 			)
 		)
-		(property "Value" "SN74AUC16244"
+		(property "Value" "SN74AVC16244"
 			(at 102.87 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9740,7 +9740,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/sn74auc16244"
+		(property "Datasheet" "https://www.ti.com/lit/gpn/sn74avc16244"
 			(at 102.87 36.322 0)
 			(hide yes)
 			(show_name no)
@@ -9751,7 +9751,7 @@
 				)
 			)
 		)
-		(property "Description" "16-bit buffer/driver, 3-state, AUC family. VCC 0.8-2.7 V, optimised 1.65-1.95 V. tpd 0.7-1.8 ns @1.8 V. TSSOP-48 (DGG)"
+		(property "Description" "16-bit buffer/driver, 3-state, AVC family. VCC 1.2-3.6 V - covers BOTH J4 positions, unlike AUC whose 2.7 V recommended max excludes the 3V3 leg. tpd 1.7 ns @3.3 V. Pinout identical to SN74AUC16244, all 48 pins. TSSOP-48 (DGG)"
 			(at 102.87 38.862 0)
 			(hide yes)
 			(show_name no)
@@ -9762,7 +9762,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74AUC16244DGGR"
+		(property "MPN" "SN74AVC16244DGGR"
 			(at 102.87 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -10080,7 +10080,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -10183,7 +10183,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -10286,7 +10286,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -10467,7 +10467,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -10570,7 +10570,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -10752,7 +10752,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -10855,7 +10855,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 -35.56 0)
 			(hide yes)
 			(show_name no)
@@ -11147,7 +11147,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -11250,7 +11250,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -11353,7 +11353,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -11533,7 +11533,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 -33.02 0)
 			(hide yes)
 			(show_name no)
@@ -11996,7 +11996,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -12099,7 +12099,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -12202,7 +12202,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -12383,7 +12383,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -12486,7 +12486,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -12589,7 +12589,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -12770,7 +12770,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -12951,7 +12951,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -13210,7 +13210,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -13313,7 +13313,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 3.81 0 0)
 			(hide yes)
 			(show_name no)
@@ -13495,7 +13495,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
@@ -13632,7 +13632,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x16_P2.54mm_Horizontal"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x16_P2.54mm_Vertical_SMD"
 			(at 175.26 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -14003,7 +14003,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at -2.54 -1.27 0)
 			(hide yes)
 			(show_name no)
