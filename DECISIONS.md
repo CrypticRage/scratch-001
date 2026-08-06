@@ -3369,3 +3369,27 @@ JLC flags `0603WAF1002T5E` as pre-order with **MOQ 4,714** ($8.96 for the reel).
 per-unique-part fee against a pre-order wait, not price. `RC0603FR-0710KL` (**C98220**, Yageo,
 11.3 M in stock) is the drop-in if the wait ever matters; it is also the part `PASSIVES.md`
 originally specified before the plugin substituted UNI-ROYAL.
+
+---
+
+## 2026-08-06 — `10K0` switched to `RC0603FR-0710KL` (C98220)
+
+Supersedes the note in the entry above that left `R13`/`R14`/`R51` on `C25804`. JLC flags
+`0603WAF1002T5E` as pre-order with **MOQ 4,714**, and the cost is the wait plus a 48-hour price
+confirmation, not the $8.96.
+
+`C98220` is Yageo `RC0603FR-0710KL`, 11.3 M in stock — and it is the part `PASSIVES.md`'s
+"Standard — Yageo `RC` thick film" table specified for 10K0 in the first place, before the
+plugin substituted UNI-ROYAL. So this restores the original selection rather than introducing a
+new one; the BOM and that table now agree.
+
+It moves the line from Basic to Extended, adding one per-unique-part fee against 26 existing
+Extended lines. That is the whole cost.
+
+`tools/sync_mpn.py` promoted out of scratch and into the repo, since MPN drift recurs on every
+BOM change — same reasoning as encoding the hand-solder list in `make-fab.sh`. It rewrites only
+`MPN` property values, excludes `lib_symbols`, and gates each write on the instance `Value`
+matching the BOM `Comment`. Dry-run by default, `--apply` to write.
+
+Verified: 3 fields updated, 0 Value mismatches, schematic-vs-BOM drift ZERO across 100 refs;
+BOM 34 rows, CPL 98 placements, DRC clean. `J4`/`J7`/`J5` still carry no `MPN` field.
