@@ -369,6 +369,40 @@ def check(path):
         F.append(('grid-noise', None, f"{noisy} free track-endpoint coordinates sit within "
                   f"{NOISE*1000:.1f} um of a grid line without being on it "
                   f"(pad-centre endpoints excluded - those follow the land pattern)"))
+
+    # --- DC-DC switch node: top layer, no vias ----------------------------
+    # "Inductor traces must be kept on the PCB top layer free of any vias."
+    #   - TPS65186 datasheet SLVSB04A, Layout Guidelines, p.47 (rule 3).
+    # Both converters switch at 1 MHz. A via in the switch node adds series
+    # inductance exactly where dI/dt is highest, and dropping to an inner layer
+    # puts the loop return over a plane the node does not reference. DRC cannot
+    # express this: it is a net-scoped LAYER restriction, not a clearance or a
+    # width, so there is no rule syntax for it.
+    #
+    # Scope is the switch node only, NOT every net an inductor touches. L1 also
+    # sits on VBUS and L2 on GND - a rail and a plane, both of which legitimately
+    # carry vias everywhere; scoping by "any net on an inductor pad" would report
+    # the whole board. The switch node is identified STRUCTURALLY, as an inductor
+    # net with few pads on it, rather than by matching 'Net-(...)' - an auto-name
+    # disappears the moment someone labels the net, and a check that silently
+    # stops looking is worse than no check. (2026-08-05)
+    SWITCH_MAX_PADS = 4
+    netpads = defaultdict(int)
+    for pd in padgeo:
+        if pd['net']: netpads[pd['net']] += 1
+    switch = {pd['net'] for pd in padgeo
+              if re.match(r'^L\d+$', pd['ref']) and pd['net'] and pd['net'] != 'GND'
+              and netpads[pd['net']] <= SWITCH_MAX_PADS}
+    for s in segs:
+        if s['net'] in switch and s['layer'] != 'F.Cu':
+            F.append(('inductor-trace-off-top', T(s['a']),
+                      f"net {s['net']} routed on {s['layer']}, len "
+                      f"{math.dist(s['a'],s['b']):.3f} mm - TPS65186 p.47 requires the "
+                      f"switch node on the top layer"))
+    for v in vias:
+        if v['net'] in switch:
+            F.append(('inductor-trace-via', T(v['p']),
+                      f"net {v['net']} - TPS65186 p.47 requires the switch node free of vias"))
     return F
 
 # Reported but never gated. Via grid placement is a judgement call, not a defect: the four GND
@@ -449,8 +483,14 @@ def main():
         return 1
     by=defaultdict(list)
     for rule,loc,det in F: by[rule].append((loc,det))
-    order=['track-overlap','via-mid-diagonal','via-off-any-grid','track-runt-spill','pad-entry-offset','track-runt','segment-off-45',
+    order=['track-overlap','inductor-trace-off-top','inductor-trace-via',
+           'via-mid-diagonal','via-off-any-grid','track-runt-spill','pad-entry-offset','track-runt','segment-off-45',
            'acute-corner','via-off-anchor-grid','track-runt-in-pad','grid-noise']
+    # Anything not in `order` still prints, at the end. Without this a new rule is counted in
+    # the summary and gated against the baseline but NEVER DISPLAYED - it took a deliberate
+    # negative test to notice, and the failure mode is a check that looks like it found
+    # nothing. Never let the display silently drop a rule. (2026-08-05)
+    order = order + [r for r in by if r not in order]
     for rule in order:
         if rule not in by: continue
         print(f"\n{rule}  ({len(by[rule])})"
