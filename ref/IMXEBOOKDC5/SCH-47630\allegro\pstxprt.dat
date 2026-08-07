@@ -1,0 +1,1749 @@
+FILE_TYPE = EXPANDEDPARTLIST;
+{ Using PSTWRITER 17.4.0 d001Mar-07-2023 at 09:56:10 }
+DIRECTIVES
+ PST_VERSION='PST_HDL_CENTRIC_VERSION_0';
+ ROOT_DRAWING='SCH-47630_B';
+ POST_TIME='May 16 2021 13:02:41';
+ SOURCE_TOOL='CAPTURE_WRITER';
+END_DIRECTIVES;
+
+PART_NAME
+ C1 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-80001_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26200003@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26200003@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins26200003@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C12 'CAP_NP_0805_CC_DISCRETE_1.35MM_150-30066_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26284010@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26284010@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page7_ins26284010@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C127 'CAP_NP_0603_CC_DISCRETE_0.9MM_150-78535_0.1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26303054@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26303054@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26303054@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C128 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-80001_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26172038@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26172038@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26172038@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C129 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-76334_1000PF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173781@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173781@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173781@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C130 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-76334_1000PF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173741@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173741@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173741@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C131 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-76334_1000PF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173801@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173801@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173801@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C132 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-76334_1000PF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173761@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173761@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173761@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C133 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-76334_1000PF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173364@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173364@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173364@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C134 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-76334_1000PF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173183@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173183@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173183@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C135 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-76334_1000PF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173554@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173554@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173554@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C136 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-76334_1000PF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173821@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173821@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173821@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C137 'CAP_NP_0603_CC_DISCRETE_0.9MM_150-78535_0.1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26302998@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26302998@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26302998@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C138 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-80001_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26171988@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26171988@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26171988@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C14 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26285348@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26285348@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page7_ins26285348@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C2 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26259348@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26259348@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26259348@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C23 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-80001_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26215263@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26215263@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page7_ins26215263@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C24 'CAP_NP_0805_CC_DISCRETE_1.35MM_150-30066_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26283999@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26283999@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page7_ins26283999@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C25 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26285337@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26285337@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page7_ins26285337@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C26 'CAP_NP_0805_CC_DISCRETE_1.35MM_150-30066_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26277413@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26277413@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26277413@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C27 'CAP_NP_1210_CC_DISCRETE_2.79 MM_150-75767_10UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26205092@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26205092@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26205092@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C28 'CAP_NP_0603_CC_DISCRETE_0.9MM_150-78535_0.1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26203867@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26203867@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26203867@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C29 'CAP_NP_0603_CC_DISCRETE_0.9MM_150-78535_0.1UF':
+ BOM_IGNORE='DNP';
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26203953@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26203953@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26203953@fcl_capacitor.\cap_np.normal\(chips)',
+ BOM_IGNORE='DNP',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C3 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26260850@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26260850@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26260850@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C30 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-80001_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26306074@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26306074@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26306074@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C31 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-80001_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25991392@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25991392@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25991392@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C4 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26260999@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26260999@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26260999@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C48 'CAP_NP_CC0603_OV_DISCRETE_0.95MM_150-79317_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25643248@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25643248@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25643248@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C49 'CAP_NP_CC0603_OV_DISCRETE_0.95MM_150-79317_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25643338@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25643338@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25643338@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C5 'CAP_NP_0603_CC_DISCRETE_0.9MM_150-30185_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25937759@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25937759@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25937759@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C51 'CAP_NP_0805_CC_DISCRETE_1.35MM_150-30066_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26261926@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26261926@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26261926@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C53 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26258918@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26258918@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26258918@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C54 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26254835@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26254835@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26254835@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C55 'CAP_NP_0603_CC_DISCRETE_0.9MM_150-77975_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25600740@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25600740@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25600740@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C56 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26254997@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26254997@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26254997@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C57 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26260426@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26260426@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26260426@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C58 'CAP_NP_0603_CC_DISCRETE_0.95MM_150-78677_0.47UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25938317@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25938317@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25938317@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C59 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26259500@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26259500@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26259500@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C60 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26262342@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26262342@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26262342@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C61 'CAP_NP_0603_CC_DISCRETE_0.9MM_150-30185_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25926578@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25926578@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25926578@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C62 'CAP_NP_0402_CC_DISCRETE_0.6MM_150-75772_1.0UF_10%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25945533@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25945533@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25945533@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C63 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26257710@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26257710@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26257710@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C65 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26257431@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26257431@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26257431@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C66 'CAP_NP_0402_CC_DISCRETE_0.6MM_150-75772_1.0UF_10%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25605119@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25605119@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25605119@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C67 'CAP_NP_0603_CC_DISCRETE_0.9MM_150-30185_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25937578@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25937578@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25937578@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C68 'CAP_NP_0805_CC_DISCRETE_1.35MM_150-30066_1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26261638@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26261638@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26261638@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C69 'CAP_NP_0603_CC_DISCRETE_0.95MM_150-78677_0.47UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25938261@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25938261@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25938261@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C70 'CAP_NP_0402_CC_DISCRETE_0.6MM_150-75772_1.0UF_10%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25605136@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25605136@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25605136@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C71 'CAP_NP_0402_CC_DISCRETE_0.55MM_150-78633_0.1UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25596133@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25596133@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25596133@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C72 'CAP_NP_0603_CC_DISCRETE_1.016MM_150-78609_10UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25596121@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25596121@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25596121@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C73 'CAP_NP_CC0603_OV_DISCRETE_0.95MM_150-79317_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25642945@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25642945@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25642945@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C74 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26261300@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26261300@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26261300@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C75 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26254376@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26254376@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26254376@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C76 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26253884@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26253884@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26253884@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ C77 'CAP_NP_0805_CC_DISCRETE_1.45MM_150-79780_4.7UF':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26259822@FCL_CAPACITOR.CAP_NP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26259822@fcl_capacitor.\cap_np.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26259822@fcl_capacitor.\cap_np.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ D10 'DIODE_SMA_IC_2.41MM_480-30051_MBRA340T3G':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26253804@FCL_SEMICONDUCTOR.DIODE.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26253804@fcl_semiconductor.\diode.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26253804@fcl_semiconductor.\diode.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ D11 'DIODE_SCHTKY_SOD123LF_IC_1.0 MM_480-30006_MBR140SFT':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26253848@FCL_SEMICONDUCTOR.DIODE_SCHTKY.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26253848@fcl_semiconductor.\diode_schtky.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26253848@fcl_semiconductor.\diode_schtky.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ D13 'DIODE_SCHTKY_SOD123LF_IC_1.0 MM_480-30006_MBR140SFT':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26253828@FCL_SEMICONDUCTOR.DIODE_SCHTKY.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26253828@fcl_semiconductor.\diode_schtky.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26253828@fcl_semiconductor.\diode_schtky.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ D14 'DIODE_SCHTKY_SOD123LF_IC_1.0 MM_480-30006_MBR140SFT':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26253838@FCL_SEMICONDUCTOR.DIODE_SCHTKY.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26253838@fcl_semiconductor.\diode_schtky.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26253838@fcl_semiconductor.\diode_schtky.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ D15 'DIODE_SMA_IC_2.41MM_480-30051_MBRA340T3G':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26253813@FCL_SEMICONDUCTOR.DIODE.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26253813@fcl_semiconductor.\diode.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26253813@fcl_semiconductor.\diode.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ D5 'DIODE_SCHTKY_SOD123LF_IC_1.0 MM_480-30006_MBR140SFT':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26303504@FCL_SEMICONDUCTOR.DIODE_SCHTKY.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26303504@fcl_semiconductor.\diode_schtky.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26303504@fcl_semiconductor.\diode_schtky.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ D9 'DIODE_SCHTKY_SOD123LF_IC_1.0 MM_480-30006_MBR140SFT':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26253858@FCL_SEMICONDUCTOR.DIODE_SCHTKY.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26253858@fcl_semiconductor.\diode_schtky.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26253858@fcl_semiconductor.\diode_schtky.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ J10 'CON1X34_CON_FPC_1X34_RA_SM_IO_1.75MM_211-79504_FH34SJ-34S-0.5SH(50)':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26341760@FCL_CONNECTOR.CON1X34.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26341760@fcl_connector.\con1x34.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page7_ins26341760@fcl_connector.\con1x34.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ J12 'CONN_HDR_8X1_CON_FPC_1X8_SM_RA_IO_1.75MM_211-79667_CONN FPC/FFC 8':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26167454@FCL_CONNECTOR.CONN_HDR_8X1.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26167454@fcl_connector.\conn_hdr_8x1.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26167454@fcl_connector.\conn_hdr_8x1.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ J13 'CONN_FFC_1X6_CON_FPC_1X6_SM_RA_IO_1.75MM_211-81073_CON 1X6 FPC/FFC':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26167250@FCL_CONNECTOR.CONN_FFC_1X6.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26167250@fcl_connector.\conn_ffc_1x6.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26167250@fcl_connector.\conn_ffc_1x6.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ J14 'CONN_HDR_10X2_HDR210_IO_8.72MM_210-80333_HDR_2X10':
+ BOM_IGNORE='DNP';
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26215650@FCL_CONNECTOR.CONN_HDR_10X2.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26215650@fcl_connector.\conn_hdr_10x2.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins26215650@fcl_connector.\conn_hdr_10x2.normal\(chips)',
+ BOM_IGNORE='DNP',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ J15 'QTH060_CON_120S_QTH_0P5_SM_IO_7.26MM_211-75261_QTH-060-02-L-D-A':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26226373@FCL_CONNECTOR.QTH060.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26226373@fcl_connector.\qth060.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26226373@fcl_connector.\qth060.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ J17 'CONN_HDR_10X2_HDR210_IO_8.72MM_210-80333_HDR_2X10':
+ BOM_IGNORE='DNP';
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26216950@FCL_CONNECTOR.CONN_HDR_10X2.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26216950@fcl_connector.\conn_hdr_10x2.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins26216950@fcl_connector.\conn_hdr_10x2.normal\(chips)',
+ BOM_IGNORE='DNP',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ J18 'CONN_HDR_10X2_HDR210_IO_8.72MM_210-80333_HDR_2X10':
+ BOM_IGNORE='DNP';
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26217962@FCL_CONNECTOR.CONN_HDR_10X2.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26217962@fcl_connector.\conn_hdr_10x2.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins26217962@fcl_connector.\conn_hdr_10x2.normal\(chips)',
+ BOM_IGNORE='DNP',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ J19 'CONN_HDR_1X2_HDR102_8.6MM_210-79515_HDR 1X2 TH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26616537@FCL_CONNECTOR.CONN_HDR_1X2.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26616537@fcl_connector.\conn_hdr_1x2.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins26616537@fcl_connector.\conn_hdr_1x2.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ J20 'CONN_HDR_1X2_HDR102_8.6MM_210-79515_HDR 1X2 TH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26616656@FCL_CONNECTOR.CONN_HDR_1X2.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26616656@fcl_connector.\conn_hdr_1x2.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins26616656@fcl_connector.\conn_hdr_1x2.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ J21 'CONN_HDR_1X2_HDR102_8.6MM_210-79515_HDR 1X2 TH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26616692@FCL_CONNECTOR.CONN_HDR_1X2.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26616692@fcl_connector.\conn_hdr_1x2.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins26616692@fcl_connector.\conn_hdr_1x2.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ J8 'CONN_HDR_1X2_HDR102_8.6MM_210-79515_HDR 1X2 TH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26616418@FCL_CONNECTOR.CONN_HDR_1X2.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26616418@fcl_connector.\conn_hdr_1x2.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins26616418@fcl_connector.\conn_hdr_1x2.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ L1 'IND_FERRITE_IND_VLS4012E_DISCRETE_1.2MM_180-81331_4.7UH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26640699@FCL_INDUCTOR.IND_FERRITE.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26640699@fcl_inductor.\ind_ferrite.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26640699@fcl_inductor.\ind_ferrite.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ L3 'INDUCTOR_A_IND_2220_DISCRETE_5.0 MM_180-77679_LQH55DN2R2M03L':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25643539@FCL_INDUCTOR.INDUCTOR_A.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25643539@fcl_inductor.\inductor_a.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25643539@fcl_inductor.\inductor_a.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ L4 'INDUCTOR_A_IND_2220_DISCRETE_5.0 MM_180-77679_LQH55DN2R2M03L':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25923966@FCL_INDUCTOR.INDUCTOR_A.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25923966@fcl_inductor.\inductor_a.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25923966@fcl_inductor.\inductor_a.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ Q5 '2SK3018_SOT323_3_IC_0.9MM_480-75317_2SK3018':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25659105@FCL_SEMICONDUCTOR.2SK3018.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25659105@fcl_semiconductor.\2sk3018.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25659105@fcl_semiconductor.\2sk3018.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ Q6 '2SK3018_SOT323_3_IC_0.9MM_480-75317_2SK3018':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26434862@FCL_SEMICONDUCTOR.2SK3018.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26434862@fcl_semiconductor.\2sk3018.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26434862@fcl_semiconductor.\2sk3018.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R100 'RES_0402_CC_DISCRETE_0.4MM_470-80575_1M':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25594217@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25594217@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25594217@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R103 'RES_0402_CC_DISCRETE_0.40 MM_470-31036_60.4K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26293901@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26293901@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26293901@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R109 'RES_0402_CC_DISCRETE_0.4MM_470-77562_43K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25595001@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25595001@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25595001@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R113 'RES_0402_CC_DISCRETE_0.45MM_470-76550_62.6K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26292424@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26292424@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26292424@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R114 'RES_0402_CC_DISCRETE_0.4MM_470-80575_1M':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25596278@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25596278@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25596278@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R116 'RES_0402_CC_DISCRETE_0.41MM_470-75555_1K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26303854@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26303854@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26303854@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R117 'RES_0603_CC_DISCRETE_0.55MM_470-75423_10':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25923482@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25923482@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25923482@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R122 'RES_0402_CC_DISCRETE_0.45 MM_470-75394_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26166479@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26166479@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26166479@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R123 'RES_0402_CC_DISCRETE_0.45 MM_470-75394_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26166469@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26166469@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26166469@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R124 'RES_0402_CC_DISCRETE_0.40 MM_470-75597_100K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26303688@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26303688@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26303688@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R183 'RES_0402_CC_DISCRETE_0.4MM_470-76240_100K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26172048@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26172048@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26172048@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R184 'RES_0402_CC_DISCRETE_0.40 MM_470-75597_100K_5%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26171121@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26171121@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26171121@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R185 'RES_0402_CC_DISCRETE_0.41MM_470-75555_1K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26170860@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26170860@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26170860@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R186 'RES_0402_CC_DISCRETE_0.40 MM_470-75597_100K_5%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26171151@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26171151@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26171151@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R187 'RES_0402_CC_DISCRETE_0.40 MM_470-75597_100K_5%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26170876@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26170876@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26170876@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R188 'RES_0402_CC_DISCRETE_0.4 MM_470-75557_10K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173315@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173315@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173315@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R189 'RES_0402_CC_DISCRETE_0.4 MM_470-75557_10K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173134@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173134@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173134@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R190 'RES_0402_CC_DISCRETE_0.4 MM_470-75557_10K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173505@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173505@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173505@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R191 'RES_0402_CC_DISCRETE_0.45MM_470-75591_100':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173335@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173335@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173335@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R192 'RES_0402_CC_DISCRETE_0.45MM_470-75591_100':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173154@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173154@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173154@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R193 'RES_0402_CC_DISCRETE_0.45MM_470-75591_100':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173525@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173525@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173525@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R194 'RES_0402_CC_DISCRETE_0.40 MM_470-75597_100K_5%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26171181@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26171181@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26171181@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R195 'RES_0402_CC_DISCRETE_0.40 MM_470-75597_100K_5%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26171091@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26171091@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26171091@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R196 'RES_0402_CC_DISCRETE_0.45 MM_470-75394_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26223008@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26223008@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26223008@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R197 'RES_0402_CC_DISCRETE_0.45 MM_470-75394_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26172137@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26172137@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26172137@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R198 'RES_0402_CC_DISCRETE_0.45 MM_470-75394_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26172163@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26172163@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26172163@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R20 'RES_0603_CC_DISCRETE_0.55MM_470-81264_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26207097@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26207097@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page7_ins26207097@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R200 'RES_0402_CC_DISCRETE_0.41MM_470-75555_1K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26434877@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26434877@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26434877@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R201 'RES_0402_CC_DISCRETE_0.40 MM_470-75597_100K_5%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26434895@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26434895@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26434895@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R203 'RES_0402_CC_DISCRETE_0.40 MM_470-75597_100K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26563618@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26563618@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26563618@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R205 'RES_0402_CC_DISCRETE_0.4 MM_470-75557_10K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26608099@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26608099@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26608099@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R206 'RES_0603_CC_DISCRETE_0.55MM_470-81264_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26616130@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26616130@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26616130@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R207 'RES_0603_CC_DISCRETE_0.55MM_470-81264_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26620467@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26620467@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26620467@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R208 'RES_0603_CC_DISCRETE_0.55MM_470-81264_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26620483@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26620483@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26620483@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R209 'RES_0603_CC_DISCRETE_0.55MM_470-81264_0':
+ BOM_IGNORE='DNP';
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26620499@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26620499@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26620499@fcl_resistor.\res.normal\(chips)',
+ BOM_IGNORE='DNP',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R210 'RES_0603_CC_DISCRETE_0.55MM_470-81264_0':
+ BOM_IGNORE='DNP';
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26620515@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26620515@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26620515@fcl_resistor.\res.normal\(chips)',
+ BOM_IGNORE='DNP',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R211 'RES_0402_CC_DISCRETE_0.40 MM_470-75597_100K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26627013@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26627013@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26627013@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R26 'RES_0603_CC_DISCRETE_0.55MM_470-81264_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26207071@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26207071@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page7_ins26207071@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R34 'RES_0603_CC_DISCRETE_0.55MM_470-81264_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26206938@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26206938@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page7_ins26206938@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R35 'RES_0603_CC_DISCRETE_0.55MM_470-81264_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26206917@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26206917@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page7_ins26206917@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R36 'RES_0603_CC_DISCRETE_0.55MM_470-81264_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26206882@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26206882@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page7_ins26206882@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R37 'RES_0402_CC_DISCRETE_0.40 MM_470-75597_100K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26168127@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26168127@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26168127@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R38 'RES_0402_CC_DISCRETE_0.45 MM_470-75394_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26233871@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26233871@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26233871@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R39 'RES_0402_CC_DISCRETE_0.45 MM_470-75394_0':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26233853@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26233853@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26233853@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R40 'RES_0603_CC_DISCRETE_0.55MM_470-75847_10':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26168089@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26168089@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26168089@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R49 'RES_0402_CC_DISCRETE_0.41MM_470-75555_1K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25984382@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25984382@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25984382@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R50 'RES_0402_CC_DISCRETE_0.40 MM_470-75597_100K_5%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25659146@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25659146@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25659146@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R51 'RES_0402_CC_DISCRETE_0.40 MM_470-75597_100K_5%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25659069@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25659069@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25659069@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R61 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25985150@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25985150@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25985150@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R63 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25985063@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25985063@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25985063@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R65 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25985106@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25985106@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25985106@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R67 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25985020@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25985020@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25985020@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R71 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25985236@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25985236@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25985236@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R73 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25985280@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25985280@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25985280@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R76 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25985193@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25985193@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25985193@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R78 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25984877@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25984877@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25984877@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R81 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25984834@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25984834@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25984834@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R83 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25984791@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25984791@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25984791@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R86 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25984748@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25984748@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25984748@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R91 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25984705@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25984705@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25984705@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R95 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25984662@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25984662@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25984662@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R97 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25984619@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25984619@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25984619@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ R99 'RES_0402_CC_DISCRETE_0.4MM_470-79965_0_1%':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25662264@FCL_RESISTOR.RES.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25662264@fcl_resistor.\res.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25662264@fcl_resistor.\res.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ RT1 'THERMISTOR_THERMISTOR_2P5_4X2_TH_DISCRETE_40MM_470-81074_10K':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25643025@FCL_RESISTOR.THERMISTOR.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25643025@fcl_resistor.\thermistor.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25643025@fcl_resistor.\thermistor.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ SW2 'SW_SP5T_6P_SW6_SP5T_12P8X12P8_SM_IC_12.2MM_510-77726_SWITCH\JOYSTICK':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26170797@FCL_SWITCH.SW_SP5T_6P.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26170797@fcl_switch.\sw_sp5t_6p.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26170797@fcl_switch.\sw_sp5t_6p.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ SW3 'SW2P_SPST_SW2_4P45_4X3_SM_IC_2.3MM_510-78069_SW SPST NO':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173515@FCL_SWITCH.SW2P_SPST.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173515@fcl_switch.\sw2p_spst.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173515@fcl_switch.\sw2p_spst.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ SW4 'SW2P_SPST_SW2_4P45_4X3_SM_IC_2.3MM_510-78069_SW SPST NO':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173144@FCL_SWITCH.SW2P_SPST.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173144@fcl_switch.\sw2p_spst.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173144@fcl_switch.\sw2p_spst.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ SW5 'SW2P_SPST_SW2_4P45_4X3_SM_IC_2.3MM_510-78069_SW SPST NO':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26173325@FCL_SWITCH.SW2P_SPST.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26173325@fcl_switch.\sw2p_spst.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26173325@fcl_switch.\sw2p_spst.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP1 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26176843@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26176843@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26176843@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP10 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26169085@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26169085@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26169085@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP11 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26100343@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26100343@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26100343@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP12 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25608298@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25608298@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins25608298@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP13 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25608266@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25608266@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins25608266@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP14 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26305877@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26305877@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26305877@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP2 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26176875@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26176875@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26176875@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP3 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26176888@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26176888@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26176888@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP33 'TESTLOOP_TPAD_050_IO_0.1MM_211-76644_TPAD_050':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26514636@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26514636@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26514636@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP34 'TESTLOOP_TPAD_050_IO_0.1MM_211-76644_TPAD_050':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26514685@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26514685@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26514685@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP35 'TESTLOOP_TPAD_050_IO_0.1MM_211-76644_TPAD_050':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26514722@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26514722@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26514722@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP36 'TESTLOOP_TPAD_050_IO_0.1MM_211-76644_TPAD_050':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26514742@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26514742@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26514742@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP4 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26176601@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26176601@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26176601@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP40 'TESTLOOP_TPAD_050_IO_0.1MM_211-76644_TPAD_050':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26514847@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26514847@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26514847@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP41 'TESTLOOP_TPAD_050_IO_0.1MM_211-76644_TPAD_050':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26514867@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26514867@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26514867@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP42 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26627060@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26627060@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26627060@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP43 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26627083@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26627083@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26627083@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP5 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26218487@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26218487@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26218487@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP6 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26176862@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26176862@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26176862@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ TP9 'TESTLOOP_TP_PTH_IO_0.1 MM_210-77612_TP_PTH':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25608406@FCL_CONNECTOR.TESTLOOP.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25608406@fcl_connector.\testloop.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins25608406@fcl_connector.\testloop.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ U1 'UM1663S_SOT23_6P_SOT23-6_IC_1.25 MM_315-83309_UM1663S':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26639797@FCL_IC2.UM1663S_SOT23_6P.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26639797@fcl_ic2.\um1663s_sot23_6p.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26639797@fcl_ic2.\um1663s_sot23_6p.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ U10 'RT9169_3P_SOT23-3-1P95_IC_1.295MM_315-80514_RT9169-18GVL':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25605017@FCL_IC2.RT9169_3P.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25605017@fcl_ic2.\rt9169_3p.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins25605017@fcl_ic2.\rt9169_3p.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ U2 '74AVC20T245_TSSOP56_A_IC_1.2 MM_312-82925_74AVCH20T245DGG,11':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25656926@FCL_IC3.74AVC20T245AA.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25656926@fcl_ic3.\74avc20t245aa.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25656926@fcl_ic3.\74avc20t245aa.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='A';
+
+SECTION_NUMBER 2
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS25657142@FCL_IC3.74AVC20T245BB.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins25657142@fcl_ic3.\74avc20t245bb.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page5_ins25657142@fcl_ic3.\74avc20t245bb.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='B';
+
+PART_NAME
+ U25 'TCA6408A_16P_TSSOP16_IC_1,20MM_312-80924_PCA6408APW':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26172058@FCL_IC4.TCA6408A_16P.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26172058@fcl_ic4.\tca6408a_16p.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page6_ins26172058@fcl_ic4.\tca6408a_16p.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ U58 'AP22816_SOT25_5P_SOT25_IC_1.4MM_315-83844_AP22814AW5':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26626066@FCL_IC4.AP22816_SOT25_5P.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26626066@fcl_ic4.\ap22816_sot25_5p.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page4_ins26626066@fcl_ic4.\ap22816_sot25_5p.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+PART_NAME
+ U9 'FP9931_QFN40_0P4_5P1X5P1_IC_0.8MM_315-82919_FP9931WM':;
+
+SECTION_NUMBER 1
+ '@SCH-47630_B.SCHEMATIC1(SCH_1):INS26426372@FCL_IC6.FP9931.NORMAL(CHIPS)':
+ C_PATH='@\sch-47630_b\.schematic1(sch_1):ins26426372@fcl_ic6.\fp9931.normal\(chips)',
+ P_PATH='@\sch-47630_b\.schematic1(sch_1):page3_ins26426372@fcl_ic6.\fp9931.normal\(chips)',
+ PRIM_FILE='.\pstchip.dat',
+ SECTION='';
+
+END.

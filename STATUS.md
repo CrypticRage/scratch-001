@@ -26,6 +26,19 @@ pad-rotation fault.
 on both) · ~65 footprint silk outlines cross pads (land-pattern marks, cosmetic) · procurement
 items in `PASSIVES.md`.
 
+**Scratchmark items owned by this project** (the mark itself is specified in
+`lib/SCRATCHMARK.md`, which is **in progress — nothing fabricated yet**):
+
+- ⚠ **`lib/logos.py` emits KiCad 7 format** (`20221018`) from `write_kicad_mod`, while
+  `CLAUDE.md` says to emit KiCad-10-compatible s-expr and not downgrade the file format
+  version. Standalone `.kicad_mod` files migrate on load so it works today, but the mismatch
+  looks deliberate and is not. Either bring the emitter to the current format or record the
+  exception explicitly.
+- **`scratches` is not registered in `fp-lib-table`**, which lists only `Inkwell`. Registering
+  it is Preferences → Manage Footprint Libraries → Project Specific, nickname `scratches`,
+  path `${KIPRJMOD}/lib/scratches.pretty` — see `lib/SCRATCHMARK.md` §4. Until then the mark
+  cannot be placed on this board.
+
 Verified 2026-07-31 from raw `.kicad_sch` geometry (108 schematic parts):
 
 | | |

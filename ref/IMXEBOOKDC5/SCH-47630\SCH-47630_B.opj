@@ -1,0 +1,168 @@
+(ExpressProject ""
+  (ProjectVersion "19981106")
+  (SoftwareVersion "17.4-2019 S018 (3945310)  [5/16/2021]-[03/07/23]")
+  (ProjectType "PCB")
+  (Folder "Design Resources"
+    (Folder "Library")
+    ("Allegro Netlist Directory" "allegro")
+    (File ".\sch-47630_b.dsn"
+      (Type "Schematic Design"))
+    (BuildFileAddedOrDeleted "x")
+    (CompileFileAddedOrDeleted "x")
+    (DOCKED "TRUE")
+    (DOCKING_POSITION "59420")
+    (NoModify)
+    (BOM_Scope "0")
+    (BOM_Mode "0")
+    (BOM_Report_File
+       "C:\USERS\NXF09637\DESKTOP\WORKING\SCH-47630_B\SCH-47630_B.BOM")
+    (BOM_Merge_Include "FALSE")
+    (BOM_Property_Combine_7.0
+       "{Item}\t{Quantity}\t{AGILE_PN}\t{ASSY_OPT}\t{}\t{PRE_APN}\t{Reference}")
+    (BOM_Header "Item\tQuantity\tAgilePN\tASSY_OPT\tFIND#\tPRE_APN\tReference")
+    (BOM_Include_File
+       "C:\USERS\NXF09637\DESKTOP\WORKING\SCH-47630_B\SCH-47630_B.INC")
+    (BOM_Include_File_Combine_7.0 "{Item}\t{Quantity}\t{Reference}\t{Value}")
+    (BOM_One_Part_Per_Line "FALSE")
+    (Open_BOM_in_Excel "FALSE")
+    (BOM_View_Output "FALSE")
+    (Netlist_TAB "0")
+    ("Create Allegro Netlist" "TRUE")
+    ("View Allegro Netlist Files" "FALSE")
+    ("Allegro Netlist Create DCF File" "FALSE")
+    ("Update Allegro Board" "FALSE")
+    ("Allegro Netlist Output Board File" ".\allegro\sch-47630_b.brd")
+    ("Allegro Netlist Remove Etch" "FALSE")
+    ("Allegro Netlist Place Changed Component" "ALWAYS_REPLACE")
+    ("Allegro Netlist Open Board in Allegro" "ALLEGRO")
+    ("Allegro Setup Backup Versions" "3")
+    ("Allegro Setup Ignore Constraints" "FALSE")
+    ("Allegro Setup Part Type Length" "255")
+    ("Allegro Netlist Combine Property String" "PCB Footprint")
+    ("Allegro Netlist Ignore Fixed Property" "FALSE")
+    ("Allegro Netlist User Defined Property" "FALSE"))
+  (Folder "Layout")
+  (Folder "Outputs"
+    (File ".\sch-47630_b.bom"
+      (Type "Report"))
+    (File ".\allegro\pstxnet.dat"
+      (Type "Report")
+      (DisplayName "pstxnet.dat"))
+    (File ".\allegro\pstxprt.dat"
+      (Type "Report")
+      (DisplayName "pstxprt.dat"))
+    (File ".\allegro\pstchip.dat"
+      (Type "Report")
+      (DisplayName "pstchip.dat")))
+  (Folder "Referenced Projects")
+  (Folder "PSpice Resources"
+    (Folder "Simulation Profiles")
+    (Folder "Model Libraries"
+      (Sort User))
+    (Folder "Stimulus Files"
+      (Sort User))
+    (Folder "Include Files"
+      (Sort User)))
+  (Folder "Logs")
+  (PartMRUSelector
+    (IND_FERRITE
+      (FullPartName "IND_FERRITE.Normal")
+      (LibraryName "Q:\ORCADCIS\SYMBOLS\FCL_INDUCTOR.OLB")
+      (DeviceIndex "0"))
+    (INDUCTOR_B
+      (FullPartName "INDUCTOR_B.Normal")
+      (LibraryName "Q:\ORCADCIS\SYMBOLS\FCL_INDUCTOR.OLB")
+      (DeviceIndex "0"))
+    (UM1663S_SOT23_6P
+      (FullPartName "UM1663S_SOT23_6P.Normal")
+      (LibraryName "Q:\ORCADCIS\SYMBOLS\FCL_IC2.OLB")
+      (DeviceIndex "0")))
+  (GlobalState
+    (FileView
+      (Path "Design Resources")
+      (Path "Design Resources"
+         "c:\users\nxf09637\desktop\working\sch-47630_b\sch-47630_b.dsn")
+      (Path "Design Resources"
+         "c:\users\nxf09637\desktop\working\sch-47630_b\sch-47630_b.dsn"
+         "SCHEMATIC1")
+      (Path "Outputs")
+      (Select "Design Resources"
+         "c:\users\nxf09637\desktop\working\sch-47630_b\sch-47630_b.dsn"))
+    (HierarchyView)
+    (Doc
+      (Type "COrCapturePMDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 0 290 0 608"))
+      (Tab 0))
+    (Doc
+      (Type "COrSchematicDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 5 1200 26 628")
+        (Scroll "0 0")
+        (Zoom "100")
+        (Occurrence "/"))
+      (Path "C:\USERS\NXF09637\DESKTOP\WORKING\SCH-47630_B\SCH-47630_B.DSN")
+      (Schematic "SCHEMATIC1")
+      (Page "01 Title and Rev History"))
+    (Doc
+      (Type "COrSchematicDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 5 1200 26 628")
+        (Scroll "-208 -4")
+        (Zoom "37")
+        (Occurrence "/"))
+      (Path "C:\USERS\NXF09637\DESKTOP\WORKING\SCH-47630_B\SCH-47630_B.DSN")
+      (Schematic "SCHEMATIC1")
+      (Page "02 Block Diagram"))
+    (Doc
+      (Type "COrSchematicDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 5 1200 26 628")
+        (Scroll "309 0")
+        (Zoom "74")
+        (Occurrence "/"))
+      (Path "C:\USERS\NXF09637\DESKTOP\WORKING\SCH-47630_B\SCH-47630_B.DSN")
+      (Schematic "SCHEMATIC1")
+      (Page "03 EPD PMIC"))
+    (Doc
+      (Type "COrSchematicDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 5 1200 26 628")
+        (Scroll "0 545")
+        (Zoom "74")
+        (Occurrence "/"))
+      (Path "C:\USERS\NXF09637\DESKTOP\WORKING\SCH-47630_B\SCH-47630_B.DSN")
+      (Schematic "SCHEMATIC1")
+      (Page "04 Interface"))
+    (Doc
+      (Type "COrSchematicDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 5 1200 26 628")
+        (Scroll "-208 -4")
+        (Zoom "37")
+        (Occurrence "/"))
+      (Path "C:\USERS\NXF09637\DESKTOP\WORKING\SCH-47630_B\SCH-47630_B.DSN")
+      (Schematic "SCHEMATIC1")
+      (Page "05 Level shift"))
+    (Doc
+      (Type "COrSchematicDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 5 26 5 1200 26 628")
+        (Scroll "-208 -4")
+        (Zoom "37")
+        (Occurrence "/"))
+      (Path "C:\USERS\NXF09637\DESKTOP\WORKING\SCH-47630_B\SCH-47630_B.DSN")
+      (Schematic "SCHEMATIC1")
+      (Page "06 Front Light & Buttons"))
+    (Doc
+      (Type "COrSchematicDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 5 1200 26 628")
+        (Scroll "-76 0")
+        (Zoom "50")
+        (Occurrence "/"))
+      (Path "C:\USERS\NXF09637\DESKTOP\WORKING\SCH-47630_B\SCH-47630_B.DSN")
+      (Schematic "SCHEMATIC1")
+      (Page "07 ePaper panel connector")))
+  (MPSSessionName "nxf09637")
+  (ISPCBBASICLICENSE "false"))

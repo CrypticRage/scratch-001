@@ -29,3 +29,10 @@ fab/pos-raw.csv
 *-drc.rpt
 *-gerbers.zip
 __pycache__/
+
+# scratchmark generator venv (lib/logos.py); recreate with
+#   python3 -m venv lib/.venv && lib/.venv/bin/pip install shapely matplotlib
+.venv/
+
+# scratchmark generator output - regenerable, see lib/SCRATCHMARK.md section 7
+lib/out/
