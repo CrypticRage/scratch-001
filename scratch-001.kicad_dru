@@ -1,6 +1,14 @@
 (version 1)
-(rule "fine-pitch escape at U1"
-  (condition "A.memberOfFootprint('U1') || B.memberOfFootprint('U1')")
+# ⚠ THE PMIC IS 'U4', NOT 'U1'. The TPS651851 swap (2026-08-06) placed a new symbol rather than
+# retargeting the old one, so the annotator took the next free designator and U1 is now unused.
+# Both PMIC rules below are refdes-scoped and MUST be updated together if the part is ever
+# re-annotated back to U1. This is not theoretical: between the swap and 2026-08-06 the rule
+# below read 'U1' and therefore matched nothing, silently dropping the relaxation. Verified by
+# experiment — a rule scoped to 'U1' and a rule with a deliberately nonsense condition both give
+# exactly the same DRC output as having no rule at all. An unmatched condition is NOT an error.
+# See DECISIONS.md 2026-08-03 for the same failure mode on netclass patterns.
+(rule "fine-pitch escape at U4 (PMIC)"
+  (condition "A.memberOfFootprint('U4') || B.memberOfFootprint('U4')")
   (constraint clearance (min 0.13mm)))
 (rule "fine-pitch escape at U3"
   (condition "A.memberOfFootprint('U3') || B.memberOfFootprint('U3')")
@@ -23,8 +31,17 @@
 # ~20 mm those two run in parallel, which is a genuine violation. Scoping to the 'u1_escape'
 # rule area works because KiCad tracks are individual segments — only the short escape segments
 # lie inside it; the long runs are separate segments outside and keep the full 0.6 mm.
-# 0.2 mm is conservative: largest adjacent differential on U1 is 21 V (pin 27 VBUS / pin 28 VN),
-# the copper is mask-coated, and IPC-2221 coated clearance for 16-30 V is 0.05 mm.
+# 0.2 mm is conservative: largest adjacent differential is 21 V, the copper is mask-coated, and
+# IPC-2221 coated clearance for 16-30 V is 0.05 mm.
+# ⚠ Updated 2026-08-06 for the TPS651851. That 21 V pair was pin 27 VBUS / pin 28 VN on the
+# TPS65186, adjacent in the same column at 0.22 mm. On the TPS651851 it is pins 24 VIN_P /
+# 25 VN_SW, which are a CORNER pair at 0.0768 mm — see the RSL0048G rule at the END of this file.
+# ⚠ The 'u1_escape' rule area is still sized for the 7x7 RGZ package: 17.55 x 11.94 mm centred
+# on (131.86, 102.36), against a courtyard that is now only 6.5 mm square (U4 spans
+# 130.85..137.35 x 98.55..105.05). It covers the new part, but it relaxes clearance to 0.15 mm
+# across far more board than the escape fan, contrary to the scoping argument above. Shrink it
+# to roughly the courtyard plus 1 mm. The rule name and area name still say 'u1' — harmless,
+# they are matched by area name, not by refdes.
 (rule "U1 Escape"
 (condition "A.insideArea('u1_escape') && B.insideArea('u1_escape')")
 (constraint clearance (min 0.15mm)))
@@ -90,3 +107,22 @@
 (rule "track angle: doubled-back or redundantly split"
   (severity warning)
   (constraint track_angle (min 44)))
+
+# ⚠ MUST STAY LAST IN THIS FILE. KiCad applies the LAST matching rule, so this block is
+# overridden by anything defined below it — placing it above 'U1 Escape' left the four corner
+# pairs still failing at 0.15 mm (observed 2026-08-06 before the move).
+# RSL0048G land-pattern corner gap. At 0.4 mm pitch the four corner pad pairs (48/1, 12/13,
+# 24/25, 36/37) meet at right angles, and with 0.20 x 0.55 mm pads and a 0.25 roundrect ratio
+# the diagonal gap is 0.0768 mm — below every other rule on the board, including the 0.13 mm
+# above and the 0.15 mm escape area. The RGZ48 (TPS65186, 0.5 mm pitch) equivalent was 0.226 mm,
+# which is why this never appeared before the swap.
+# This is TI's own land pattern (drawing 4231403/A) and the package pins have the same spacing,
+# so it cannot be routed or re-drawn away — accepting it is the only option.
+# ⚠ The worst pair is 24 VIN_P (VBUS, +5 V) against 25 VN_SW (DCDC2 switch node, swings to
+# -16 V): 21 V across 0.0768 mm. That is below the IPC-2221 coated figure of 0.13 mm for
+# 16-30 V. It is accepted because the component itself imposes it, the copper is mask-coated and
+# sits under the package body, but it IS a deliberate acceptance and not a clean pass.
+# Scoped to pad-to-pad within U4 only, so it cannot relax anything a router produces.
+(rule "RSL0048G corner pads"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U4') && B.memberOfFootprint('U4')")
+  (constraint clearance (min 0.07mm)))
