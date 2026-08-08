@@ -434,7 +434,17 @@ def raffle_font_variants():
 # 2 — STUB: chamfered admit-one style, one perf line, punched stub.
 # _stub_base carries the shared body; the perforation rule is passed in, which
 # is the only thing separating the dot and dash cuts.
-def _stub_base(name, perf, prop=None, cap=5.4):
+# Adopted face for the stub family (2026-08-07). 3270's wide cut at cap 5.6 —
+# the same pairing SAMPLE_FONTS uses, so the default cut reproduces exactly what
+# `--fonts` renders as stub__3270. Kept as a default rather than hardcoded, so
+# --font still re-cuts these for comparison.
+STUB_FACE = FontProperties(fname=SAMPLE_FONTS["3270"][1] or FONTS["ibm3270"][1])
+STUB_CAP = 5.6
+
+
+def _stub_base(name, perf, prop=None, cap=None):
+    prop = STUB_FACE if prop is None else prop
+    cap = STUB_CAP if cap is None else cap
     w, h = 24, 12
     r = box(0, 0, w, h)
     cut = 1.8
@@ -447,7 +457,7 @@ def _stub_base(name, perf, prop=None, cap=5.4):
     add(name, w, h, pos, neg)
 
 
-def stub(name="stub", prop=None, cap=5.4):
+def stub(name="stub", prop=None, cap=None):
     _stub_base(name, dot_col(17.6, 1.4, 12 - 1.4, 0.35, 1.45), prop, cap)
 
 
@@ -455,7 +465,7 @@ def stub(name="stub", prop=None, cap=5.4):
 # than a row of punches. Dashes are 0.32 wide against the dot rule's 0.70
 # diameter, so this is the thinner of the two — 0.32 nominal puts the scale
 # floor at 11.4 mm overall width, worse than the adopted mark's 10.5 mm.
-def stub_dash(name="stub_dash", prop=None, cap=5.4, dash=1.05, gap=0.6, dw=0.32):
+def stub_dash(name="stub_dash", prop=None, cap=None, dash=1.05, gap=0.6, dw=0.32):
     _stub_base(name, dash_col(17.6, 1.4, 12 - 1.4, dw, dash, gap), prop, cap)
 
 

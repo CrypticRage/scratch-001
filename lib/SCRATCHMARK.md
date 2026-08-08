@@ -13,6 +13,15 @@ generator works, what it emits, and what is still open.
 
 Adopted revision: **v13**, 2026-08-06.
 
+**Three live templates**, all set in IBM 3270, all exported to the footprint
+library. They are alternatives, not revisions of each other:
+
+| Template | Size | Use it when |
+|---|---|---|
+| `scratchmark_sym_underline` | 24 / 12 mm wide | Default. The only one that survives mirroring onto `B.SilkS` (§1) |
+| `scratchmark_mini` | 6 × 3 mm, pinned | Tucked on an edge. Optically sized, not scaled (§2) |
+| `stub` / `stub_dash` | 24 mm wide | Chamfered admit-one look. ⚠ No orientation cue — see §3 |
+
 ⚠ **This file is the specification.** The original spec doc
 (`claude/inkwell_scratchmark_spec.md`) never transferred into this repo and does
 not exist anywhere here; §2 is the only surviving geometry table and §5 the only
@@ -171,8 +180,19 @@ Every mark is a named template. `--list` prints them all, flags the
   reported and skipped, so `SAMPLE_FONTS` can name faces that aren't installed.
 - `--sheet PATH` writes a PNG contact sheet of whatever was rendered — for
   eyeballing a comparison without opening 40 SVGs.
-- Only `stub` and `stub_dash` are font-aware. The adopted marks pin 3270 as a
-  design decision rather than a default, so they aren't offered a face.
+- Only `stub` and `stub_dash` are font-aware — the *other* marks pin 3270 in
+  their geometry, so they aren't offered a face. The stub family **defaults** to
+  it instead (`STUB_FACE` / `STUB_CAP`, 3270 wide cut at cap 5.6, adopted
+  2026-08-07), which is a default rather than a hardcoding precisely so `--font`
+  can still re-cut them for comparison. `--font dejavu` restores the pre-adoption
+  cut.
+
+  ⚠ **Don't emit a stub footprint under a non-default face without renaming it.**
+  `--font` re-cuts *in place*, so `-t stub --font hack` overwrites
+  `stub_<num>_{pos,neg}.kicad_mod` with a cut the generator will not reproduce on
+  the next default run — a library file that silently disagrees with its source.
+  That is the same failure as the deleted `_6mm` footprints. Use `--fonts`, which
+  names its cuts `stub__<face>`, or change the default.
 - `manifest.json` is **merged**, not overwritten, so a filtered run doesn't drop
   every template it didn't render.
 
@@ -212,7 +232,24 @@ strips, and a `cue` parameter selecting `underline` (adopted), `rail`
 (full-width bar), or `vnotch` (notch cut from the bottom edge). The registered
 name of the adopted variant is **`scratchmark_sym_underline`**.
 
-**`stub_dash`** (added 2026-08-06) is the chamfered admit-one stub with the
+**`stub`** is the chamfered admit-one body — dot perforation rule, punched
+hole, number to the left. Set in **3270 since 2026-08-07**; it was DejaVu Sans
+Mono Bold before that. Two properties differ from the adopted mark and neither
+follows from the face:
+
+- **It scales further down** — floor **8.13 mm** overall width, set by the
+  0.45 border band, against the adopted mark's 10.5 mm. There is no hairline
+  underline here to bind first.
+- ⚠ **It has no orientation cue.** The body is symmetric top-to-bottom, so it
+  does *not* survive a 180° rotation and does *not* mirror correctly onto
+  `B.SilkS` — the hole and dot rule key it left-right only. That mirror-survival
+  property is the whole reason the adopted line went symmetric-plus-underline
+  (§5), so choosing `stub` gives it up.
+
+At 24 mm the emitted footprints measure 0.4497 mm thinnest positive (the border
+band) and 0.8348 mm negative — 295% and 548% of the silkscreen floor.
+
+**`stub_dash`** (added 2026-08-06) is the same body with the
 perforation drawn as a dashed tear line instead of a column of punched dots.
 `_stub_base` holds the shared body and takes the rule as an argument, so the dot
 and dash cuts differ in exactly that one thing. ⚠ The dashes are **0.32 nominal
@@ -223,9 +260,9 @@ of dashes so both ends land flush instead of trailing a part-dash.
 
 Everything else is exploration kept for reference: `raffle_variants`
 (direction-keying trials), `raffle_font_variants` (six numeral faces),
-`tractor` (asymmetric keyed version, the v7 line), and the original six ticket
-shapes `stub`, `golden`, `scratch`, `coatcheck`, `carnival`, `scratchoff`.
-None of these feed the KiCad export. `KICAD_EXPORT` near the bottom is the
+`tractor` (asymmetric keyed version, the v7 line), and the remaining original
+ticket shapes `golden`, `scratch`, `coatcheck`, `carnival`, `scratchoff`.
+None of those are exported unless you name one with `-t`. `KICAD_EXPORT` near the bottom is the
 list that does. It holds `(variant, footprint prefix, pinned width)` — the main
 mark passes `None` and follows the CLI width; `scratchmark_mini` pins 6.0 mm,
 because its weights were chosen for that size and inheriting an arbitrary width
@@ -304,6 +341,13 @@ Finally the dashed tear-off lines came out entirely (v13) and the diamonds
 returned to even spacing. That simplification also dropped the thinnest feature
 from 0.28 to 0.35 mm, improving the scale floor from ~13 mm to ~10.5 mm.
 
+**The stub line came back (2026-08-07).** `stub` was one of the six shapes the
+raffle beat in the original round, kept only as reference. Revisiting it with a
+dashed rule (`stub_dash`) and a twelve-face sample put it back in play, and the
+3270 cut was picked from that sheet. It is now a live template with footprints in
+the library — not a replacement for `scratchmark_sym_underline`, which keeps the
+mirror-survival property `stub` lacks. Two marks, chosen per placement.
+
 ---
 
 ## 6. Open items
@@ -344,9 +388,9 @@ All under `lib/`.
 
 - `logos.py` — the generator (was `ticket_logos.py`).
 - `scratches.pretty/` — KiCad footprint library. Currently holds board 001 as
-  the main mark at 24 mm and 12 mm, plus `scratchmark_mini_001_{pos,neg}` at
-  6 × 3 mm; both polarities throughout.
-- `out/` — SVG masters for all 40 variant/polarity pairs, plus `manifest.json`.
+  the main mark at 24 mm and 12 mm, `scratchmark_mini_001_{pos,neg}` at
+  6 × 3 mm, and `stub_001_{pos,neg}` at 24 mm; both polarities throughout.
+- `out/` — SVG masters for all 42 variant/polarity pairs, plus `manifest.json`.
   **Gitignored as of 2026-08-06**: it is regenerable output, so the repo does not
   carry it. Re-run the generator to rebuild.
   ⚠ SVG path data is always nominal 24 × 12; only the `width`/`height`
