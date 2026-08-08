@@ -1,11 +1,17 @@
 # TPS651851_REWORK.md — migrating `U1` from TPS65186 to TPS651851
 
-> **Status: swap done and routed; open findings in §9.** Added 2026-08-06. Library artefacts
-> are in place (`Inkwell IC:TPS651851RSLR`, `Inkwell:RSL0048G`), the schematic is on the new
-> symbol and the board is fully routed on `RSL0048G` with 0 unconnected items. **Three blocking
-> items remain** — a `VDDH` clearance fault, the missing §7 discharge resistors, and the `U1` →
-> `U4` re-annotation. See §9 "Post-swap review". Note the PMIC's designator is now **`U4`**;
-> this document's title and older sections still say `U1`.
+> **Status: COMPLETE as of 2026-08-07 — DRC clean, 0 errors / 0 warnings / 0 unconnected.**
+> Added 2026-08-06. The PMIC is `TPS651851RSLR` on `Inkwell:RSL0048G`, re-annotated back to
+> **`U1`**, fully routed. All three blocking items in §9 are closed: the `VDDH` clearance fault
+> is fixed, `R1`/`R9` are fitted with footprints and `R9` rewired from `VDDH_D` to `VDDH`, and
+> the re-annotation is done — which also revived the two dead `HV` netclass patterns.
+> ⚠ **§9 below was written while the PMIC was still `U4`.** Read every `U4` in that section as
+> `U1`. The one item still open is `check_layout.py`, which exits 1 on six findings not in the
+> baseline — tracked in `STATUS.md`, not here.
+>
+> ⚠ Separately: **`U3` was replaced by `U4` `SN74AVC16T245`** on 2026-08-07, splitting
+> `VDD_BUFF`. That is a different change from this document's PMIC swap, and `U4` now means the
+> translator. See `CLAUDE.md` and `DECISIONS.md` 2026-08-07.
 
 > ⚠ **§7 records a defect on the board as it stands today, independent of this swap.** `VPOS`,
 > `VNEG` and `VCOM` have no discharge path at all, so they hold charge longer than `VEE` does —

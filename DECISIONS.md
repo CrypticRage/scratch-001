@@ -3427,3 +3427,258 @@ unchanged.
 
 `HAND_SOLDER` stays in the shell script and is passed as an argument, so the one thing a human
 needs to change is still in the file they open.
+
+---
+
+## 2026-08-07 — `U3` buffer → `U4` `SN74AVC16T245`; `VDD_BUFF` splits; second selector `J8`
+
+The `SN74AVC16244` (`U3`) is removed and replaced by **`U4` `SN74AVC16T245`**, a 16-bit
+**dual-supply** bidirectional level translator in TSSOP-48 (DGG). `U3` no longer exists.
+
+**What changed.** `VDD_BUFF` splits into two nets, each with its own 3-pin selector spanning
+the same `+3V3_BUFF` / `+1V8_BUFF` pair:
+
+| net | header | feeds |
+|---|---|---|
+| `VDD_BUFF_A` | `J4.2` | `U4` `VCCA` (31, 42) + both `DIR` (1, 24) + `C26`/`C27`/`C29` |
+| `VDD_BUFF_B` | `J8.2` | `U4` `VCCB` (7, 18) + **`J2.6` panel `VDD`** + `C23`/`C25`/`C36` |
+
+`DIR` tied high, both `~{OE}` tied low: **A→B, host→panel, always enabled**. `DIR`/`~{OE}` are
+`VCCA`-referenced, which is why they sit on `VDD_BUFF_A`. Channel `2A7`/`2B7` is unused —
+`2A7` (27) grounded as an input, `2B7` (22) open.
+
+**Why this is not a violation of the 2026-07-31 invariant.** That invariant — panel `VDD` and
+buffer `VCC` as one node — existed because a *single-supply* buffer on a rail differing from
+panel `VDD` gave a guaranteed back-powering window, with `~{OE}` strapped low so the outputs
+could not go Hi-Z through it. The `TPS651851`-era part removes that by construction: the
+'16T245 is "fully specified for partial-power-down applications using `Ioff`", so `VCCA` and
+`VCCB` may come up in any order. The invariant is preserved where it still matters — `J2.6`,
+`U4.7` and `U4.18` are one node, `VDD_BUFF_B`, with no series part.
+
+**⚠ The panel-killer moved from `J4` to `J8`.** `J8.2` is what reaches `J2.6`; `J4` only sets
+host-side `VCCA`. Any legend naming a panel family belongs on `J8`. `STATUS.md` carried this
+item pointing at `J4` until today; that would have aimed the warning at the harmless header.
+
+**⚠ The two-shunt bridging hazard now exists on two headers.** Two shunts on `J4` *or* `J8`
+short `+3V3_BUFF` to `+1V8_BUFF` through `R53`+`R52`, both `0R0`, no current limit. One shunt
+per header is always safe — the two centre nets are separate.
+
+**Standing ERC warning, accepted.** `pin_to_pin` between `U4.27` (`2A7`, typed `bidirectional`
+as a '245 pin must be) and the `GND` `PWR_FLAG`. Grounding an unused input is correct; the pin
+can only ever drive if `DIR` goes low, and `DIR` is hard-strapped.
+
+Not verified here: whether the `RSL0048B.stp` 3D model outline matches the `RSL0048G` land
+pattern, and whether this change was cost-modelled against keeping the single-supply part.
+
+---
+
+## 2026-08-07 — `U3` `SN74AVC16244` → `U4` `SN74AVC16T245`; `VDD_BUFF` splits in two
+
+The 16-bit buffer is now a **dual-supply** part. `SN74AVC16T245DGGR` (LCSC `C148481`), same
+AVC family, same **TSSOP-48 DGG** land as the `SN74AVC16244` it replaces. Both rails are
+independently 1.2–3.6 V, so the host-facing and panel-facing sides no longer have to share a
+logic voltage.
+
+**Why.** The single-rail '16244 forced one voltage on both the host interface and the panel
+interface. Every mitigation for that coupling — the `J4` selector, the `VDD_BUFF` single-node
+invariant, the back-powering analysis of 2026-07-31 — existed to manage a constraint the part
+imposed, not one the design wanted. A dual-rail translator removes the constraint outright.
+
+**Why this part specifically.** The bus and ground pins are pin-for-pin identical to the
+'16244 across all 32 signal pins and all 8 grounds, in the same order and with the same
+A↔B pin pairing. Only three things move: pins 1/24 are `DIR` rather than `~{OE}`, and the four
+`VCC` pins split 7+18 → `VCCB`, 31+42 → `VCCA`. Verified pin-by-pin against SCES551F Rev. F
+p.5, now at `datasheets/sn74avc16t245.pdf`. Nothing else in the DGG-48 catalogue reduces the
+change this far — the LVC/LVCH '16T245 alternatives were not pin-verified, and the AXC family
+stops at 8 bits.
+
+**As-built.** Reference is **`U4`**, not `U3`. `U3` no longer exists on this board; anything
+still naming it is stale.
+
+```
+J4 (A side, host-facing)          J8 (B side, panel-facing)   ← NEW header
+  J4.1 +3V3_BUFF ┐                  J8.1 +3V3_BUFF ┐
+  J4.2 ──────────┼ shunt            J8.2 ──────────┼ shunt
+  J4.3 +1V8_BUFF ┘                  J8.3 +1V8_BUFF ┘
+       │                                 │
+   VDD_BUFF_A                        VDD_BUFF_B
+     ├── U4 VCCA (31, 42)              ├── U4 VCCB (7, 18)
+     ├── U4 1DIR (1), 2DIR (24)        ├── J2.6  panel VDD
+     └── C26 C27 100n + C29 1u         └── C23 C25 100n + C36 1u
+```
+
+**The invariant survives, on the B side.** `J2.6` and `U4`'s `VCCB` pins are still physically
+one net — `VDD_BUFF_B`, 7 pads, no series part between them. Panel input thresholds and buffer
+output levels still track structurally rather than by inspection. The 2026-07-31 reasoning is
+unchanged; only the net name moved. **Do not re-separate them.**
+
+**What the split buys.** `VDD_BUFF_A` can sit at 3.3 V while `VDD_BUFF_B` sits at 1.8 V, so the
+host drives the buffer at its own level and the panel sees only its own. The 2026-07-31
+absolute-max fault — 3.3 V logic into a 2.1 V-max panel — is now unreachable by rail selection
+alone, because no single jumper position puts the host rail on the panel. `Ioff` and `VCC`
+isolation (either rail at GND → both ports Hi-Z) close the back-powering window that the
+all-`~{OE}`-to-GND strapping could not.
+
+**`DIR` is strapped high, `~{OE}` strapped low.** Pins 1/24 tie to `VDD_BUFF_A`, giving A→B
+permanently; pins 48/25 tie to `GND`, so outputs are always enabled. This keeps the '16244's
+always-on behaviour. TI recommends pulling `~{OE}` to `VCCA` through a resistor so the ports
+are Hi-Z through power-up; **that was not taken**, and it remains available as a rework if
+bring-up shows a power-sequencing problem.
+
+⚠ **There are now two jumpers to set, not one — and only one of them can destroy the panel.**
+`J8.2` feeds `VDD_BUFF_B` → `J2.6`, so the panel-family legend (`1V8 = KC1 · 3V3 = XC3`)
+belongs on **`J8` alone**. `J4` only sets host-side `VCCA`; putting that legend on `J4` would
+be actively misleading now. The double-shunt hazard, by contrast, applies to **both** headers
+equally: a second shunt on either shorts `+3V3_BUFF` to `+1V8_BUFF` through `R53`+`R52` (both
+`0R0`) with nothing limiting the fault. **ONE SHUNT ONLY** on `J4`, `J7` and `J8`. One shunt
+per header is always safe — `VDD_BUFF_A` and `VDD_BUFF_B` are separate nets, so one each
+cannot bridge anything.
+
+⚠ **The 10 Ω `V3P3` switch droop is only half fixed.** The output drivers still draw from
+`VCCB` = `VDD_BUFF_B`, so in the `3V3` position on `J8` the pattern-dependent sag described on
+2026-07-31 is unchanged. What moved off that path is the input side, which is negligible
+current. Measure `VDD_BUFF_B` under worst-case pattern at bring-up.
+
+**Bookkeeping.** BOM row re-keyed `U3` → `U4` with MPN `SN74AVC16T245DGGR` / `C148481`;
+`J8` added to the `J4,J7` header row (qty 3) and to `HAND_SOLDER` in `tools/make-fab.sh`,
+since it is another through-hole part JLC's SMT line cannot place; `C36` added to the `C29`
+1u row (qty 2). BOM gate passes, 37 LCSC codes agree with their MPN. Symbol
+`SN74AVC16T245` added to `lib/inkwell_ic.kicad_sym` as a new parent — the pin *names* differ
+too much to `extends` the '16244.
+
+---
+
+## 2026-08-07 — sub-micron track runts: tried twice, reverted twice
+
+`check_layout.py` reports 9 `track-runt` findings — segments shorter than one 0.05 mm grid
+step, the smallest 0.1 µm. They look like stray copper. **They are not, and removing them
+breaks the board.**
+
+Two automated passes were written and tested on scratch copies:
+
+| approach | check_layout | DRC |
+|---|---|---|
+| delete each runt as copper contained in a longer collinear neighbour | `track-overlap`, `track-runt`, `acute-corner` all clear | **0 → 2 errors** |
+| collapse each runt onto one endpoint, retargeting neighbours | same three clear | **0 → 5 errors** |
+| **true duplicates only, runts untouched — applied** | `track-overlap` + `acute-corner` clear | **0 → 0** ✅ |
+
+Every regression was `track_not_centered_on_via`, and every offset was **57 nanometres**.
+
+**Why.** The runts are the router patching sub-micron coordinate noise. Several bridge a track
+endpoint to a via centre 57 nm away — the via sits at e.g. `152.000057`, the track at `152.0`.
+Delete the bridge and the track ends short of its via; collapse it onto the "rounder" endpoint
+and you move *away* from the via. The root cause is the `grid-noise` finding: **384 free track
+endpoints sit within 0.5 µm of a grid line without being on it.**
+
+KiCad's *Cleanup Tracks & Vias* cannot clear them either — `check_layout` flags these
+specifically because they **kink** the run, so "merge co-linear tracks" correctly declines.
+A cleanup run on 2026-08-07 removed 3 unrelated segments and left all 9 untouched.
+
+**What was applied instead:** deletion of 3 genuinely redundant segments lying entirely inside
+a longer collinear neighbour on the same net and layer (3× `VBUS` on `B.Cu`, 1× `VDD_BUFF_B` on
+`F.Cu`). That cleared `track-overlap` and `acute-corner` with DRC unchanged at 0.
+
+**If the runts are ever to go**, the fix is to snap the surrounding geometry to grid first —
+a whole-board normalisation — not to remove the patches. Until then, accept them with
+`--update-baseline` or leave the hook bypassed. Do not re-attempt the two approaches above.
+
+---
+
+## 2026-08-07 — Full review: netclass coverage lost by both reworks; board↔BOM becomes a gate
+
+A complete schematic + layout review against the rework docs. The electrical work verified
+clean end to end — all five §7 discharge pins (`9→VNEG`, `14→GND`, `19→R1→VPOS`, `29` open,
+`35→R9→VDDH`), `J2` 34/34, `U4` straps and both rail memberships pin-for-pin, hard rule 2
+(every pull to `+3V3`), dividers `1M0`/`41K2` and `1M0`/`52K3`, `PBKG`/EPAD on `/PMIC/VN`
+with GND pours only on In1/In2. What it found instead is a pattern about *patterns*.
+
+**Both 2026-08-07 structural changes silently orphaned netclass coverage — the third
+occurrence of the 2026-08-03 failure mode.** `board_query.py patterns` reports 3 dead:
+
+- `Power`'s `VDD_BUFF` — orphaned by the A/B split, so **`VDD_BUFF_A` and `VDD_BUFF_B` fell
+  to Default** (0.2 mm track instead of Power's 0.3). Panel `VDD` and the 40 MHz translator
+  supply, downgraded by a rename.
+- `HV`'s bare `VB`/`VN` — long-dead leftovers beside the live `/PMIC/*` patterns; noise, but
+  noise in the one tool that exists to catch this.
+- Never added at all: patterns for **`Net-(U1-VPOS_DIS)`** and **`Net-(U1-VDDH_DIS)`**, the
+  two stub nets the discharge rework created. Through their `0R0`s they sit at 15 V and
+  **25.22 V** — the second-tightest node on the board — at Default 0.2 mm clearance, DRC
+  silent.
+
+**Decision — the fix set for Board Setup** (pending: KiCad held the project when this was
+written): add `Net-(U1-VPOS_DIS)` and `Net-(U1-VDDH_DIS)` to `HV`; re-point `Power`'s
+pattern at `VDD_BUFF_A` + `VDD_BUFF_B`; delete bare `VB`/`VN`. **Also add `Net-(D1-COM)`
+and `Net-(D5-COM)` to `HV`**: the flying-cap midpoints are diode-clamped to ~`VDDH`+0.3 V /
+~`VEE`−0.3 V every cycle, so CLAUDE.md's "six charge-pump nodes" list undercounted by two.
+Expect DRC to surface new 0.3 mm findings around `C2`/`C9` afterwards; fold any copper fixes
+into the §9 rule-4/5 pass, which reworks exactly that area (re-measured tonight: `VDDH_FB`
+still 7.2 of 11.2 mm within 1.5 mm of `VDDH_DRV`, and `C2`/`C12` drifted *out* to
+10.4/11.9 mm in the re-layout). And the standing rule, now with three data points:
+**every net rename, split or creation ends with `board_query.py patterns` — that is the
+run-it-every-time reason the tool was written.**
+
+**The dead-rule variant of the same disease:** `fine-pitch escape at U3` in the `.kicad_dru`
+still scopes to a refdes the buffer swap retired. The DRU's own header warns about exactly
+this for the PMIC rules; the buffer rule was missed. DRC passes only because Default 0.2/0.2
+happens to fit the 0.5 mm TSSOP pitch. Re-scope it to `U4` (pending, same lock).
+
+**`make-fab.sh` gains a third gate — `board_query.py bom` (applied).** The review caught the
+BOM still ordering `TPS65186RGZT`/`C2863185` for a board carrying an `RSL0048G` land, and
+`check_bom` *passed*: it validates LCSC↔MPN pairing, and that pair is consistent — for the
+wrong part. A release run tonight would have shipped it. The new gate diffs placed
+footprints against BOM designators (path-UUID keyed, DNP/hand-solder aware) and exits 1 on
+any divergence; it flagged `R1`/`R9` as unorderable the moment it ran.
+
+**BOM fixed (applied):** `U1` → `TPS651851` / `Inkwell:RSL0048G` / `TPS651851RSLR` /
+**`C702311`**, and `R1`,`R9` joined the `0R0` line (qty 2→4, no new line item — as §7
+predicted). The §10 procurement unknown is settled: **C702311 shows 4882 in stock at
+$2.81@1** (vs the '186's $3.55), and `RSLT` does not appear in the JLC catalogue at all, so
+the reel-suffix question answers itself. Both BOM gates pass; `fab/` still needs
+regeneration (the CPL predates even the buffer swap — it lists `U3` and lacks
+`U4`/`C36`/`R1`/`R9`).
+
+**Also surfaced, routed to STATUS.md:** `Net-(D3-A)` — the DCDC1 switch node at ~0.85 A
+average post-swap — routes entirely at **0.2 mm**, under even its own netclass width, which
+DRC does not enforce; §9 asked for this path to get *wider* than 0.3 mm, not narrower. Plus
+a new `track-overlap`/`acute-corner` pair on `Net-(Q5-S)` at (135.1, 89.15) that postdates
+the runt cleanup, and doc drift in CLAUDE.md (rail list, power-lib list, carve-out claim,
+ERC-warning wording — all corrected tonight).
+
+---
+
+## 2026-08-07 (cont.) — the netclass fix applied; what the stricter rules then found
+
+KiCad closed, so the pending half of the review entry above landed: `HV` gained
+`Net-(U1-VPOS_DIS)`, `Net-(U1-VDDH_DIS)`, `Net-(D1-COM)` and `Net-(D5-COM)`; the bare
+`VB`/`VN` patterns are gone; `Power`'s pattern points at `VDD_BUFF_A`+`VDD_BUFF_B`.
+All 28 patterns match a net. DRC immediately produced **3 errors** — the review predicted
+findings near the pump caps, and this is them.
+
+**1. `Net-(D5-COM)` 0.275 mm from `R6.2` (`GND`), need 0.30.** An honest miss, 3 mm west of
+the PMIC courtyard, no escape argument available. Fixed by moving the vertical segment
+0.05 mm west, sliding both end joints along their 45° diagonals so the angles stay exact
+and the pad landings (`C9.2`, `D5.3`) stay put. `check_layout` findings byte-identical
+before and after; new clearance 0.325 mm.
+
+**2 & 3. `Net-(U1-VPOS_DIS)` against the `PMIC-SDA` via (0.236) and `PMIC-PWRUP` track
+(0.224).** Both pairs sit in the north escape fan, ~2 mm off the package. The corridor is
+0.66 mm wide where two honest 0.3 mm clearances plus the 0.2 track need 0.80 — no nudge
+fixes it, only a full reroute of the pin-19 escape or a relaxation. **Decision: extend the
+`u1_escape` north edge from y 97.79 to 96.50.** Rationale: the re-layout's shrink of the
+area (17.55 × 11.94 → 9.26 × 9.68, per this file's own "courtyard plus 1 mm" note) cut off
+the *actual* fan — these very pairs were inside the area before the shrink, and the area's
+documented purpose is to cover the fan, not the courtyard. Worst differential in the
+re-covered strip is 15 V (`VPOS_DIS` against 3.3 V logic); IPC-2221 coated at that voltage
+is 0.05 mm, so the area's 0.15 mm keeps 3× margin. The alternative — rerouting the escape —
+buys 0.08 mm of cosmetic margin at the cost of disturbing the SDA/SCL/PWRUP cluster at
+0.4 mm pitch, and was declined. Zones refilled; DRC **0 / 0 / 0**.
+
+**What `board_query.py widths` then reported** (subcommand added mid-session, after the
+review found `Net-(D3-A)` routed at 0.2 mm): **239.8 mm of unjustified thin copper across
+21 nets** — netclass `track_width` is a drawing default, invisible to DRC, and most of this
+copper was routed before its nets were classed. The worst runs are the two discharge routes
+(42.5 + 18.0 mm, HV), `VPOS` 24.2 mm, `VCOM` 21.8 mm and `+3V3_EPD` 20.5 mm. Routed to
+STATUS.md as interactive GUI work; the electrically urgent subset remains the DCDC1 input
+path. The standing rule extends: **after any netclass change, run `patterns` *and*
+`widths`** — the first catches dead patterns, the second catches copper the new class will
+never re-widen on its own.

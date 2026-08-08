@@ -1,5 +1,13 @@
 # ED060KC1 rework brief
 
+> ⚠ **Partly superseded — read this as a record of the ED060KC1 analysis, not of the current
+> board.** Two structural changes landed after it was written: the PMIC became `TPS651851`
+> (2026-08-06, `TPS651851_REWORK.md`) and the `U3` `SN74AVC16244` buffer became `U4`
+> `SN74AVC16T245`, a dual-supply translator, splitting `VDD_BUFF` into `VDD_BUFF_A`/`VDD_BUFF_B`
+> (2026-08-07, `DECISIONS.md`). Every `U3` and bare `VDD_BUFF` below refers to parts that no
+> longer exist. The **panel-side** analysis — pin mapping, `VGG`/`VCOM`/`VDD` levels, current
+> budgets — is unaffected and still current.
+
 Derived from `datasheets/epd/ED060KC1-V2.pdf` (E Ink P-511-695 V:2, Aug 2014) cross-checked
 against `datasheets/tps65186.pdf`, `datasheets/tps65185.pdf`, `datasheets/tps7a26.pdf` and
 `datasheets/sn74avc16244.pdf`.

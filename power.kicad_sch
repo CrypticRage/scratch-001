@@ -1716,7 +1716,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Inkwell IC:SN74AVC16244"
+		(symbol "Inkwell IC:SN74AVC16T245"
 			(pin_names
 				(offset 0.254)
 			)
@@ -1735,7 +1735,7 @@
 					)
 				)
 			)
-			(property "Value" "SN74AVC16244"
+			(property "Value" "SN74AVC16T245"
 				(at 0 28.702 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1756,7 +1756,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/gpn/sn74avc16244"
+			(property "Datasheet" "https://www.ti.com/lit/gpn/sn74avc16t245"
 				(at 0 50.038 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1767,7 +1767,7 @@
 					)
 				)
 			)
-			(property "Description" "16-bit buffer/driver, 3-state, AVC family. VCC 1.2-3.6 V - covers BOTH J4 positions, unlike AUC whose 2.7 V recommended max excludes the 3V3 leg. tpd 1.7 ns @3.3 V. Pinout identical to SN74AUC16244, all 48 pins. TSSOP-48 (DGG)"
+			(property "Description" "16-bit dual-supply bus transceiver, 3-state, AVC family. VCCA and VCCB independently 1.2-3.6 V - A port + control pins on VCCA, B port on VCCB. Ioff partial-power-down and VCC isolation (either rail at GND puts both ports Hi-Z). 200 Mbps level-shifting to 1.8 V. Bus and GND pins match SN74AUC16244/SN74AVC16244 pin-for-pin; pins 1/24 are DIR not ~{OE}, and the four VCC pins split 7+18=VCCB, 31+42=VCCA. TSSOP-48 (DGG)"
 				(at 0 47.498 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1778,7 +1778,7 @@
 					)
 				)
 			)
-			(property "MPN" "SN74AVC16244DGGR"
+			(property "MPN" "SN74AVC16T245DGGR"
 				(at 0 41.91 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1789,7 +1789,7 @@
 					)
 				)
 			)
-			(symbol "SN74AVC16244_1_1"
+			(symbol "SN74AVC16T245_1_1"
 				(rectangle
 					(start -6.35 26.924)
 					(end 6.35 -26.924)
@@ -1804,7 +1804,7 @@
 				(pin input line
 					(at -8.89 25.4 0)
 					(length 2.54)
-					(name "1~{OE}"
+					(name "1DIR"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1819,10 +1819,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 12.7 180)
 					(length 2.54)
-					(name "1Y1"
+					(name "1B1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1837,10 +1837,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 10.16 180)
 					(length 2.54)
-					(name "1Y2"
+					(name "1B2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1855,10 +1855,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 7.62 180)
 					(length 2.54)
-					(name "1Y3"
+					(name "1B3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1873,10 +1873,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 5.08 180)
 					(length 2.54)
-					(name "1Y4"
+					(name "1B4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1891,10 +1891,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 2.54 180)
 					(length 2.54)
-					(name "2Y1"
+					(name "1B5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1909,10 +1909,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 0 180)
 					(length 2.54)
-					(name "2Y2"
+					(name "1B6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1927,10 +1927,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 -2.54 180)
 					(length 2.54)
-					(name "2Y3"
+					(name "1B7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1945,10 +1945,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 -5.08 180)
 					(length 2.54)
-					(name "2Y4"
+					(name "1B8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1963,10 +1963,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 -7.62 180)
 					(length 2.54)
-					(name "3Y1"
+					(name "2B1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1981,10 +1981,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 -10.16 180)
 					(length 2.54)
-					(name "3Y2"
+					(name "2B2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1999,10 +1999,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 -12.7 180)
 					(length 2.54)
-					(name "3Y3"
+					(name "2B3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2017,10 +2017,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 -15.24 180)
 					(length 2.54)
-					(name "3Y4"
+					(name "2B4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2035,10 +2035,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 -17.78 180)
 					(length 2.54)
-					(name "4Y1"
+					(name "2B5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2053,10 +2053,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 -20.32 180)
 					(length 2.54)
-					(name "4Y2"
+					(name "2B6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2071,10 +2071,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 -22.86 180)
 					(length 2.54)
-					(name "4Y3"
+					(name "2B7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2089,10 +2089,10 @@
 						)
 					)
 				)
-				(pin tri_state line
+				(pin bidirectional line
 					(at 8.89 -25.4 180)
 					(length 2.54)
-					(name "4Y4"
+					(name "2B8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2108,9 +2108,9 @@
 					)
 				)
 				(pin input line
-					(at -8.89 17.78 0)
+					(at -8.89 20.32 0)
 					(length 2.54)
-					(name "4~{OE}"
+					(name "2DIR"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2126,9 +2126,9 @@
 					)
 				)
 				(pin input line
-					(at -8.89 20.32 0)
+					(at -8.89 17.78 0)
 					(length 2.54)
-					(name "3~{OE}"
+					(name "2~{OE}"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2143,10 +2143,10 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 -25.4 0)
 					(length 2.54)
-					(name "4A4"
+					(name "2A8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2161,10 +2161,10 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 -22.86 0)
 					(length 2.54)
-					(name "4A3"
+					(name "2A7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2179,10 +2179,10 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 -20.32 0)
 					(length 2.54)
-					(name "4A2"
+					(name "2A6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2197,10 +2197,10 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 -17.78 0)
 					(length 2.54)
-					(name "4A1"
+					(name "2A5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2215,10 +2215,10 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 -15.24 0)
 					(length 2.54)
-					(name "3A4"
+					(name "2A4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2233,10 +2233,10 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 -12.7 0)
 					(length 2.54)
-					(name "3A3"
+					(name "2A3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2251,10 +2251,10 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 -10.16 0)
 					(length 2.54)
-					(name "3A2"
+					(name "2A2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2269,10 +2269,10 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 -7.62 0)
 					(length 2.54)
-					(name "3A1"
+					(name "2A1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2287,10 +2287,10 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 -5.08 0)
 					(length 2.54)
-					(name "2A4"
+					(name "1A8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2305,10 +2305,10 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 -2.54 0)
 					(length 2.54)
-					(name "2A3"
+					(name "1A7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2323,10 +2323,10 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 0 0)
 					(length 2.54)
-					(name "2A2"
+					(name "1A6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2341,10 +2341,10 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 2.54 0)
 					(length 2.54)
-					(name "2A1"
+					(name "1A5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2359,7 +2359,7 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 5.08 0)
 					(length 2.54)
 					(name "1A4"
@@ -2377,7 +2377,7 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 7.62 0)
 					(length 2.54)
 					(name "1A3"
@@ -2395,7 +2395,7 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 10.16 0)
 					(length 2.54)
 					(name "1A2"
@@ -2413,7 +2413,7 @@
 						)
 					)
 				)
-				(pin input line
+				(pin bidirectional line
 					(at -8.89 12.7 0)
 					(length 2.54)
 					(name "1A1"
@@ -2434,7 +2434,7 @@
 				(pin input line
 					(at -8.89 22.86 0)
 					(length 2.54)
-					(name "2~{OE}"
+					(name "1~{OE}"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2450,7 +2450,7 @@
 					)
 				)
 			)
-			(symbol "SN74AVC16244_2_1"
+			(symbol "SN74AVC16T245_2_1"
 				(rectangle
 					(start -6.35 10.922)
 					(end 6.35 -10.922)
@@ -2483,7 +2483,7 @@
 				(pin power_in line
 					(at -8.89 1.27 0)
 					(length 2.54)
-					(name "VCC"
+					(name "VCCB"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2537,7 +2537,7 @@
 				(pin power_in line
 					(at -8.89 3.81 0)
 					(length 2.54)
-					(name "VCC"
+					(name "VCCB"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2591,7 +2591,7 @@
 				(pin power_in line
 					(at -8.89 6.35 0)
 					(length 2.54)
-					(name "VCC"
+					(name "VCCA"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2645,7 +2645,7 @@
 				(pin power_in line
 					(at -8.89 8.89 0)
 					(length 2.54)
-					(name "VCC"
+					(name "VCCA"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4012,7 +4012,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Inkwell Power:VDD_BUFF"
+		(symbol "Inkwell Power:VDD_BUFF_A"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -4037,7 +4037,7 @@
 					)
 				)
 			)
-			(property "Value" "VDD_BUFF"
+			(property "Value" "VDD_BUFF_A"
 				(at 0 3.556 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4069,7 +4069,7 @@
 					)
 				)
 			)
-			(property "Description" "Power symbol - buffer logic domain"
+			(property "Description" "Power symbol - buffer input domain"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4080,7 +4080,7 @@
 					)
 				)
 			)
-			(symbol "VDD_BUFF_0_1"
+			(symbol "VDD_BUFF_A_0_1"
 				(polyline
 					(pts
 						(xy -0.762 1.27) (xy 0.762 1.27)
@@ -4106,7 +4106,123 @@
 					)
 				)
 			)
-			(symbol "VDD_BUFF_1_1"
+			(symbol "VDD_BUFF_A_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name "+3V3_BUFF"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Inkwell Power:VDD_BUFF_B"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "VDD_BUFF_B"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol - buffer output domain"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "VDD_BUFF_B_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "VDD_BUFF_B_1_1"
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -4673,8 +4789,30 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "VDD BUFF OUT"
+		(exclude_from_sim no)
+		(at 247.015 81.28 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left)
+		)
+		(uuid "69ca80a6-9066-4901-9b65-c2af192872c6")
+	)
+	(text "VDD BUFF IN"
+		(exclude_from_sim no)
+		(at 247.015 68.58 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left)
+		)
+		(uuid "e398e7d7-181f-4713-a756-0bff09fb1367")
+	)
 	(junction
-		(at 189.23 100.33)
+		(at 187.96 105.41)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "086692c7-3ae3-414e-9bf9-71734aecc2ec")
@@ -4698,6 +4836,12 @@
 		(uuid "1d2ce0e2-709f-414f-b2cf-45f430850634")
 	)
 	(junction
+		(at 222.25 66.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "266046f2-f3d4-4708-9fc5-d1178896f619")
+	)
+	(junction
 		(at 127 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4710,7 +4854,7 @@
 		(uuid "2bea410f-0364-4d92-9159-ff2204c2a5db")
 	)
 	(junction
-		(at 238.76 118.11)
+		(at 237.49 123.19)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "302e52db-701f-42d9-bf50-3edf3e23a018")
@@ -4722,13 +4866,13 @@
 		(uuid "3a2f2e3a-7e90-4d70-880b-e5fd15a2c8c6")
 	)
 	(junction
-		(at 238.76 102.87)
+		(at 237.49 107.95)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "44af2411-1c8d-4b0f-b5fe-3a9eecdfafd4")
 	)
 	(junction
-		(at 189.23 119.38)
+		(at 187.96 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4e5379cb-e5e2-440f-8580-7fa7f33090dd")
@@ -4740,13 +4884,19 @@
 		(uuid "55c1c31b-3fdd-43ea-b9c7-46a309a3aa24")
 	)
 	(junction
+		(at 219.71 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "673dfb55-e7ce-44f3-bad1-a8859cf8ee8b")
+	)
+	(junction
 		(at 60.96 157.48)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7086d0b7-3041-4ecd-9658-e19edd22a17a")
 	)
 	(junction
-		(at 238.76 105.41)
+		(at 237.49 110.49)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "70a58a11-2805-4c5b-8ff4-574eb255b797")
@@ -4758,19 +4908,19 @@
 		(uuid "7c6c3c0e-98e5-4686-8d9b-4ddcdf5017fd")
 	)
 	(junction
-		(at 195.58 102.87)
+		(at 194.31 107.95)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7f0ba287-bda9-429f-9b3b-5dbe283a745a")
 	)
 	(junction
-		(at 195.58 119.38)
+		(at 194.31 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7f8e0af9-87e5-4b6f-95b4-d5fad0a05429")
 	)
 	(junction
-		(at 208.28 107.95)
+		(at 207.01 113.03)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "85197274-034e-4b4f-ac7b-51d289a5981e")
@@ -4782,7 +4932,7 @@
 		(uuid "8ac8b6a0-f2c1-490e-bb50-84c12155ab22")
 	)
 	(junction
-		(at 238.76 113.03)
+		(at 237.49 118.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "90497cf2-fd52-42ce-9c1d-1e21f4798602")
@@ -4794,13 +4944,13 @@
 		(uuid "9d18c71a-2907-4983-ac17-6dfa4bb949a8")
 	)
 	(junction
-		(at 201.93 105.41)
+		(at 200.66 110.49)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9df6575b-a798-450f-a8c2-3c8d95feb69d")
 	)
 	(junction
-		(at 201.93 119.38)
+		(at 200.66 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a208ce0e-ceff-4a67-9ab9-156defe4a16c")
@@ -4842,7 +4992,7 @@
 		(uuid "c42de0bc-9988-42c2-9afb-cacf51095bd2")
 	)
 	(junction
-		(at 238.76 107.95)
+		(at 237.49 113.03)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c44f9c27-38ba-45c0-84ea-c7af542280d4")
@@ -4866,7 +5016,7 @@
 		(uuid "e9aff695-d92a-42bb-87f0-4021013a1c18")
 	)
 	(junction
-		(at 238.76 110.49)
+		(at 237.49 115.57)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "eb8a0179-0332-420b-8c58-4e15b2e2930e")
@@ -4878,7 +5028,7 @@
 		(uuid "ec2766a9-dd20-4307-85dd-b865628fccc6")
 	)
 	(junction
-		(at 238.76 115.57)
+		(at 237.49 120.65)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "edb76ca1-7d1a-43db-bfa0-e86ee5b1a6b4")
@@ -4893,7 +5043,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 100.33) (xy 189.23 110.49)
+			(xy 187.96 105.41) (xy 187.96 115.57)
 		)
 		(stroke
 			(width 0)
@@ -4923,7 +5073,17 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 105.41) (xy 238.76 107.95)
+			(xy 222.25 66.04) (xy 222.25 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01fe8e01-007a-4c36-9686-4b9e6f57bf3d")
+	)
+	(wire
+		(pts
+			(xy 237.49 110.49) (xy 237.49 113.03)
 		)
 		(stroke
 			(width 0)
@@ -4983,7 +5143,7 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 73.66) (xy 229.87 73.66)
+			(xy 199.39 71.12) (xy 219.71 71.12)
 		)
 		(stroke
 			(width 0)
@@ -4993,7 +5153,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 100.33) (xy 218.44 100.33)
+			(xy 187.96 105.41) (xy 217.17 105.41)
 		)
 		(stroke
 			(width 0)
@@ -5023,7 +5183,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 118.11) (xy 238.76 118.11)
+			(xy 234.95 123.19) (xy 237.49 123.19)
 		)
 		(stroke
 			(width 0)
@@ -5033,7 +5193,7 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 107.95) (xy 218.44 107.95)
+			(xy 207.01 113.03) (xy 217.17 113.03)
 		)
 		(stroke
 			(width 0)
@@ -5073,7 +5233,7 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 119.38) (xy 208.28 118.11)
+			(xy 207.01 124.46) (xy 207.01 123.19)
 		)
 		(stroke
 			(width 0)
@@ -5083,7 +5243,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 119.38) (xy 195.58 119.38)
+			(xy 187.96 124.46) (xy 194.31 124.46)
 		)
 		(stroke
 			(width 0)
@@ -5133,7 +5293,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 110.49) (xy 238.76 110.49)
+			(xy 234.95 115.57) (xy 237.49 115.57)
 		)
 		(stroke
 			(width 0)
@@ -5143,7 +5303,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 97.79) (xy 189.23 100.33)
+			(xy 187.96 102.87) (xy 187.96 105.41)
 		)
 		(stroke
 			(width 0)
@@ -5213,7 +5373,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 102.87) (xy 238.76 105.41)
+			(xy 237.49 107.95) (xy 237.49 110.49)
 		)
 		(stroke
 			(width 0)
@@ -5243,7 +5403,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 102.87) (xy 195.58 110.49)
+			(xy 194.31 107.95) (xy 194.31 115.57)
 		)
 		(stroke
 			(width 0)
@@ -5253,7 +5413,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 105.41) (xy 218.44 105.41)
+			(xy 200.66 110.49) (xy 217.17 110.49)
 		)
 		(stroke
 			(width 0)
@@ -5293,7 +5453,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 100.33) (xy 238.76 100.33)
+			(xy 234.95 105.41) (xy 237.49 105.41)
 		)
 		(stroke
 			(width 0)
@@ -5323,7 +5483,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 115.57) (xy 238.76 118.11)
+			(xy 237.49 120.65) (xy 237.49 123.19)
 		)
 		(stroke
 			(width 0)
@@ -5343,7 +5503,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 102.87) (xy 218.44 102.87)
+			(xy 194.31 107.95) (xy 217.17 107.95)
 		)
 		(stroke
 			(width 0)
@@ -5353,7 +5513,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 102.87) (xy 238.76 102.87)
+			(xy 234.95 107.95) (xy 237.49 107.95)
 		)
 		(stroke
 			(width 0)
@@ -5423,7 +5583,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 119.38) (xy 195.58 118.11)
+			(xy 194.31 124.46) (xy 194.31 123.19)
 		)
 		(stroke
 			(width 0)
@@ -5453,7 +5613,27 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 113.03) (xy 238.76 113.03)
+			(xy 195.58 148.59) (xy 233.68 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50579090-575d-4451-ba4e-cc018b685122")
+	)
+	(wire
+		(pts
+			(xy 251.46 36.83) (xy 251.46 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53ab152c-a225-4bb8-919c-c9a73b044c4a")
+	)
+	(wire
+		(pts
+			(xy 234.95 118.11) (xy 237.49 118.11)
 		)
 		(stroke
 			(width 0)
@@ -5473,13 +5653,23 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 119.38) (xy 189.23 120.65)
+			(xy 187.96 124.46) (xy 187.96 125.73)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "6897164d-0484-42b7-bf42-b1b9cbb8da23")
+	)
+	(wire
+		(pts
+			(xy 222.25 78.74) (xy 229.87 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a708724-3967-447d-a263-66d9a7ec842a")
 	)
 	(wire
 		(pts
@@ -5503,7 +5693,17 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 107.95) (xy 238.76 107.95)
+			(xy 251.46 46.99) (xy 251.46 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c877a46-b6e1-45aa-94e3-e2a2ac6b9089")
+	)
+	(wire
+		(pts
+			(xy 234.95 113.03) (xy 237.49 113.03)
 		)
 		(stroke
 			(width 0)
@@ -5523,7 +5723,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 105.41) (xy 238.76 105.41)
+			(xy 234.95 110.49) (xy 237.49 110.49)
 		)
 		(stroke
 			(width 0)
@@ -5533,7 +5733,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 113.03) (xy 238.76 115.57)
+			(xy 237.49 118.11) (xy 237.49 120.65)
 		)
 		(stroke
 			(width 0)
@@ -5603,7 +5803,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 110.49) (xy 238.76 113.03)
+			(xy 237.49 115.57) (xy 237.49 118.11)
 		)
 		(stroke
 			(width 0)
@@ -5633,6 +5833,16 @@
 	)
 	(wire
 		(pts
+			(xy 222.25 66.04) (xy 229.87 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85fe3202-ef8d-4041-95e7-b6eecea7e3da")
+	)
+	(wire
+		(pts
 			(xy 52.07 106.68) (xy 52.07 109.22)
 		)
 		(stroke
@@ -5653,7 +5863,17 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 153.67) (xy 203.2 153.67)
+			(xy 199.39 81.28) (xy 229.87 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89ebcafd-7c40-4a4e-9005-65fcb941936d")
+	)
+	(wire
+		(pts
+			(xy 195.58 156.21) (xy 203.2 156.21)
 		)
 		(stroke
 			(width 0)
@@ -5673,6 +5893,16 @@
 	)
 	(wire
 		(pts
+			(xy 229.87 83.82) (xy 219.71 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8bfc36ff-d13d-4755-9efb-9ef1d7873d74")
+	)
+	(wire
+		(pts
 			(xy 184.15 53.34) (xy 190.5 53.34)
 		)
 		(stroke
@@ -5683,7 +5913,7 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 97.79) (xy 208.28 107.95)
+			(xy 207.01 102.87) (xy 207.01 113.03)
 		)
 		(stroke
 			(width 0)
@@ -5733,7 +5963,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 148.59) (xy 233.68 148.59)
+			(xy 195.58 151.13) (xy 233.68 151.13)
 		)
 		(stroke
 			(width 0)
@@ -5743,7 +5973,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 97.79) (xy 201.93 105.41)
+			(xy 200.66 102.87) (xy 200.66 110.49)
 		)
 		(stroke
 			(width 0)
@@ -5763,7 +5993,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 107.95) (xy 238.76 110.49)
+			(xy 237.49 113.03) (xy 237.49 115.57)
 		)
 		(stroke
 			(width 0)
@@ -5793,7 +6023,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 119.38) (xy 201.93 119.38)
+			(xy 194.31 124.46) (xy 200.66 124.46)
 		)
 		(stroke
 			(width 0)
@@ -5813,7 +6043,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 115.57) (xy 238.76 115.57)
+			(xy 234.95 120.65) (xy 237.49 120.65)
 		)
 		(stroke
 			(width 0)
@@ -5853,7 +6083,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 151.13) (xy 233.68 151.13)
+			(xy 195.58 153.67) (xy 233.68 153.67)
 		)
 		(stroke
 			(width 0)
@@ -5913,7 +6143,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 119.38) (xy 208.28 119.38)
+			(xy 200.66 124.46) (xy 207.01 124.46)
 		)
 		(stroke
 			(width 0)
@@ -5973,7 +6203,7 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 71.12) (xy 229.87 71.12)
+			(xy 199.39 68.58) (xy 229.87 68.58)
 		)
 		(stroke
 			(width 0)
@@ -6003,7 +6233,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 118.11) (xy 189.23 119.38)
+			(xy 187.96 123.19) (xy 187.96 124.46)
 		)
 		(stroke
 			(width 0)
@@ -6013,7 +6243,7 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 68.58) (xy 229.87 68.58)
+			(xy 199.39 66.04) (xy 222.25 66.04)
 		)
 		(stroke
 			(width 0)
@@ -6023,13 +6253,23 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 107.95) (xy 208.28 110.49)
+			(xy 207.01 113.03) (xy 207.01 115.57)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "c7bf0bff-67e4-417a-a263-d649bf9a334d")
+	)
+	(wire
+		(pts
+			(xy 219.71 71.12) (xy 229.87 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9010d7d-8bbf-4aa9-ad8b-50635a4112be")
 	)
 	(wire
 		(pts
@@ -6103,7 +6343,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 153.67) (xy 203.2 158.75)
+			(xy 203.2 156.21) (xy 203.2 161.29)
 		)
 		(stroke
 			(width 0)
@@ -6123,7 +6363,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 100.33) (xy 238.76 102.87)
+			(xy 237.49 105.41) (xy 237.49 107.95)
 		)
 		(stroke
 			(width 0)
@@ -6143,7 +6383,17 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 105.41) (xy 201.93 110.49)
+			(xy 219.71 83.82) (xy 219.71 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd627f58-fd44-4eee-a1a5-c69bf3af2b8a")
+	)
+	(wire
+		(pts
+			(xy 200.66 110.49) (xy 200.66 115.57)
 		)
 		(stroke
 			(width 0)
@@ -6163,7 +6413,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 97.79) (xy 195.58 102.87)
+			(xy 194.31 102.87) (xy 194.31 107.95)
 		)
 		(stroke
 			(width 0)
@@ -6203,7 +6453,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 118.11) (xy 238.76 120.65)
+			(xy 237.49 123.19) (xy 237.49 125.73)
 		)
 		(stroke
 			(width 0)
@@ -6223,7 +6473,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 119.38) (xy 201.93 118.11)
+			(xy 200.66 124.46) (xy 200.66 123.19)
 		)
 		(stroke
 			(width 0)
@@ -7068,7 +7318,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 195.58 114.3 180)
+		(at 194.31 119.38 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7078,7 +7328,7 @@
 		(dnp no)
 		(uuid "1df74f1d-71e2-4556-98c2-21d95cc73ae7")
 		(property "Reference" "C26"
-			(at 196.85 116.84 0)
+			(at 195.58 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7089,7 +7339,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 196.596 111.76 0)
+			(at 195.326 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7100,7 +7350,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 194.6148 110.49 0)
+			(at 193.3448 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7111,7 +7361,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 195.58 114.3 0)
+			(at 194.31 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7122,7 +7372,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 195.58 114.3 0)
+			(at 194.31 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7133,7 +7383,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7144,7 +7394,7 @@
 			)
 		)
 		(property "Dielectric" "X7R"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7155,7 +7405,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7166,7 +7416,7 @@
 			)
 		)
 		(property "MPN" "CL10B104KC8NNNC"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7265,6 +7515,235 @@
 				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
 					(reference "#PWR082")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Inkwell IC:SN74AVC16T245")
+		(at 226.06 114.3 0)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "26e31bd1-633e-4329-93fd-d9bb2011118e")
+		(property "Reference" "U4"
+			(at 226.06 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SN74AVC16T245"
+			(at 226.06 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm"
+			(at 226.06 69.342 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/gpn/sn74avc16t245"
+			(at 226.06 64.262 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "16-bit dual-supply bus transceiver, 3-state, AVC family. VCCA and VCCB independently 1.2-3.6 V - A port + control pins on VCCA, B port on VCCB. Ioff partial-power-down and VCC isolation (either rail at GND puts both ports Hi-Z). 200 Mbps level-shifting to 1.8 V. Bus and GND pins match SN74AUC16244/SN74AVC16244 pin-for-pin; pins 1/24 are DIR not ~{OE}, and the four VCC pins split 7+18=VCCB, 31+42=VCCA. TSSOP-48 (DGG)"
+			(at 226.06 66.802 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74AVC16T245DGGR"
+			(at 226.06 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "45"
+			(uuid "95f4df4a-cf04-4823-8f3d-a70c56f35199")
+		)
+		(pin "25"
+			(uuid "21daa3e5-e759-4ccb-9646-9c1569d1d35a")
+		)
+		(pin "42"
+			(uuid "1d2a5583-3cbd-4c62-b2f8-5a006f2f1b9e")
+		)
+		(pin "44"
+			(uuid "7bf77de6-af4c-47a3-8425-f8f107017fe8")
+		)
+		(pin "37"
+			(uuid "e106a340-2b69-4701-bc29-ed0804f9b25a")
+		)
+		(pin "39"
+			(uuid "33e1655e-165e-4d77-b18c-9c2aaf6a8651")
+		)
+		(pin "43"
+			(uuid "2a3d9111-78e7-448d-baff-274c59d72226")
+		)
+		(pin "2"
+			(uuid "e8fa6cc8-5a99-4fb7-a9f8-3499306b1479")
+		)
+		(pin "3"
+			(uuid "5ea46bc3-1d9c-4691-a635-c35b2e88c9e8")
+		)
+		(pin "5"
+			(uuid "9537c3d5-68a5-4241-95a6-8b89177927e0")
+		)
+		(pin "6"
+			(uuid "08dfd8b9-a3d1-48b7-bcfc-94350e85b88f")
+		)
+		(pin "8"
+			(uuid "c01bc3b0-a96b-41e9-b1b8-87425bdc9074")
+		)
+		(pin "9"
+			(uuid "3d7234bb-9956-44d1-90af-63ce22c4aeaf")
+		)
+		(pin "11"
+			(uuid "3f53c788-8d8b-4a84-8d69-c0fcce531a17")
+		)
+		(pin "12"
+			(uuid "44881c19-ae60-4648-95da-84797777a7b9")
+		)
+		(pin "13"
+			(uuid "0026c094-074d-46a5-8ebf-ba6408e2d0d1")
+		)
+		(pin "14"
+			(uuid "dfb8b038-bd97-48e2-9939-eb0e4421c300")
+		)
+		(pin "16"
+			(uuid "dab20aa4-bcd0-4977-a1d8-1ceb4b66e396")
+		)
+		(pin "17"
+			(uuid "64903d88-adb0-4b83-913d-cf2a52a71b66")
+		)
+		(pin "19"
+			(uuid "5d20e683-1269-4bc5-b137-af19356fbdd4")
+		)
+		(pin "20"
+			(uuid "93886822-b232-499e-bd4d-5fd6a150692b")
+		)
+		(pin "22"
+			(uuid "b2881519-3983-4be8-8699-0320a9486f4b")
+		)
+		(pin "10"
+			(uuid "664ef07b-fa59-4259-beb6-4713fb478d39")
+		)
+		(pin "32"
+			(uuid "7f9e4fb4-baf0-45bc-9a10-5f1a9be99542")
+		)
+		(pin "26"
+			(uuid "8326b9d8-74ee-4566-8ea5-08d858173eb7")
+		)
+		(pin "40"
+			(uuid "bc23d91c-fe64-4f24-beb9-13d947d491d1")
+		)
+		(pin "18"
+			(uuid "c8b70a07-10d7-4d49-9d01-f95d9ddebc6b")
+		)
+		(pin "29"
+			(uuid "735edd90-fa92-4e59-a60d-3fc804395e5e")
+		)
+		(pin "36"
+			(uuid "0e343be7-1f47-4659-891c-64b3c938c960")
+		)
+		(pin "7"
+			(uuid "e45ce6cb-e771-4570-8e30-ec1be562940c")
+		)
+		(pin "46"
+			(uuid "74c2354c-e25e-414c-9bfd-8c326eaffaa4")
+		)
+		(pin "4"
+			(uuid "af03b72f-343f-48a6-bfb5-9fe28a73c9d4")
+		)
+		(pin "1"
+			(uuid "9482f870-361f-421b-9194-04af9b55d256")
+		)
+		(pin "28"
+			(uuid "5549860f-c2be-467f-a314-6bf7852baab5")
+		)
+		(pin "23"
+			(uuid "55d6e881-0f95-4b82-bb13-8a1b6076b345")
+		)
+		(pin "31"
+			(uuid "67e5b43d-8456-41ab-a7c4-e2c852c3a799")
+		)
+		(pin "38"
+			(uuid "64c1ee0d-ab79-4564-961d-19e663f54e14")
+		)
+		(pin "35"
+			(uuid "2a97d602-0fd3-4877-bb65-b13d0475c51f")
+		)
+		(pin "41"
+			(uuid "32a440dc-b857-4aca-beff-f219dbf878d1")
+		)
+		(pin "21"
+			(uuid "486c3111-e898-40c3-8ba8-b015fb7fb773")
+		)
+		(pin "15"
+			(uuid "3fe861cd-6cd4-427b-a9d9-8528cfe54a7c")
+		)
+		(pin "33"
+			(uuid "3e5d9edf-d327-4cf6-a13d-10548cd0712f")
+		)
+		(pin "27"
+			(uuid "0aaea7ce-2ddd-4971-a997-a4b8700e0b14")
+		)
+		(pin "30"
+			(uuid "43945a47-d7b5-4164-b9d4-1502e741c46a")
+		)
+		(pin "48"
+			(uuid "5a37aced-b6b1-48c3-9ee6-27a809bd11ca")
+		)
+		(pin "34"
+			(uuid "e74477f7-6471-4b8a-b917-23414d5f3893")
+		)
+		(pin "24"
+			(uuid "e010b573-a6b7-4175-bb90-e56905c9c9cb")
+		)
+		(pin "47"
+			(uuid "c652c82c-1f7b-4b73-b12d-e8ec3e47b40c")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "U4")
+					(unit 2)
 				)
 			)
 		)
@@ -7704,162 +8183,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Inkwell Power:VDD_BUFF")
-		(at 236.22 36.83 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "30b4a42b-4cf4-43f8-8a9b-f2b2c57ef8fc")
-		(property "Reference" "#PWR092"
-			(at 236.22 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VDD_BUFF"
-			(at 236.22 33.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 236.22 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 236.22 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol - buffer logic domain"
-			(at 236.22 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0d84904a-8150-455d-9f3e-2f03b1f15ad8")
-		)
-		(instances
-			(project "scratch-001"
-				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
-					(reference "#PWR092")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Inkwell Power:VDD_BUFF")
-		(at 195.58 97.79 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "316078ef-c106-4ca3-be0a-a1a982846828")
-		(property "Reference" "#PWR096"
-			(at 195.58 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VDD_BUFF"
-			(at 195.58 95.25 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 195.58 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol - buffer logic domain"
-			(at 195.58 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e710ad80-5057-47bf-8036-7935d20f51c9")
-		)
-		(instances
-			(project "scratch-001"
-				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
-					(reference "#PWR096")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Inkwell Power:VBUS")
 		(at 130.81 67.31 0)
 		(unit 1)
@@ -8096,7 +8419,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 201.93 114.3 180)
+		(at 200.66 119.38 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8106,7 +8429,7 @@
 		(dnp no)
 		(uuid "47cb40bc-1191-437e-9b96-67ec00b21d66")
 		(property "Reference" "C25"
-			(at 203.2 116.84 0)
+			(at 201.93 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8117,7 +8440,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 202.946 111.76 0)
+			(at 201.676 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8128,7 +8451,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 200.9648 110.49 0)
+			(at 199.6948 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8139,7 +8462,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 201.93 114.3 0)
+			(at 200.66 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8150,7 +8473,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 201.93 114.3 0)
+			(at 200.66 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8161,7 +8484,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8172,7 +8495,7 @@
 			)
 		)
 		(property "Dielectric" "X7R"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8183,7 +8506,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8194,7 +8517,7 @@
 			)
 		)
 		(property "MPN" "CL10B104KC8NNNC"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8423,6 +8746,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 195.58 148.59 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4f8d7f6c-f7d7-4274-8bf1-1cee4b9d2df8")
+		(property "Reference" "#FLG021"
+			(at 193.675 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 191.77 148.59 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 195.58 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 195.58 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 195.58 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dd1c97cf-dd62-4021-b6ef-a2f0e3cf41cc")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "#FLG021")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Inkwell Power:+1V8_EPD")
 		(at 121.92 156.21 0)
 		(unit 1)
@@ -8628,7 +9029,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 195.58 148.59 90)
+		(at 195.58 151.13 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8638,7 +9039,7 @@
 		(dnp no)
 		(uuid "565ecdfa-7558-4db4-bf05-78330a45849f")
 		(property "Reference" "#FLG017"
-			(at 193.675 148.59 0)
+			(at 193.675 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8649,7 +9050,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 191.77 148.59 90)
+			(at 191.77 151.13 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8660,7 +9061,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 195.58 148.59 0)
+			(at 195.58 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8671,7 +9072,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 195.58 148.59 0)
+			(at 195.58 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8682,7 +9083,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 195.58 148.59 0)
+			(at 195.58 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8908,7 +9309,7 @@
 	)
 	(symbol
 		(lib_id "Inkwell Power:+1V8_BUFF")
-		(at 233.68 151.13 270)
+		(at 233.68 153.67 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8918,7 +9319,7 @@
 		(dnp no)
 		(uuid "58ce3639-22fb-414d-96d3-a70addcf05b1")
 		(property "Reference" "#PWR084"
-			(at 229.87 151.13 0)
+			(at 229.87 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8929,7 +9330,7 @@
 			)
 		)
 		(property "Value" "+1V8_BUFF"
-			(at 236.22 151.13 90)
+			(at 236.22 153.67 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8940,7 +9341,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 233.68 151.13 0)
+			(at 233.68 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8951,7 +9352,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 233.68 151.13 0)
+			(at 233.68 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8962,7 +9363,7 @@
 			)
 		)
 		(property "Description" "Power symbol - +1V8 Buffer logic domain"
-			(at 233.68 151.13 0)
+			(at 233.68 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9094,7 +9495,7 @@
 	)
 	(symbol
 		(lib_id "Inkwell Power:+1V8_BUFF")
-		(at 199.39 73.66 90)
+		(at 199.39 71.12 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9105,7 +9506,7 @@
 		(fields_autoplaced yes)
 		(uuid "6090f151-f7e7-4e10-8dca-a95de8245ad5")
 		(property "Reference" "#PWR087"
-			(at 203.2 73.66 0)
+			(at 203.2 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9116,7 +9517,7 @@
 			)
 		)
 		(property "Value" "+1V8_BUFF"
-			(at 196.85 73.6599 90)
+			(at 196.85 71.1199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9127,7 +9528,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 199.39 73.66 0)
+			(at 199.39 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9138,7 +9539,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 199.39 73.66 0)
+			(at 199.39 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9149,7 +9550,7 @@
 			)
 		)
 		(property "Description" "Power symbol - +1V8 Buffer logic domain"
-			(at 199.39 73.66 0)
+			(at 199.39 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9269,6 +9670,84 @@
 			(project "scratch-001"
 				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
 					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Inkwell Power:VDD_BUFF_B")
+		(at 200.66 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "68aebdc2-9a32-42ff-9ce8-645f0f1871c5")
+		(property "Reference" "#PWR098"
+			(at 200.66 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VDD_BUFF_B"
+			(at 200.66 100.33 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 200.66 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol - buffer output domain"
+			(at 200.66 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4c6043c0-b608-4dbb-80a0-ced3d96408c8")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -9660,7 +10139,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 195.58 153.67 90)
+		(at 195.58 156.21 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9670,7 +10149,7 @@
 		(dnp no)
 		(uuid "6eb879b6-ee44-4750-b1e9-1376f842556c")
 		(property "Reference" "#FLG019"
-			(at 193.675 153.67 0)
+			(at 193.675 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9681,7 +10160,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 191.77 153.67 90)
+			(at 191.77 156.21 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9692,7 +10171,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 195.58 153.67 0)
+			(at 195.58 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9703,7 +10182,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 195.58 153.67 0)
+			(at 195.58 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9714,7 +10193,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 195.58 153.67 0)
+			(at 195.58 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9842,7 +10321,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 238.76 120.65 0)
+		(at 237.49 125.73 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9852,7 +10331,7 @@
 		(dnp no)
 		(uuid "76b0a2d4-5ea7-4fe4-a789-5fcc3a230ad9")
 		(property "Reference" "#PWR046"
-			(at 238.76 127 0)
+			(at 237.49 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9863,7 +10342,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 242.316 122.682 0)
+			(at 241.046 127.762 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9873,7 +10352,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 238.76 120.65 0)
+			(at 237.49 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9884,7 +10363,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 238.76 120.65 0)
+			(at 237.49 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9895,7 +10374,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 238.76 120.65 0)
+			(at 237.49 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10073,6 +10552,131 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 251.46 43.18 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7a82dd01-1985-4f89-84dd-a7fce3f75fb3")
+		(property "Reference" "C36"
+			(at 252.73 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1u"
+			(at 252.476 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 250.4948 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 251.46 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 15.24 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 15.24 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 15.24 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10B105KB8NQNC"
+			(at 15.24 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "0078bc51-396b-4ed4-9c19-97e49d9d79d1")
+		)
+		(pin "1"
+			(uuid "1b15907a-2ffe-4442-84d5-4dd137576595")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "C36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Inkwell Power:+3V3_EPD")
 		(at 52.07 156.21 0)
 		(unit 1)
@@ -10145,6 +10749,163 @@
 			(project "scratch-001"
 				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
 					(reference "#PWR06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Inkwell Power:VDD_BUFF_B")
+		(at 199.39 81.28 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "806e7cbd-48f2-444f-8a60-45f5b376b80b")
+		(property "Reference" "#PWR096"
+			(at 203.2 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VDD_BUFF_B"
+			(at 196.85 81.2799 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 199.39 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 199.39 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol - buffer output domain"
+			(at 199.39 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8c371ee7-39e0-41c8-88c6-26ee8a55c6a4")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "#PWR096")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Inkwell Power:VDD_BUFF_A")
+		(at 194.31 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8083e5be-3009-4fff-9f3a-d18ad67258b4")
+		(property "Reference" "#PWR097"
+			(at 194.31 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VDD_BUFF_A"
+			(at 194.31 100.33 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 194.31 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 194.31 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol - buffer input domain"
+			(at 194.31 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "375f6f46-6d19-4457-9034-2ccbf19b7efa")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)
@@ -10332,7 +11093,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 208.28 114.3 180)
+		(at 207.01 119.38 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10342,7 +11103,7 @@
 		(dnp no)
 		(uuid "86fe58a7-4fd8-4d11-a6a7-f24528fcf37e")
 		(property "Reference" "C23"
-			(at 209.55 116.84 0)
+			(at 208.28 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10353,7 +11114,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 209.296 111.76 0)
+			(at 208.026 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10364,7 +11125,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 207.3148 110.49 0)
+			(at 206.0448 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10375,7 +11136,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 208.28 114.3 0)
+			(at 207.01 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10386,7 +11147,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 208.28 114.3 0)
+			(at 207.01 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10397,7 +11158,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10408,7 +11169,7 @@
 			)
 		)
 		(property "Dielectric" "X7R"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10419,7 +11180,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10430,7 +11191,7 @@
 			)
 		)
 		(property "MPN" "CL10B104KC8NNNC"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10527,6 +11288,326 @@
 			(project "scratch-001"
 				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
 					(reference "#PWR019")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Conn_01x03_Pin")
+		(at 234.95 81.28 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8968e367-6c39-4e0a-b873-5edf9d46be45")
+		(property "Reference" "J8"
+			(at 234.315 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x03_Pin"
+			(at 234.315 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 234.95 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 234.95 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated"
+			(at 234.95 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "d20d0e85-bab2-43c6-9099-e09f09ff4129")
+		)
+		(pin "3"
+			(uuid "7c1535ed-90c8-461c-aef5-98fa0f9315d0")
+		)
+		(pin "1"
+			(uuid "3fa267c2-b450-458e-bc68-a9470242f6e3")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Inkwell Power:VDD_BUFF_B")
+		(at 233.68 148.59 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "89902657-47f2-4335-ab38-627de299324b")
+		(property "Reference" "#PWR0103"
+			(at 229.87 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VDD_BUFF_B"
+			(at 236.22 148.5899 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 233.68 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol - buffer output domain"
+			(at 233.68 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9ac12e86-06de-4ba7-b515-1073da90ca29")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "#PWR0103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Inkwell Power:VDD_BUFF_A")
+		(at 199.39 68.58 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8cbe7a16-0cb9-4fb8-87f7-ff3fe4f53dc5")
+		(property "Reference" "#PWR076"
+			(at 203.2 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VDD_BUFF_A"
+			(at 196.85 68.5799 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 199.39 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 199.39 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol - buffer input domain"
+			(at 199.39 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e8c2ed36-98a3-4980-a7f0-5a4aea9935ab")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "#PWR076")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Inkwell Power:VDD_BUFF_A")
+		(at 233.68 146.05 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8e058d06-6434-4dda-8bb9-b87cfe864662")
+		(property "Reference" "#PWR089"
+			(at 229.87 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VDD_BUFF_A"
+			(at 236.22 146.0499 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 233.68 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol - buffer input domain"
+			(at 233.68 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7f2dfd21-2ab5-4a59-bda0-abb37e52d3a9")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -10784,7 +11865,7 @@
 	)
 	(symbol
 		(lib_id "Inkwell Power:+3V3_BUFF")
-		(at 233.68 148.59 270)
+		(at 233.68 151.13 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10795,7 +11876,7 @@
 		(fields_autoplaced yes)
 		(uuid "90105fe7-28ee-4f0c-aadc-89a144220ddb")
 		(property "Reference" "#PWR062"
-			(at 229.87 148.59 0)
+			(at 229.87 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10806,7 +11887,7 @@
 			)
 		)
 		(property "Value" "+3V3_BUFF"
-			(at 236.22 148.5899 90)
+			(at 236.22 151.1299 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10817,7 +11898,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 233.68 148.59 0)
+			(at 233.68 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10828,7 +11909,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 233.68 148.59 0)
+			(at 233.68 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10839,7 +11920,7 @@
 			)
 		)
 		(property "Description" "Power symbol - +3V3 buffer logic domain"
-			(at 233.68 148.59 0)
+			(at 233.68 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10856,6 +11937,84 @@
 			(project "scratch-001"
 				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
 					(reference "#PWR062")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Inkwell Power:VDD_BUFF_B")
+		(at 207.01 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "96304316-b704-4ab8-9b05-631437981d03")
+		(property "Reference" "#PWR0101"
+			(at 207.01 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VDD_BUFF_B"
+			(at 207.01 100.33 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 207.01 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 207.01 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol - buffer output domain"
+			(at 207.01 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8e0e012a-b519-4f4a-b3b8-9ee325c2209b")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "#PWR0101")
 					(unit 1)
 				)
 			)
@@ -11092,6 +12251,84 @@
 			(project "scratch-001"
 				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
 					(reference "#PWR048")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Inkwell Power:VDD_BUFF_B")
+		(at 251.46 36.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9f25ef82-12be-4da4-880a-141e68023844")
+		(property "Reference" "#PWR0104"
+			(at 251.46 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VDD_BUFF_B"
+			(at 251.46 33.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol - buffer output domain"
+			(at 251.46 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2ce11a7b-64ab-4d98-b24e-a07c934b701d")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "#PWR0104")
 					(unit 1)
 				)
 			)
@@ -11573,235 +12810,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Inkwell IC:SN74AVC16244")
-		(at 227.33 109.22 0)
-		(unit 2)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b1e1c0ac-4982-45f1-8f41-492c25d47c16")
-		(property "Reference" "U3"
-			(at 227.33 92.71 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SN74AVC16244"
-			(at 227.33 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm"
-			(at 227.33 64.262 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/sn74avc16244"
-			(at 227.33 59.182 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "16-bit buffer/driver, 3-state, AVC family. VCC 1.2-3.6 V - covers BOTH J4 positions, unlike AUC whose 2.7 V recommended max excludes the 3V3 leg. tpd 1.7 ns @3.3 V. Pinout identical to SN74AUC16244, all 48 pins. TSSOP-48 (DGG)"
-			(at 227.33 61.722 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SN74AVC16244DGGR"
-			(at 227.33 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "39"
-			(uuid "444838ed-cb2b-4c5a-a690-68a5b989e9ee")
-		)
-		(pin "40"
-			(uuid "0b1cdbff-a0f3-492c-b4ec-f674c6c2d419")
-		)
-		(pin "24"
-			(uuid "58e44bd0-ce19-4aff-9ca0-9f40558bb808")
-		)
-		(pin "4"
-			(uuid "4515049b-e2ca-4bc2-afc5-d1f8e7352d95")
-		)
-		(pin "21"
-			(uuid "9632a56a-dccb-442f-aff2-01d50cbc80b6")
-		)
-		(pin "18"
-			(uuid "3471a192-da49-488b-a276-701b15e7e34b")
-		)
-		(pin "15"
-			(uuid "ef62cdab-d05d-4b0e-86a4-43c51f003ec7")
-		)
-		(pin "10"
-			(uuid "2bce0ebc-be1a-496d-a525-6ac1e3394864")
-		)
-		(pin "47"
-			(uuid "1d24ef43-727f-45c9-a383-d1bae5f369f6")
-		)
-		(pin "25"
-			(uuid "fdbc74c0-f806-44a8-93c6-880df11bda68")
-		)
-		(pin "31"
-			(uuid "4bf4d99e-e964-4a24-9662-1c37d4df6a28")
-		)
-		(pin "30"
-			(uuid "868d9a19-6117-464e-aa41-bed3d81462dc")
-		)
-		(pin "44"
-			(uuid "9f429ade-d16e-4792-92e4-b1eff06baeac")
-		)
-		(pin "43"
-			(uuid "9bb7adea-7912-4600-bde7-a48e7dd97e0f")
-		)
-		(pin "26"
-			(uuid "903de5cf-be82-4cea-afc1-50ff5141175e")
-		)
-		(pin "35"
-			(uuid "5532fc0b-45a5-4fa7-86b9-a609e0bfff64")
-		)
-		(pin "42"
-			(uuid "9dac8647-10fc-4c3c-b641-ce304a048c0f")
-		)
-		(pin "34"
-			(uuid "77669ae3-1d7c-4ffa-b181-69c8994c9e3a")
-		)
-		(pin "38"
-			(uuid "9a59411a-4ac6-4073-8079-1ff7a179bfa0")
-		)
-		(pin "7"
-			(uuid "6e910526-391d-4a66-be18-2b4f49443033")
-		)
-		(pin "28"
-			(uuid "e853759e-c2ec-45e3-b884-c302e3cca02e")
-		)
-		(pin "27"
-			(uuid "6ca91d20-6b38-4323-b925-33009f4785d2")
-		)
-		(pin "37"
-			(uuid "0dad52f1-5d36-43a4-864c-d03d2ae81275")
-		)
-		(pin "9"
-			(uuid "946a1587-0659-440f-8b90-7485f352f7ff")
-		)
-		(pin "8"
-			(uuid "18293551-afae-4438-9d54-183284485853")
-		)
-		(pin "6"
-			(uuid "e8cc02e9-cb31-493d-bd01-b96128b4fc8b")
-		)
-		(pin "5"
-			(uuid "9f4fe27c-a2df-4b85-a97f-792caeee87c1")
-		)
-		(pin "3"
-			(uuid "7248475a-6196-4aca-afbd-b50078163b89")
-		)
-		(pin "2"
-			(uuid "e10a33ab-37ad-44f4-9e97-1b71450f975e")
-		)
-		(pin "1"
-			(uuid "789fa37c-7618-488b-a0cb-933b8e791c0e")
-		)
-		(pin "19"
-			(uuid "c7b0d51f-43ed-4245-8dc3-a3b77342f5d2")
-		)
-		(pin "17"
-			(uuid "322e7616-8c26-4b16-8a2a-abf3944635d3")
-		)
-		(pin "16"
-			(uuid "00ba98c9-06e4-4f3e-a04a-417d6790eaaf")
-		)
-		(pin "14"
-			(uuid "394068a7-6e64-4909-a2c5-fc9e9d4a9c47")
-		)
-		(pin "13"
-			(uuid "6bc52882-2ace-4dbe-a0d8-8692a9ae6fd3")
-		)
-		(pin "12"
-			(uuid "6cef007b-a08e-4038-ad88-5cac43a47585")
-		)
-		(pin "11"
-			(uuid "80b8b28c-a5cf-47f2-b0d3-ef15f489bccb")
-		)
-		(pin "45"
-			(uuid "73810275-1673-42aa-b6ee-12ddeb93d8b6")
-		)
-		(pin "22"
-			(uuid "7f0be6c2-7b22-4651-bd60-592be6c35f79")
-		)
-		(pin "20"
-			(uuid "900722bb-4e16-44f9-9e0b-2b0288bdfdbb")
-		)
-		(pin "48"
-			(uuid "5b47f1a8-689f-4d78-a768-00056b45f657")
-		)
-		(pin "36"
-			(uuid "6efb7044-b201-46a8-8fdc-49c3c2c4b968")
-		)
-		(pin "33"
-			(uuid "a2fbaf4a-dc0e-43a4-8ba8-edcdf5f411ba")
-		)
-		(pin "46"
-			(uuid "55638589-7077-421f-aa76-43511ccf094a")
-		)
-		(pin "32"
-			(uuid "a6b97019-f6a4-4a63-8cb5-c4504cf13a3a")
-		)
-		(pin "29"
-			(uuid "53625f5a-a09e-4eba-83a4-cb32fcb534c3")
-		)
-		(pin "23"
-			(uuid "95f19bd4-4a78-4873-9eeb-11ff47a82b1e")
-		)
-		(pin "41"
-			(uuid "7e55ffb3-ed37-4906-b321-ed60163fc40c")
-		)
-		(instances
-			(project "scratch-001"
-				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
-					(reference "U3")
-					(unit 2)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Inkwell Power:+1V8_EPD")
 		(at 184.15 49.53 0)
 		(unit 1)
@@ -11881,7 +12889,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x03_Pin")
-		(at 234.95 71.12 0)
+		(at 234.95 68.58 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -11892,7 +12900,7 @@
 		(dnp no)
 		(uuid "b861371b-6244-458d-bd2e-4ce43b540f50")
 		(property "Reference" "J4"
-			(at 234.315 63.5 0)
+			(at 234.315 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11902,7 +12910,7 @@
 			)
 		)
 		(property "Value" "Conn_01x03_Pin"
-			(at 234.315 66.04 0)
+			(at 234.315 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11912,7 +12920,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-			(at 234.95 71.12 0)
+			(at 234.95 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11923,7 +12931,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 234.95 71.12 0)
+			(at 234.95 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11934,7 +12942,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated"
-			(at 234.95 71.12 0)
+			(at 234.95 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12056,7 +13064,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 189.23 120.65 0)
+		(at 187.96 125.73 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12066,7 +13074,7 @@
 		(dnp no)
 		(uuid "ba1d1949-048f-49e0-a568-61a30922514f")
 		(property "Reference" "#PWR045"
-			(at 189.23 127 0)
+			(at 187.96 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12077,7 +13085,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 186.436 120.396 0)
+			(at 185.166 125.476 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12087,7 +13095,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 189.23 120.65 0)
+			(at 187.96 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12098,7 +13106,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 189.23 120.65 0)
+			(at 187.96 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12109,7 +13117,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 189.23 120.65 0)
+			(at 187.96 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12396,164 +13404,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Inkwell Power:VDD_BUFF")
-		(at 201.93 97.79 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c97729e4-39d7-44db-9de7-a0e67741f9c7")
-		(property "Reference" "#PWR097"
-			(at 201.93 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VDD_BUFF"
-			(at 201.93 95.25 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 201.93 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol - buffer logic domain"
-			(at 201.93 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8df57031-75ea-42a2-a06a-64c23f59d9b2")
-		)
-		(instances
-			(project "scratch-001"
-				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
-					(reference "#PWR097")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Inkwell Power:VDD_BUFF")
-		(at 189.23 97.79 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ce236078-955e-4c5f-acc2-2203dc03701a")
-		(property "Reference" "#PWR088"
-			(at 189.23 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VDD_BUFF"
-			(at 189.23 95.25 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 189.23 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 189.23 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol - buffer logic domain"
-			(at 189.23 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b0000702-9bc8-4913-8fcf-6669b8da4f9e")
-		)
-		(instances
-			(project "scratch-001"
-				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
-					(reference "#PWR088")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Inkwell Power:+3V3_BUFF")
-		(at 199.39 68.58 90)
+		(at 199.39 66.04 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12564,7 +13416,7 @@
 		(fields_autoplaced yes)
 		(uuid "ceaa93c8-e664-4b02-8afd-f24c5ffa0718")
 		(property "Reference" "#PWR074"
-			(at 203.2 68.58 0)
+			(at 203.2 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12575,7 +13427,7 @@
 			)
 		)
 		(property "Value" "+3V3_BUFF"
-			(at 196.85 68.5799 90)
+			(at 196.85 66.0399 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12586,7 +13438,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 199.39 68.58 0)
+			(at 199.39 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12597,7 +13449,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 199.39 68.58 0)
+			(at 199.39 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12608,7 +13460,7 @@
 			)
 		)
 		(property "Description" "Power symbol - +3V3 buffer logic domain"
-			(at 199.39 68.58 0)
+			(at 199.39 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12709,6 +13561,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Inkwell Power:VDD_BUFF_A")
+		(at 236.22 36.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d6fb2cb0-9b00-4172-97ba-3fe855531348")
+		(property "Reference" "#PWR092"
+			(at 236.22 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VDD_BUFF_A"
+			(at 236.22 33.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 236.22 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol - buffer input domain"
+			(at 236.22 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "52312221-cc32-4f92-95e7-9b1e1cb2da93")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "#PWR092")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 121.92 118.11 0)
 		(unit 1)
@@ -12780,85 +13710,6 @@
 			(project "scratch-001"
 				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
 					(reference "#PWR023")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Inkwell Power:VDD_BUFF")
-		(at 199.39 71.12 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d927ab48-fa36-4a3c-87bd-5e31d366bd94")
-		(property "Reference" "#PWR076"
-			(at 203.2 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VDD_BUFF"
-			(at 196.85 71.1199 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 199.39 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 199.39 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol - buffer logic domain"
-			(at 199.39 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "882601a2-6491-4507-ac44-ca35ffa40392")
-		)
-		(instances
-			(project "scratch-001"
-				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
-					(reference "#PWR076")
 					(unit 1)
 				)
 			)
@@ -13015,85 +13866,6 @@
 			(project "scratch-001"
 				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
 					(reference "#PWR078")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Inkwell Power:VDD_BUFF")
-		(at 233.68 146.05 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "df0054b0-571e-44af-b404-2649459007b2")
-		(property "Reference" "#PWR089"
-			(at 229.87 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VDD_BUFF"
-			(at 236.22 146.0499 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 233.68 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 233.68 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol - buffer logic domain"
-			(at 233.68 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "22cdacd3-76ea-471b-bd3e-5a18305d66b0")
-		)
-		(instances
-			(project "scratch-001"
-				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
-					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -13309,7 +14081,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 195.58 151.13 90)
+		(at 195.58 153.67 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13319,7 +14091,7 @@
 		(dnp no)
 		(uuid "ed7fb53c-96d1-4cb6-ba7e-66cfe949f9ba")
 		(property "Reference" "#FLG011"
-			(at 193.675 151.13 0)
+			(at 193.675 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13330,7 +14102,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 191.77 151.13 90)
+			(at 191.77 153.67 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13341,7 +14113,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 195.58 151.13 0)
+			(at 195.58 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13352,7 +14124,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 195.58 151.13 0)
+			(at 195.58 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13363,7 +14135,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 195.58 151.13 0)
+			(at 195.58 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13469,86 +14241,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Inkwell Power:VDD_BUFF")
-		(at 208.28 97.79 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ef622ba1-5b06-4cb2-aa6c-5c1d7de7b9ae")
-		(property "Reference" "#PWR098"
-			(at 208.28 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VDD_BUFF"
-			(at 208.28 95.25 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 208.28 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol - buffer logic domain"
-			(at 208.28 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5ebbcff5-887d-4c2a-8163-9a2c9c30807a")
-		)
-		(instances
-			(project "scratch-001"
-				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
-					(reference "#PWR098")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
-		(at 189.23 114.3 180)
+		(at 187.96 119.38 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13558,7 +14252,7 @@
 		(dnp no)
 		(uuid "f0a588be-0cd7-4674-a6ac-51b6cecfc91e")
 		(property "Reference" "C27"
-			(at 190.5 116.84 0)
+			(at 189.23 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13569,7 +14263,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 190.246 111.76 0)
+			(at 188.976 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13580,7 +14274,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 188.2648 110.49 0)
+			(at 186.9948 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13591,7 +14285,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 189.23 114.3 0)
+			(at 187.96 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13602,7 +14296,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 189.23 114.3 0)
+			(at 187.96 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13613,7 +14307,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13624,7 +14318,7 @@
 			)
 		)
 		(property "Dielectric" "X7R"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13635,7 +14329,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13646,7 +14340,7 @@
 			)
 		)
 		(property "MPN" "CL10B104KC8NNNC"
-			(at 0 0 0)
+			(at -1.27 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13673,7 +14367,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 203.2 158.75 0)
+		(at 203.2 161.29 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13683,7 +14377,7 @@
 		(dnp no)
 		(uuid "f487ae9f-dae5-43b4-a598-abb28dd45537")
 		(property "Reference" "#PWR061"
-			(at 203.2 165.1 0)
+			(at 203.2 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13694,7 +14388,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 200.406 158.496 0)
+			(at 200.406 161.036 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13704,7 +14398,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 203.2 158.75 0)
+			(at 203.2 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13715,7 +14409,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 203.2 158.75 0)
+			(at 203.2 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13726,7 +14420,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 203.2 158.75 0)
+			(at 203.2 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13953,6 +14647,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Inkwell Power:VDD_BUFF_A")
+		(at 187.96 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f7681cfd-3965-4000-bfd9-eaeec2cec195")
+		(property "Reference" "#PWR088"
+			(at 187.96 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VDD_BUFF_A"
+			(at 187.96 100.33 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 187.96 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol - buffer input domain"
+			(at 187.96 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "598ee5ab-d321-44dd-844d-c04deed6d2e4")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "#PWR088")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 115.57 43.18 0)
 		(mirror y)
@@ -14129,6 +14901,83 @@
 			(project "scratch-001"
 				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
 					(reference "#PWR038")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 49.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fde8f339-e2d0-467b-a0a3-844212e4c9a4")
+		(property "Reference" "#PWR0105"
+			(at 251.46 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 248.666 49.276 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 251.46 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "125f8a90-153c-4d67-96c2-ed9cc6e534ff")
+		)
+		(instances
+			(project "scratch-001"
+				(path "/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b"
+					(reference "#PWR0105")
 					(unit 1)
 				)
 			)

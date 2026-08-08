@@ -177,10 +177,13 @@ J6 needs both, so:
 
 ## 5. Verified alongside this spec
 
-- **No I2C address collision.** TPS65186 = **0x48** (7-bit, `tps65186.pdf` §"I2C slave
-  address"). The only other device on the host's GPIO7/8 bus is the **ES8311** codec at
-  **0x18/0x19**. Reusing the host's pulled-up bus for the PMIC is safe. *(Closes the
-  open item in `PIHAT_LAYOUT_BRIEF.md` §5.)*
+- ⚠ **I2C address changed to 0x68 on 2026-08-06** with the `TPS651851` swap (`tps65185.pdf`,
+  "I2C slave address"; 0x48 is a contact-TI factory option, not orderable). The **ES8311**
+  codec at **0x18/0x19** still does not collide, so reusing the host's pulled-up bus remains
+  safe on that count — but **0x68 is the default for DS3231/DS1307 RTCs and MPU-6050 class
+  IMUs**, both common on Pi HATs and on the Pi's own bus. Re-check the host bus for 0x68; if an
+  RTC is present this is a blocker, not a note. Firmware needs the new constant.
+  *(Supersedes the 0x48 analysis; see `TPS651851_REWORK.md` §5.)*
 - **Back-powering the buffers is not a hazard.** `SN74AUC16244`
   are fully specified for partial-power-down via **Ioff** (±10 µA at VI = 3.6 V with
   VCC = 0). The host may drive the `CONN-*` inputs while `+1V8_BUFF` is off — for

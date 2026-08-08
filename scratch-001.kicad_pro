@@ -286,7 +286,12 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "pin_to_pin|939800|1092200|37b25f06-ff03-442f-9960-72de873bc27a|5f588ae0-2e46-4b21-b697-580c12501aac|/63be3e38-97c8-4a32-be07-90d49f4e0633/8e135494-c228-4010-967d-f9596cb6eb65|/63be3e38-97c8-4a32-be07-90d49f4e0633/8e135494-c228-4010-967d-f9596cb6eb65|/63be3e38-97c8-4a32-be07-90d49f4e0633/9cd0f93b-9e28-4dee-917e-0b06a41c8e7b",
+        "Unidirectional for this project."
+      ]
+    ],
     "meta": {
       "version": 0
     },
@@ -618,14 +623,6 @@
         "pattern": "VNEG"
       },
       {
-        "netclass": "HV",
-        "pattern": "VB"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "VN"
-      },
-      {
         "netclass": "Power",
         "pattern": "VBUS"
       },
@@ -663,7 +660,11 @@
       },
       {
         "netclass": "Power",
-        "pattern": "VDD_BUFF"
+        "pattern": "VDD_BUFF_A"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VDD_BUFF_B"
       },
       {
         "netclass": "VCOM",
@@ -700,6 +701,22 @@
       {
         "netclass": "HV",
         "pattern": "Net-(D6-K)"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "Net-(U1-VPOS_DIS)"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "Net-(U1-VDDH_DIS)"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "Net-(D1-COM)"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "Net-(D5-COM)"
       }
     ]
   },
@@ -832,7 +849,7 @@
         "uuid": "63be3e38-97c8-4a32-be07-90d49f4e0633"
       }
     ],
-    "used_designators": "H1-4,J1-7,#FLG1-20,TH1,#PWR1-100,L1-2,R1-55,C1-35,D1-6,P1,Q1-5,U1-6,F1",
+    "used_designators": "H1-4,J1-8,#FLG1-21,TH1,#PWR1-105,L1-2,R1-55,C1-36,D1-6,P1,Q1-5,U1-6,F1",
     "variants": []
   },
   "sheets": [

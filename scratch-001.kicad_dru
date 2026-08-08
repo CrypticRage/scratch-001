@@ -1,17 +1,24 @@
 (version 1)
-# ⚠ THE PMIC IS 'U4', NOT 'U1'. The TPS651851 swap (2026-08-06) placed a new symbol rather than
-# retargeting the old one, so the annotator took the next free designator and U1 is now unused.
-# Both PMIC rules below are refdes-scoped and MUST be updated together if the part is ever
-# re-annotated back to U1. This is not theoretical: between the swap and 2026-08-06 the rule
-# below read 'U1' and therefore matched nothing, silently dropping the relaxation. Verified by
-# experiment — a rule scoped to 'U1' and a rule with a deliberately nonsense condition both give
-# exactly the same DRC output as having no rule at all. An unmatched condition is NOT an error.
-# See DECISIONS.md 2026-08-03 for the same failure mode on netclass patterns.
-(rule "fine-pitch escape at U4 (PMIC)"
-  (condition "A.memberOfFootprint('U4') || B.memberOfFootprint('U4')")
+# ⚠ BOTH PMIC RULES ARE REFDES-SCOPED. The PMIC is U1; if it is ever re-annotated, this rule and
+# the RSL0048G rule at the end of this file must be updated TOGETHER, and so must the
+# 'Net-(U1-VDDH_DRV)' / 'Net-(U1-VEE_DRV)' netclass patterns in scratch-001.kicad_pro.
+# This is not theoretical. The 2026-08-06 TPS651851 swap placed a new symbol instead of
+# retargeting the old one, so the annotator assigned U4 and left U1 unused. For the duration
+# this rule matched nothing, and the two netclass patterns above matched nothing either, which
+# silently dropped 11.1 mm of +25 V VDDH_DRV and 3.7 mm of -20 V VEE_DRV from HV to Default.
+# Verified by experiment: a rule scoped to a non-existent refdes and a rule with a deliberately
+# nonsense condition produce byte-identical DRC output to having no rule at all. An unmatched
+# condition is NOT an error, and nothing warns you.
+# Re-annotated back to U1 on 2026-08-07. See DECISIONS.md 2026-08-03 for the first instance of
+# this failure mode, on netclass patterns.
+(rule "fine-pitch escape at U1 (PMIC)"
+  (condition "A.memberOfFootprint('U1') || B.memberOfFootprint('U1')")
   (constraint clearance (min 0.13mm)))
-(rule "fine-pitch escape at U3"
-  (condition "A.memberOfFootprint('U3') || B.memberOfFootprint('U3')")
+# ⚠ REFDES-SCOPED, like the two PMIC rules: re-annotating the buffer means updating this rule.
+# Scoped to U3 (SN74AVC16244) until 2026-08-07, which left it matching nothing after the
+# buffer became U4 (SN74AVC16T245, same TSSOP-48 DGG land) — dead rule, DRC silent.
+(rule "fine-pitch escape at U4 (buffer)"
+  (condition "A.memberOfFootprint('U4') || B.memberOfFootprint('U4')")
   (constraint clearance (min 0.13mm)))
 (rule "fine-pitch escape at J2"
   (condition "A.memberOfFootprint('J2') || B.memberOfFootprint('J2')")
@@ -37,7 +44,7 @@
 # TPS65186, adjacent in the same column at 0.22 mm. On the TPS651851 it is pins 24 VIN_P /
 # 25 VN_SW, which are a CORNER pair at 0.0768 mm — see the RSL0048G rule at the END of this file.
 # ⚠ The 'u1_escape' rule area is still sized for the 7x7 RGZ package: 17.55 x 11.94 mm centred
-# on (131.86, 102.36), against a courtyard that is now only 6.5 mm square (U4 spans
+# on (131.86, 102.36), against a courtyard that is now only 6.5 mm square (U1 spans
 # 130.85..137.35 x 98.55..105.05). It covers the new part, but it relaxes clearance to 0.15 mm
 # across far more board than the escape fan, contrary to the scoping argument above. Shrink it
 # to roughly the courtyard plus 1 mm. The rule name and area name still say 'u1' — harmless,
@@ -122,7 +129,7 @@
 # -16 V): 21 V across 0.0768 mm. That is below the IPC-2221 coated figure of 0.13 mm for
 # 16-30 V. It is accepted because the component itself imposes it, the copper is mask-coated and
 # sits under the package body, but it IS a deliberate acceptance and not a clean pass.
-# Scoped to pad-to-pad within U4 only, so it cannot relax anything a router produces.
+# Scoped to pad-to-pad within U1 only, so it cannot relax anything a router produces.
 (rule "RSL0048G corner pads"
-  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U4') && B.memberOfFootprint('U4')")
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U1') && B.memberOfFootprint('U1')")
   (constraint clearance (min 0.07mm)))

@@ -15,7 +15,7 @@ OUT="fab"; ZIP="$BASE-gerbers.zip"
 # exclusions were silently erased by the next run of this script on 2026-08-06, which put
 # a zero-stock J6 into a live JLC parts cart. See DECISIONS.md 2026-08-05 / 2026-08-06.
 # To have JLC hand-solder them instead (their PTH service, quoted separately), empty this.
-HAND_SOLDER="J1,J4,J6,J7"
+HAND_SOLDER="J1,J4,J6,J7,J8"
 rm -rf "$OUT/gerber"; mkdir -p "$OUT/gerber"
 
 echo "==> DRC gate"
@@ -25,6 +25,13 @@ kicad-cli pcb drc --severity-error --exit-code-violations -o "$OUT/drc.rpt" "$PC
 echo "==> BOM consistency gate"
 python3 tools/check_bom.py "$BASE-BOM.csv" \
   || { echo "BOM: an LCSC code does not name its MPN - fix before releasing"; exit 1; }
+
+# check_bom validates LCSC<->MPN pairing only; it cannot see the board. A stale BOM row
+# that names a consistent-but-wrong part (the 2026-08-07 case: TPS65186/C2863185 for a
+# board carrying a TPS651851 on RSL0048G) passes it cleanly. This gate closes that hole.
+echo "==> Board/BOM designator gate"
+python3 tools/board_query.py bom "$BASE-BOM.csv" --board "$PCB" \
+  || { echo "BOM: board and BOM designators disagree - fix before releasing"; exit 1; }
 
 echo "==> Gerbers"
 # --check-zones     refill pours before plotting; stale fills otherwise ship silently

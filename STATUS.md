@@ -2,7 +2,107 @@
 
 Volatile working state — "where we left off." Settled decisions live in `DECISIONS.md`.
 
-## Where we are — LAYOUT COMPLETE, DRC CLEAN (2026-08-04)
+## Full review 2026-08-07 (evening) — four new findings, two fixed, two pending
+
+A complete schematic + layout review (ERC 0/0, DRC 0/0/0, all §7 discharge wiring, `J2`
+34/34, `U4` straps, rails, dividers and pull-ups verified correct) surfaced four problems no
+doc tracked. Fixed already: the BOM (`U1` row now `TPS651851`/`TPS651851RSLR`/`C702311` —
+in stock, 4882 @ $2.81 — and `R1`,`R9` added to the `0R0` row, qty 4) and a new **third
+release gate** in `make-fab.sh` (`board_query.py bom`), closing the hole where `check_bom`
+passes a consistent-but-wrong LCSC↔MPN pair for a part the board no longer carries.
+
+**Pending, blocked on KiCad being open (apply in Board Setup, or close KiCad and ask
+Claude):**
+
+- [x] ~~**Netclass patterns.**~~ **Done 2026-08-07** once KiCad closed: `HV` gained
+      `Net-(U1-VPOS_DIS)`, `Net-(U1-VDDH_DIS)`, `Net-(D1-COM)`, `Net-(D5-COM)`; bare
+      `VB`/`VN` deleted; `Power`'s dead `VDD_BUFF` re-pointed at `VDD_BUFF_A`+`VDD_BUFF_B`.
+      All 28 patterns live. The stricter clearances surfaced **3 DRC errors**, all fixed the
+      same evening: a `Net-(D5-COM)` run nudged 0.05 mm off `R6.2` (45° joints and pad
+      landings preserved; `check_layout` findings byte-identical before/after), and the
+      `u1_escape` north edge extended 97.79 → 96.50 to re-cover the north escape fan that
+      the re-layout's area shrink had cut off — `Net-(U1-VPOS_DIS)` vs the `PMIC-SDA` via /
+      `PMIC-PWRUP` track was squeezed 0.66 mm where honest 0.3 mm clearance needs 0.80, and
+      those pairs are escape-fan geometry (15 V worst differential; IPC-2221 coated wants
+      0.05 mm). Zones refilled, DRC **0/0**.
+- [x] ~~**DRU: re-scope `fine-pitch escape at U3` to `U4`.**~~ Done during the review session
+      (pcbnew was closed; only the manager lock remained, and Board Setup — the only writer
+      of the `.kicad_dru` — needs pcbnew). DRC re-run: still 0/0.
+- [ ] **Widen the thin copper — the debt is board-wide, not just `Net-(D3-A)`.**
+      `board_query.py widths` (written mid-review, exactly for this): **239.8 mm of
+      unjustified thin copper across 21 nets**, distinguishing long runs from justified
+      escape necks. Worst runs: `Net-(U1-VPOS_DIS)` 42.5 mm, `VPOS` 24.2 mm, `VCOM`
+      21.8 mm, `+3V3_EPD` 20.5 mm, `Net-(U1-VDDH_DIS)` 18.0 mm, `VBUS` 11.9 mm. Most of it
+      predates the netclass fix — the copper was routed while the nets were Default-classed
+      or at a manual 0.2 mm. The electrically urgent subset is still the DCDC1 input path
+      (`VBUS`→`L1`→`Net-(D3-A)`, ~0.85 A avg post-swap; §9 wanted it *wider* than 0.3 mm).
+      Interactive GUI work — `Edit → Change Track Width` per net, then DRC + refill. Keep
+      escape segments inside the rule areas necked per the pitch math.
+- [ ] **§9 rules 4/5 were NOT fixed by the re-layout** (measured tonight): `VDDH_FB` still
+      7.2 of 11.2 mm within 1.5 mm of `VDDH_DRV` (min 1.15 mm); `C5` 7.4 mm, `C2` 10.4 mm
+      (worse than 2026-08-06's 9.4), `C12` 11.9 mm (worse than 9.1). VEE side fine.
+- [ ] **Regenerate `fab/`** after the above — the CPL still lists `U3` and is missing
+      `U4`/`C36`/`R1`/`R9`.
+- [ ] New since the runt cleanup: a `track-overlap` + `acute-corner` pair on `Net-(Q5-S)` at
+      (135.1, 89.15) — a doubled-back stub; only **1** track-runt remains (`Net-(U1-TS)`).
+      The baseline is stale in both directions.
+- [ ] Housekeeping: two `.bak` files in `lib/footprints.3dshapes/` (against the no-`.bak`
+      policy); CLAUDE.md rail/lib lists corrected tonight.
+
+## Where we are — RE-LAID OUT, DRC CLEAN (2026-08-07)
+
+**0 errors · 0 warnings · 0 unconnected.** Two structural changes landed since the
+2026-08-04 entry below: the PMIC swapped to `TPS651851` in `RSL0048G` (`U1`, re-annotated
+from `U4`), and the `U3` `SN74AVC16244` buffer was replaced by `U4` `SN74AVC16T245`, a
+dual-supply translator, splitting `VDD_BUFF` into `VDD_BUFF_A`/`VDD_BUFF_B` with a second
+selector header `J8`. See `CLAUDE.md`, `TPS651851_REWORK.md` and `DECISIONS.md` 2026-08-07.
+
+⚠ **`check_layout.py` still exits 1**, so the pre-commit hook blocks even though DRC is clean.
+**12 of its 18 gated findings are not in `tools/layout-baseline.json`** — 9 `track-runt` and
+3 `via-mid-diagonal` (@139.5001/102.4, @129.4/98.6, @138.9/97.4). All 4 `segment-off-45` and
+the other 2 `via-mid-diagonal` are baselined. **Two baseline entries are now stale:**
+`via-mid-diagonal|128.4000,99.9500` and `|139.7000,102.2000`.
+
+⚠ **Do not try to delete the runts — this was attempted twice on 2026-08-07 and reverted both
+times.** They are not stray copper; they are the router patching **sub-micron coordinate
+noise**, and several bridge a track endpoint to a via centre lying 57 nm away. The `grid-noise`
+finding is the root cause: **384 free endpoints sit within 0.5 µm of a grid line without being
+on it.** Measured outcomes, all on a scratch copy:
+
+| approach | check_layout | DRC |
+|---|---|---|
+| delete runts as contained copper | overlap/runt/acute all clear | **0 → 2 errors** |
+| collapse runts onto a kept endpoint | overlap/runt/acute all clear | **0 → 5 errors** |
+| true duplicates only *(applied)* | overlap + acute clear | **0 → 0** ✅ |
+
+Every regression was `track_not_centered_on_via` at exactly 57 nm. KiCad's own *Cleanup Tracks
+& Vias* cannot help either — the runts *kink* the run, so "merge co-linear tracks" does not see
+them. Clearing them properly means **snapping the surrounding geometry to grid**, a
+whole-board normalisation, not a local edit. Until someone does that, the honest options are
+`--update-baseline` or leaving the hook bypassed.
+
+**Still open before fab:**
+
+- ⚠ **Silk legends.** The panel-family legend (`1V8 = KC1 · 3V3 = XC3`) now belongs on **`J8`**,
+  **not `J4`** — `J8.2` feeds `VDD_BUFF_B` → `J2.6` panel `VDD`, while `J4` only sets host-side
+  `VCCA`. Putting it on `J4` would be actively dangerous. **ONE SHUNT ONLY** is needed on
+  `J4`, `J7` *and* `J8` — the two-shunt rail-bridging hazard now exists on both selectors.
+- ~~`U1`'s 3D model~~ — done 2026-08-07. `RSL0048B.stp` is referenced from both
+  `lib/footprints.pretty/RSL0048G.kicad_mod` and the board footprint.
+  ⚠ Still unchecked: the STEP is TI drawing revision **B**, the land pattern revision **G**.
+  Outlines have not been compared — a mismatch would be obvious in the 3D viewer.
+- `lib/footprints.3dshapes/RGZ0048B.stp` is orphaned now the `TPS65186` is gone.
+- ~65 footprint silk outlines cross pads (land-pattern marks, cosmetic).
+- Procurement items in `PASSIVES.md`. `scratch-001-BOM.csv` is **reconciled for the buffer
+  change** as of 2026-08-07 — `U4` (`SN74AVC16T245DGGR` / `C148481`), `J8` (folded into the
+  `J4,J7` header row, qty 3, and added to `HAND_SOLDER` in `tools/make-fab.sh`) and `C36`
+  (folded into the `C29` 1u row, qty 2). ~~**Still outstanding from the PMIC rework:** the BOM
+  describes the old `U1` `TPS65186` and has no rows for `R1` or `R9`.~~ **Done 2026-08-07
+  (review):** `U1` row is `TPS651851`/`Inkwell:RSL0048G`/`TPS651851RSLR`/`C702311`, `R1`/`R9`
+  joined the `0R0` row (qty 4). Both BOM gates pass. `H1`–`H4` are mounting
+  holes and correctly absent.
+
+### Superseded — 2026-08-04 state, kept for context
 
 **0 errors · 0 unconnected pads · 1 accepted warning.** The 2026-07-31 `Q5`
 blocker is resolved — `Q5` is rot 180 with all three pads netted.
@@ -16,15 +116,11 @@ blocker is resolved — `Q5` is rot 180 with all three pads netted.
 | silk | 88 refdes hidden (retained on F.Fab); 4 bank-end labels visible |
 
 The J1 silkscreen warnings were **fixed** by nudging the connector so its silk sits entirely
-outboard of the edge rather than crossing it. The one remaining warning is
-`lib_footprint_mismatch` on U3 — one extra graphic line vs library, pads verified against the
-TI package drawing. No DRC exclusions are in use.
+outboard of the edge rather than crossing it. The one remaining warning was
+`lib_footprint_mismatch` on the then-`U3` — one extra graphic line vs library, pads verified
+against the TI package drawing. No DRC exclusions are in use.
 ⚠ Never silence `lib_footprint_mismatch` by severity — it is what caught the 2026-08-01
 pad-rotation fault.
-
-**Still open before fab:** `J4`/`J7` silk legends (`1V8 = KC1 · 3V3 = XC3`, **ONE SHUNT ONLY**
-on both) · ~65 footprint silk outlines cross pads (land-pattern marks, cosmetic) · procurement
-items in `PASSIVES.md`.
 
 **Scratchmark items owned by this project** (the mark itself is specified in
 `lib/SCRATCHMARK.md`, which is **in progress — nothing fabricated yet**):
@@ -38,6 +134,9 @@ items in `PASSIVES.md`.
   it is Preferences → Manage Footprint Libraries → Project Specific, nickname `scratches`,
   path `${KIPRJMOD}/lib/scratches.pretty` — see `lib/SCRATCHMARK.md` §4. Until then the mark
   cannot be placed on this board.
+
+⚠ **The three verification tables below are pre-2026-08-07 and describe `U3` and a single
+`VDD_BUFF`. Both are gone.** Kept for history; re-verify against the current netlist.
 
 Verified 2026-07-31 from raw `.kicad_sch` geometry (108 schematic parts):
 
@@ -83,24 +182,30 @@ Verified at 2026-07-30 close, still current:
       `D2` `LED_SMD:LED_0603_1608Metric`, `R54` `R_0603_1608Metric`.
       **Sync must key on the footprint's `(path …)` UUID, never on refdes** — refdes is not
       unique on a board and keying on it under-reported orphans during Phase 0.
-- [ ] **Silkscreen `J4` unmistakably: `1V8 = KC1 · 3V3 = XC3`.** Mis-setting it puts 3.3 V on a
-      panel whose `VDD` absolute max is 2.1 V. No ERC or DRC check catches this. Also silkscreen
-      **ONE SHUNT ONLY** — two shunts short `+3V3_EPD` to `+1V8_EPD` through two `0R0` parts
-      with no current limit. **`R54` does not help here and never did** — it is no longer on the
-      `J4.2` branch at all (see below).
+- [ ] ⚠ **Silkscreen `J8` — NOT `J4` — with `1V8 = KC1 · 3V3 = XC3`.** Rewritten 2026-08-07:
+      since the `U4` translator split the rails, **`J8.2` is what reaches `J2.6` panel `VDD`**;
+      `J4` only sets host-side `VCCA`. Mis-setting `J8` puts 3.3 V on a panel whose `VDD`
+      absolute max is 2.1 V. No ERC or DRC check catches this. Putting this legend on `J4`, as
+      this item said until 2026-08-07, would point the warning at the wrong header.
+      Also silkscreen **ONE SHUNT ONLY on both `J4` and `J8`** — two shunts on either shorts
+      `+3V3_BUFF` to `+1V8_BUFF` through `R53`+`R52`, two `0R0` parts with no current limit.
+      A single shunt per header is always safe. **`R54` does not help here and never did.**
 - [ ] ⚠ **Silkscreen `J7` `ONE SHUNT ONLY` too, and this one is worse.** Two shunts tie
       `VBUS_USB` directly to `VBUS_HOST` — USB-C source hard-wired to the host's 5 V rail.
       **`F1` hangs off the centre pin and is not in that path**, so it is completely unprotected.
       Label the ends `USB` / `HOST`.
-- [ ] **Bring-up procedure: set `J4` *before* fitting a panel. Set `J7` before applying power.**
-- [ ] **Layout `VDD_BUFF` as one node**, not two. `J2.6` and `U3`'s four `VCC` pins share it —
-      that identity is what removes both the overvoltage and the sequencing gap. **`J4.2` is the
-      star point** and connects to `VDD_BUFF` directly; do not add a second link. Keep `C29` bulk
-      and the four 100 n on the **load side** of `J4`.
+- [ ] **Bring-up procedure: set `J8` *before* fitting a panel** (and `J4` to match the host).
+      **Set `J7` before applying power.**
+- [x] ~~**Layout `VDD_BUFF` as one node**~~ — superseded 2026-08-07. With the dual-supply
+      `U4` the equivalent invariant is **`VDD_BUFF_B` as one node**: `J2.6` and `U4`'s two `VCCB`
+      pins share it, `J8.2` is the star point, no second link. `VDD_BUFF_A` is deliberately
+      separate — see `CLAUDE.md`.
 - [ ] **`J4` and `J7` MPNs** — 1×3 0.1" headers plus shunts. Not yet chosen. That makes four
       headers without part numbers: `J3`, `J5`, `J4`, `J7`.
-- [ ] **`PASSIVES.md` is out of date.** It lists `R52` as the only `0R0` — `R53` is now also
-      `0R0` (`RC0603JR-070RL`), and 1K5 (`RC0603FR-071K5L`) is a new value absent from the table.
+- [ ] **`PASSIVES.md` is out of date.** It lists `R52` as the only `0R0` — the board now has
+      four (`R1`, `R9`, `R52`, `R53`, all `0603WAF0000T5E`; an earlier revision of this item
+      said `R53` was `RC0603JR-070RL`, which matches neither the schematic nor the BOM), and
+      1K5 (`R54`, `0603WAF1501T5E`) is a new value absent from the table.
 - [x] ~~**⚠ `CLAUDE.md` correction pending.**~~ *(done 2026-08-04)* It stated
       `J4.2 → R54 0R0 → VDD_BUFF`. **As built, `J4.2` goes straight to `VDD_BUFF` with no series
       part**, and `R54` is **1K5** feeding **`D2`**, a ~2 mA `VBUS` power LED. Verified against

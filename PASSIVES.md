@@ -129,8 +129,8 @@ Second sources: KOA `RK73H1J`, Vishay `CRCW0603`, Panasonic `ERJ-3EK`.
 Tightening these buys nothing measurable, and precision parts narrow sourcing:
 
 - **`R31`–`R49` (33 Ω series terminators).** Source-series termination wants
-  `R + Z_out(driver) ≈ Z0(trace)`. The buffer's output impedance (`SN74AVC16244` as-built)
-  moves tens of percent
+  `R + Z_out(driver) ≈ Z0(trace)`. The buffer's output impedance (`SN74AVC16T245` as-built,
+  `U4`) moves tens of percent
   over process/voltage/temperature, and fab trace `Z0` lands within about ±10 %. Both swamp a
   1 % resistor by an order of magnitude; 0.1 % here would be theatre.
 - **`R15`–`R30` (150 Ω probe taps).** Feed a logic analyzer, not a measurement path.
@@ -246,7 +246,7 @@ catalogue description, not transliterated.
 
 | Refs | New MPN | LCSC | Was | Note |
 |---|---|---|---|---|
-| `C29` 1u 0603 (`VDD_BUFF`) | **`CL10B105KB8NQNC`** | C5199872 | 25 V X7R | 50 V X7R |
+| `C29` 1u 0603 (`VDD_BUFF_A`) `C36` 1u 0603 (`VDD_BUFF_B`) | **`CL10B105KB8NQNC`** | C5199872 | 25 V X7R | 50 V X7R |
 | `C32` 1u 0805 (`Q5` source) | **`CC0805KKX7R0BB105`** | C5370002 | 50 V X7R | 100 V X7R |
 | `C14` `C15` `C18` `C22` 4u7 0805 | **`HGC0805R7475K500NSLJ`** | C7472970 | 25 V X7R | 50 V X7R |
 | `D1` `D5` BAT54S | **`BAT54SLT1G`** | C19726 | `BAT54S-7-F` | onsemi, −55…+150 °C |
@@ -348,10 +348,13 @@ Recorded here so the option does not have to be researched again:
 - **`L2` is stock-limited.** `LQH44PN4R7MPRL` (C5752196) is the exact specified part and is
   already the best DCR at that value — 65 mΩ against 78–108 mΩ for everything else in 4 × 4 —
   but there are only **2,480** in stock. Order early.
-- **`U3` resolved 2026-08-05 to `SN74AVC16244DGGR` (C2675980).** Superseded — see below.
-  `SN74AUC16244DGGR` (C2862419) is at **zero** stock at
-  JLC; `SN74AVC16244DGGR` (C2675980) has 64 units at $5.65. Both are available at DigiKey.
-  This is a sourcing blocker for the whole board, independent of grade.
+- ⚠ **`U3` no longer exists — moot as of 2026-08-07.** The buffer was replaced by **`U4`
+  `SN74AVC16T245`**, a dual-supply level translator in the same TSSOP-48 (DGG) land. **`U4` has
+  no part number chosen and no stock check done** — that is now the open sourcing item, and it
+  replaces the one below. See `DECISIONS.md` 2026-08-07.
+  *(Historical: `U3` resolved 2026-08-05 to `SN74AVC16244DGGR` (C2675980).
+  `SN74AUC16244DGGR` (C2862419) was at zero stock at JLC; `SN74AVC16244DGGR` had 64 units at
+  $5.65. Both available at DigiKey. That was a sourcing blocker for the whole board.)*
 - **`TH1` stock is thin** — 3,345 of the ±0.5 % part. The ±1 % `NCP18XH103F03RB` (C13564) has
   397,784 if chasing it is not worth it.
 
@@ -362,5 +365,5 @@ Recorded here so the option does not have to be researched again:
 | Ref | Reason |
 |---|---|
 | `J1` | through-hole right-angle USB-C, hand-soldered — see `DECISIONS.md` 2026-08-05 |
-| `J4` `J6` `J7` | through-hole 0.1" headers, hand-soldered |
+| `J4` `J6` `J7` `J8` | through-hole 0.1" headers, hand-soldered |
 | `J5` | DNP |

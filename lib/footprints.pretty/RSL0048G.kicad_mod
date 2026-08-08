@@ -795,4 +795,15 @@
 		)
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/footprints.3dshapes/RSL0048B.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

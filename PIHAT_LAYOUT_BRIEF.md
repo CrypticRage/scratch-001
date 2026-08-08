@@ -85,7 +85,7 @@ numbering**:
 | 1, 17 | 3V3 | **Do not connect** (see §6) |
 | 2, 4 | 5V | **Do not connect** (see §6) |
 | 6, 9, 14, 20, 25, 30, 34, 39 | GND | **Connect all eight** |
-| 3, 5 | I2C SDA / SCL | host has 2.2 kΩ pulls fitted; reuse for the PMIC — ✅ **no collision**: TPS65186 = 0x48, ES8311 = 0x18/0x19 (checked 2026-07-28) |
+| 3, 5 | I2C SDA / SCL | host has 2.2 kΩ pulls fitted; reuse for the PMIC — ⚠ **re-check**: PMIC moved to **0x68** with the TPS651851 (2026-08-06). No ES8311 clash (0x18/0x19), but 0x68 is the stock DS3231/MPU-6050 address — see `TPS651851_REWORK.md` §5 |
 | 27, 28 | (Pi: ID EEPROM) | **Do not use** — these carry USB D± on the Waveshare board |
 | all others | free | assign for routing quality |
 
