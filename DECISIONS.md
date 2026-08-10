@@ -3682,3 +3682,90 @@ STATUS.md as interactive GUI work; the electrically urgent subset remains the DC
 path. The standing rule extends: **after any netclass change, run `patterns` *and*
 `widths`** — the first catches dead patterns, the second catches copper the new class will
 never re-widen on its own.
+
+## 2026-08-09 — `PMEG4010CEJ` adopted as the charge-pump diode alternate; symbol added
+
+The four charge-pump diodes (ex-`BAT54S` duals, now discrete) and optionally the two
+rectifiers can move from `PMEG4010CEH` (SOD-123F) to **`PMEG4010CEJ`** — same Nexperia MEGA
+die family, same 40 V / 1 A / 570 mV max V_F spec, in **SOD-323F (SC-90)**, one package size
+down. The 40 V rating matters beyond convenience: the original `BAT54S` was a 30 V part
+chosen for TI's stock 22 V VDDH, and the 25.22 V divider setting had thinned that margin.
+Datasheet: `datasheets/PMEG4010CEJ.pdf`.
+
+**Symbol `PMEG4010CEJ` added to `Inkwell IC`** (stock `Device:D_Schottky` geometry, pins
+K=1/A=2), specifically so `MPN` is library-defined and survives a symbol resync — unlike the
+per-instance `MPN` on the stock-symbol `PMEG4010CEH` instances, which "Remove fields if not
+in library symbol" would wipe (2026-07-31 incident).
+
+**Footprint: stock `Diode_SMD:D_SOD-323F`, deliberately not the datasheet pattern.** The
+Nexperia Fig. 6 reflow pattern is a minimum-density, resist-defined layout (~0.5–0.6 mm
+lands at ~1.6 mm centres); KiCad's stock pattern (0.5 mm pads at 2.2 mm centres) is
+toe-aligned to the worst-case 2.7 mm lead span and covers the lead foot across the package
+tolerance band — better for JLCPCB reflow and hand rework, at an occupied-area cost that
+does not bind here. Package outline verified against Fig. 5 (lead tips 2.3–2.7 mm span,
+feet 0.25–0.40 mm; cathode = pin 1 band).
+
+Mixing CEH and CEJ splits the six-diode BOM line in two; swap all six positions or none
+unless the pump area specifically runs out of room.
+
+## 2026-08-09 — `J5` probe header: 2×16 → Samtec `TSM-110-01-L-DH` 2×10 horizontal SMT
+
+The logic-analyzer tap (`J5`, DNP, 15 `PRB-*` signals) moves from the generic 2×16 0.1"
+vertical SMD header to **Samtec `TSM-110-01-L-DH`** — 2×10, 2.54 mm, horizontal
+(right-angle) SMT, 0.64 mm square posts.
+
+**What is fixed and what shrinks.** Saleae/DSLogic fly-wires terminate in DuPont-style
+sockets that only grip 0.64 mm posts on 2.54 mm centres with ≥ ~5.5 mm of post, so pitch
+cannot shrink. The area win comes from **dropping the ground-per-signal row**: the old
+odd = signal / even = GND convention is retired, both rows now carry signals —
+**15 signals + 5 distributed grounds in 2×10**. Five returns is an acceptable budget for
+probing a 40 MHz bus; 2×8 (one ground) was rejected as poor measurement practice.
+
+**Why Samtec over Würth `WR-PHD` (61002021121), which is cheaper:** durability.
+The Würth part is rated **25 mating cycles** — consumable on a header whose job is
+repeated probe connection. TSM is an Extended Life part (250+ cycles). Why `-DH` over
+`-DV`: probe-cable dressing and height; the vertical remains the fallback (plain
+`TSM-110-01-L-DV`/C6723201 is **delisted at JLC** — current picks are `-DV-P-TR`
+C22111531 $2.29 or `-DV-P` C7500894). THT escape hatch if SMD retention ever disappoints:
+`TSW-110-07-L-D`, ~$1 at DigiKey, stock KiCad footprint.
+
+**Sourcing:** JLC **C7128097**, 20 in stock at the 2026-08-09 catalog refresh, ~$5.37,
+Extended library; DigiKey had 39 (~$3.12). ⚠ Both pools are thin — order to inventory
+before the board order, or fall back to Samtec direct/samples.
+
+**Footprint `Inkwell:TSM-110-01-L-DH_2x10_P2.54mm_Horizontal_SMD` added** (no stock
+horizontal-SMD pin header exists). Land pattern per Samtec print
+`TSM-1XX-XX-X-DH` rev E (`datasheets/Samtec-TSM-DH-footprint.pdf`): 1.27 × 3.18 mm pads,
+2.54 mm pitch, **4.19 mm row-centre spacing**; verified parseable via
+`kicad-cli fp export svg`. **Pin 1 = the row nearer the body** (Samtec Table 1 "bottom
+row"; the print's "01" row). The Ø1.78 mm holes in the print belong to the `-A`/solder-lock
+options only — the plain `-DH` has none, so the footprint has no holes.
+⚠ **The body plus 5.84 mm of post overhangs past the pin-1 pad row** — the part is drawn
+for board-edge mounting (fab layer marks "board edge side"). `J5` must be re-placed at an
+edge with row 1 facing out; its current locked 2×16 anchor position does not transfer.
+
+**Still to do, manually in eeschema:** swap the symbol to `Conn_02x10_Odd_Even`, remap
+15 signals + 5 grounds across both rows, then update the `J5` silkscreen-label task in
+`STATUS.md` (channel map in `SIGNAL_CONDITIONING.md` changes shape). BOM after resync.
+Reference PDFs added under `datasheets/`: `Samtec-TSM-catalog.pdf`,
+`Samtec-TSM-DV-footprint.pdf`, `Samtec-TSM-DH-footprint.pdf`, `tsm-mkt1/2/3.pdf`,
+`Samtec-TSW-catalog.pdf`, `WE-61002021121.pdf`.
+
+## 2026-08-10 — `J5` amended to the `-A` variant: `TSM-110-01-L-DH-A`
+
+Supersedes the part choice above (footprint geometry otherwise unchanged). DigiKey stocks
+the alignment-pin variant **`TSM-110-01-L-DH-A` in volume** (thousands, user-checked
+2026-08-10), where the plain `-DH` pools were thin (39 DigiKey / 20 JLC). The `-A` also
+answers this entry's own retention concern: two **Ø1.57 mm alignment pins** (Samtec
+print sheet 3, Fig 2) stake the 25 mm SMD body against probe-bundle peel force.
+
+Footprint renamed to **`Inkwell:TSM-110-01-L-DH-A_2x10_P2.54mm_Horizontal_SMD`** (plain
+variant deleted before anything referenced it): adds **two Ø1.78 mm NPTH** at the print's
+option-hole positions — 1.27 mm inboard of the end pad columns (x = ±10.16 mm from centre),
+4.305 mm from the pin-1 row centreline into the body. NPTH, not PTH: the print's "PTH"
+note binds the *solder-lock* option only; alignment pins are mechanical, and NPTH needs no
+annular ring. Pin protrusion is 1.40–1.55 mm — under a 1.6 mm board, so the far side stays
+flush. Render re-verified via `kicad-cli fp export svg`.
+
+JLC does list the `-A` (**C19193160**, 10 pcs at the 2026-08-09 refresh) but at that depth
+DigiKey + hand-place is the realistic sourcing; J5 is DNP anyway.

@@ -344,7 +344,15 @@ Remaining before Phase 2 (routing):
 - [ ] **DRC in pcbnew** with courtyard checking on — confirm the derived zero-overlap result.
 - [ ] **Board ≡ schematic sync check** (path-UUID keyed) — nothing should have changed, verify anyway.
 - [ ] **Silkscreen**: `J4` `1V8 = KC1 · 3V3 = XC3` + ONE SHUNT ONLY; `J7` ONE SHUNT ONLY;
-      `J5` channel labels from `SIGNAL_CONDITIONING.md`.
+      `J5` channel labels from `SIGNAL_CONDITIONING.md` — ⚠ label map changes shape with the
+      2×10 swap below.
+- [ ] **`J5` swap to `TSM-110-01-L-DH-A` 2×10 horizontal SMT** (`DECISIONS.md`
+      2026-08-09 + 2026-08-10 amendment): manual eeschema rework (`Conn_02x10_Odd_Even`,
+      15 signals + 5 GND across both rows), then re-place — footprint
+      `Inkwell:TSM-110-01-L-DH-A_2x10_P2.54mm_Horizontal_SMD` is ready (incl. 2× Ø1.78
+      NPTH for the alignment pins), but the part overhangs the board edge (row 1 faces
+      out) so the locked 2×16 anchor position does not transfer. Sourcing: DigiKey has
+      the `-A` in volume; JLC C19193160 is 10 pcs deep — DNP + hand-place is the plan.
 - [ ] **Routing plan is written**: bus on B.Cu (J6 pads → down → vias at U3), VEE/VNEG cross on
       In2, In1 solid GND, In2 GND pour where it isn't carrying VEE/taps. EPAD = **VN, not GND** —
       check after every pour.

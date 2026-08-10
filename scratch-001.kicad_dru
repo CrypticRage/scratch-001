@@ -115,6 +115,55 @@
   (severity warning)
   (constraint track_angle (min 44)))
 
+
+# Track width. A netclass 'track_width' is only the DEFAULT WIDTH FOR NEWLY DRAWN TRACK - it is
+# not a constraint, and DRC does not check it. Nothing re-widens copper that was already routed
+# when a net changed class, so every netclass fix silently leaves the old thin segments behind.
+# That is how the 2026-08-03 /PMIC/VN fix corrected clearance but left 15 of its 18 segments at
+# 0.2 mm, and how the 2026-08-07 promotion of the _DIS and _COM nets to HV inherited 60 mm of
+# 0.2 mm copper the instant the netclass patterns started matching. These rules are the only
+# thing that makes DRC look. (tools/board_query.py widths sees it without DRC.)
+#
+# ⚠ hasNetclass(), NOT NetClass ==. Every net carries Default in its netclass list as a
+# fallback, so "A.NetClass == 'Default'" is TRUE FOR EVERY COPPER OBJECT ON THE BOARD,
+# including HV. Scoping a relaxation that way would silently disable the rule everywhere.
+# hasNetclass('HV') asks the question actually intended.
+#
+# min 0.3 mm is what all three non-Default netclasses declare. The 0.5 mm VBUS supply area
+# (VBUS_USB / VBUS_IN / VBUS_HOST) is not separately enforced - it exceeds the minimum, and a
+# per-net 0.5 mm floor would have to be maintained by hand against the netclass.
+#
+# opt 0.3 mm is not decoration: the interactive router uses the opt value as its default width
+# for nets matching the rule, so re-routing these nets picks 0.3 mm without setting it manually.
+(rule "track width: non-Default netclasses"
+  (severity warning)
+  (condition "A.hasNetclass('HV') || A.hasNetclass('Power') || A.hasNetclass('VCOM')")
+  (constraint track_width (min 0.3mm) (opt 0.3mm)))
+
+# ⚠ REFDES-SCOPED, like the PMIC and buffer clearance rules above. Re-annotating any of these
+# four parts turns its exemption off silently - verified 2026-08-07 by scoping to a
+# non-existent 'U99', which produced exactly the unexempted count (131) with no warning.
+#
+# Necking is MANDATORY, not sloppiness: U1's 48 signal pads are 0.20 x 0.55 mm, so a 0.3 mm
+# track physically cannot enter one. U2/U5 (DRV0006A) are 0.30 x 0.45 mm and J2 is a 0.5 mm
+# pitch FPC land. Inside those courtyards the floor drops to the 0.2 mm the pad allows.
+#
+# ⚠ COURTYARD, NOT THE 'u1_escape' RULE AREA. u1_escape is still sized for the old 7x7 RGZ
+# package (17.55 x 11.94 mm against a 6.5 mm courtyard - see the U1 Escape note above), so
+# exempting by it would hide 27 track_width violations that are nowhere near a pad: 73 reported
+# against 100 for the courtyard. Use the courtyard until that area is resized.
+#
+# opt stays 0.2 mm here so the router defaults to the width the escape can actually take.
+(rule "track width: pad-forced necks"
+  (severity warning)
+  (condition "A.intersectsCourtyard('U1') || A.intersectsCourtyard('J2') || A.intersectsCourtyard('U2') || A.intersectsCourtyard('U5')")
+  (constraint track_width (min 0.2mm) (opt 0.2mm)))
+
+# severity warning, deliberately, exactly as for track_angle: 134 segments are standing
+# violations as of 2026-08-07 and the pre-commit hook gates on --severity-error, so shipping
+# this as an error would block every commit until the board is re-routed. Escalate to error
+# once 'board_query.py widths' reports no run-length outside the courtyards.
+
 # ⚠ MUST STAY LAST IN THIS FILE. KiCad applies the LAST matching rule, so this block is
 # overridden by anything defined below it — placing it above 'U1 Escape' left the four corner
 # pairs still failing at 0.15 mm (observed 2026-08-06 before the move).

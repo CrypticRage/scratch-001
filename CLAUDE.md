@@ -63,10 +63,12 @@ KiCad GUI — *not* by generating s-expr. Do not hand-place or wire components b
   `patterns` (netclass patterns matching no net — **exit 1**), `widths` (**exit 1**), `nets`,
   `pads`, `refs`, `bom`.
   ⚠ **A netclass `track_width` is a drawing default, not a constraint.** Nothing re-widens
-  copper already routed when a net changes class, and **DRC will not tell you** — only an
-  explicit `(constraint track_width …)` in the `.kicad_dru` would, and there is none. So every
-  netclass fix leaves the old thin segments behind, silently. `board_query.py widths` is the
-  only thing that looks; run it after any netclass change.
+  copper already routed when a net changes class, so every netclass fix leaves the old thin
+  segments behind, silently. Bare DRC will not tell you — it took the two
+  `(constraint track_width …)` rules added to `scratch-001.kicad_dru` on 2026-08-07 to make it
+  look at all. Run `board_query.py widths` after any netclass change; it sees this without DRC,
+  and unlike DRC it reports **length**, which is what distinguishes a 0.3 mm neck stub from an
+  18 mm unwidened rail.
   It splits thin copper into **neck** and **run**, because thin is not automatically wrong:
   `U1`'s 48 signal pads are **0.2 × 0.55 mm**, so a 0.3 mm HV track *cannot* enter one and
   **must** neck down. Only *run* — thin copper not reaching a too-narrow pad within the
@@ -223,10 +225,12 @@ pulsed 40 MHz buffer rail). Do not delete them, and do not add a second link bet
 
 - Project-local libraries under `lib/`, registered in `sym-lib-table` and referenced
   portably via `${KIPRJMOD}`:
-  - `lib/inkwell_ic.kicad_sym` — lib nickname **`Inkwell IC`**; 9 symbols:
+  - `lib/inkwell_ic.kicad_sym` — lib nickname **`Inkwell IC`**; 10 symbols:
     `TPS65186RGZR` (superseded), **`TPS651851RSLR`** (the as-built PMIC from 2026-08-06,
     48-VQFN `RSL0048G`), `SN74AUC16244` + derived `SN74AVC16244` (both now unused — `U3` was
     removed 2026-08-07), **`SN74AVC16T245`** (the as-built translator, `U4`, TSSOP-48 DGG),
+    **`PMEG4010CEJ`** (added 2026-08-09 — SOD-323F alternate for the six `PMEG4010CEH`
+    diodes, stock `Diode_SMD:D_SOD-323F` footprint; see `DECISIONS.md` 2026-08-09),
     and the LDO family — `TPS7A2633DRVR` (the parent,
     fixed 3.3 V) plus three derived symbols that all `extends "TPS7A2633DRVR"`:
     `TPS7A2618DRVR` (1.8 V, added 2026-07-29), and **`TPS7A2533DRVR`** + **`LP5912-1.8DRVR`**
@@ -297,6 +301,15 @@ inherit a stale part number.
   ⚠ **Netclass patterns match the FULL hierarchical net name.** Bare `VB`/`VN` matched
   nothing for weeks, so `/PMIC/VN` at −16 V ran at Default 0.2 mm clearance with DRC
   silent. An unmatched pattern is not an error. See `DECISIONS.md` 2026-08-03.
+  ⚠ **Fixing the netclass does not fix the copper.** The 0.3 mm *track* half of every netclass
+  is a drawing default that DRC ignored until the two `track width:` rules were added to
+  `scratch-001.kicad_dru` on 2026-08-07 (`severity warning`, **134 standing violations**, so
+  the error-gated pre-commit hook is unaffected — escalate to error once re-routed).
+  Necking to 0.2 mm at `U1`/`U2`/`U5`/`J2` is **mandatory and exempted by courtyard**: `U1`'s
+  signal pads are 0.20 × 0.55 mm and cannot accept a 0.3 mm track.
+  ⚠ **Scope netclass conditions with `hasNetclass()`, never `A.NetClass == 'Default'`** —
+  every net carries `Default` as a fallback, so that test is true for *every* copper object on
+  the board, `HV` included. It would silently disable whatever it scopes.
 - ⚠ **At a 0.5 mm-pitch escape the binding constraint is track-to-track**, not track-to-pad:
   `width + clearance ≤ pitch`. That caps track width at 0.30 mm at 0.2 mm clearance. `U1`,
   `U4`, `J2` and `J1` each carry a DRU carve-out because their land patterns cannot meet
