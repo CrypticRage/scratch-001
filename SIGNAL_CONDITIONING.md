@@ -1,25 +1,36 @@
+> ⚠⚠ **RESYNCED 2026-08-10 — the current, verified maps are the three tables at the END of
+> this file** ("As-built 2026-08-10"). Everything before them is history and at least two
+> reworks out of date:
+> - **`U3` no longer exists.** The buffer is **`U4` `SN74AVC16T245`**, a *dual-supply
+>   translator* on a different pinout (A side pads 26–47, B side pads 2–23, pairing
+>   `A(n) ↔ B(49−n)`). Every `U3` pin number below is wrong.
+> - **`J4` no longer exists** as the ECP5 input header — the bench cable path is gone, the
+>   host drives the A side through `J6`. `J4` is now the `VDD_BUFF_A` selector.
+> - **The `J5` pin map below is reversed** relative to the board.
+> - **The buffer rail is `VDD_BUFF_A` (host side) / `VDD_BUFF_B` (panel side)**, selectable
+>   1.8 V or 3.3 V independently — not a single `+1V8_BUFF`.
+>
 > ⚠ **2026-08-01: the U3 channel map below is SUPERSEDED.** J2 moved to the back of the
 > board (mounting), which mirrors its pad order; U3's channels were re-mapped as the exact
-> mirror. Current map is in the dated section at the end of this file. The tables below
-> describe the pre-mirror board and are kept for history.
+> mirror. The tables below describe the pre-mirror board and are kept for history.
 
 # Signal Conditioning — EPD Bus Test-Bench Front End (as-built)
 
 Summary of what conditions the EPD parallel bus on **each side of the line buffer**.
-Source of truth: `DECISIONS.md` (2026-07-01 front-end plan + **2026-07-05 as-built** +
+Source of truth: `HISTORY.md` (2026-07-01 front-end plan + **2026-07-05 as-built** +
 **2026-07-27 SPH/NWE role correction**). This file is a derived overview — if it disagrees
 with those, they win.
 
 Bus carries `XCL` (formerly `NWE` here), the source/pixel clock. On the **ED060KC1**
 (1072×1448 — the current target) that is **40 MHz nominal**, with `tcy` min 22.22 ns giving a
-**45 MHz ceiling** — datasheet mode-3 table, `DECISIONS.md` 2026-07-29. This **supersedes the
+**45 MHz ceiling** — datasheet mode-3 table, `HISTORY.md` 2026-07-29. This **supersedes the
 ~37 MHz** figure used earlier in this file, which was estimated from the 2× pixel count before
 the datasheet was in hand. On the ED060XC3 (758×1024, exactly half the pixels) it is
 ~18–19 MHz. `XSTL` (formerly `SPH`) is the *row start pulse* (2 edges per row), not a clock.
 No controlled-impedance stackup, so stub + termination discipline carries the signal integrity
 instead — and at 40 MHz that discipline is load-bearing rather than precautionary.
 
-> **Two open re-checks this file does not yet reflect** — see `KC1_REWORK.md`:
+> **Two open re-checks this file does not yet reflect** — see `PANEL_AND_PMIC.md` §5:
 > - The **33 Ω / 150 Ω network was sized at ~18–19 MHz** and needs re-checking at 40 MHz.
 > - The bus may stop being a **3.3 V** bus. Panel `VDD` is **1.8 V (2.1 max)**, so the buffer
 >   VCC is moving to a selectable 1.8 V / 3.3 V rail. At 1.8 V the AVC static drive falls
@@ -91,7 +102,7 @@ instead — and at 40 MHz that discipline is load-bearing rather than precaution
   full `tpd` spread is the only bound on channel-to-channel skew. AUC 0.7–1.8 ns (spread
   1.1 ns) against AVC 0.7–2.9 ns (2.2 ns), on a **3.0 ns** total budget at 40 MHz.
   ⚠ Both datasheets say `OE` *should* be pulled to VCC for defined power-up Hi-Z; ours are
-  tied to GND deliberately — see `DECISIONS.md` 2026-07-30.
+  tied to GND deliberately — see `HISTORY.md` 2026-07-30.
 - **Spare channel:** `4A4` (pin 26) is unused → tied to **GND**; leave `4Y4` open. XCL now
   occupies a U3 channel, so only one spare remains.
 
@@ -103,8 +114,8 @@ instead — and at 40 MHz that discipline is load-bearing rather than precaution
   gets the guaranteed part + shortest route.
 - The tap branches off **after** the 33 Ω, through a **150 Ω populatable isolation resistor**
   (×15) per line, onto **J5**. ⚠ **The 150 Ω value was sized against an ~18–19 MHz bus** —
-  re-check it at the ED060KC1's **40 MHz** before trusting the tap (`DECISIONS.md` 2026-07-29),
-  and again if the buffer rail drops to 1.8 V (`KC1_REWORK.md` §3b).
+  re-check it at the ED060KC1's **40 MHz** before trusting the tap (`HISTORY.md` 2026-07-29),
+  and again if the buffer rail drops to 1.8 V (`PANEL_AND_PMIC.md` §5).
 - **J5** is one shared, **ground-interleaved** header (`Conn_02x16`, mounted **right-angle at a
   board edge**) — every tapped `PRB-*` signal has an adjacent GND so the analyzers see clean
   edges and their input capacitance doesn't ring the live bus. (Blanket tap-integrity measure,
@@ -168,33 +179,22 @@ outputs (→ J2) · `PRB-*` = analyzer tap (→ J5).
 - Rails via power symbols; `PWR_FLAG` on any rail net with no power-output driver.
 
 ---
-*Derived from `DECISIONS.md` — 2026-07-01 (front-end plan) + 2026-07-05 (as-built
+*Derived from `HISTORY.md` — 2026-07-01 (front-end plan) + 2026-07-05 (as-built
 reconciliation) + 2026-07-27 (SPH/NWE role correction).*
 
 ---
 
-## Probe header J5 — as-built pin map (2026-07-30)
+## ~~Probe header J5 — as-built pin map (2026-07-30)~~ SUPERSEDED
 
-**Designator changed `J7` → `J5`** when the header was re-placed and rotated; references
-above are updated. Verified from geometry: **32/32 pins connected**, ground-interleaved.
+⚠ **This table is reversed relative to the board.** It had `PRB-CKV` on pin 1 and `PRB-XCL`
+on pin 29. The board has `PRB-SPV` on pin 1 and `PRB-XCL` on pin **31**, with pin 29 tied to
+`GND`. Use the "As-built 2026-08-10" section at the end of this file. Kept only so that
+silkscreen or firmware generated from it can be recognised as wrong.
 
-Signals on the **odd** row, GND on the **even** row — one return per signal:
-
-| J5 | signal | J5 | signal | J5 | signal |
-|---:|---|---:|---|---:|---|
-| 1 | `PRB-CKV` | 11 | `PRB-D1` | 21 | `PRB-D6` |
-| 3 | `PRB-XLE` | 13 | `PRB-D2` | 23 | `PRB-D7` |
-| 5 | `PRB-XOE` | 15 | `PRB-D3` | 25 | `PRB-MODE1` |
-| 7 | `PRB-XSTL` | 17 | `PRB-D4` | 27 | `PRB-SPV` |
-| 9 | `PRB-D0` | 19 | `PRB-D5` | 29 | `PRB-XCL` |
-
-Even pins **2–32 are all `GND`**, plus pin **31** (the spare signal position is grounded).
-
-⚠ **The signal order changed with the re-placement** — it is no longer the old J7 ordering.
-Silkscreen analyzer-channel labels must be generated from *this* table, not from memory.
-Note `PRB-XCL` (the 40 MHz clock, the one channel you always want) is at **pin 29**, the far
-end from pin 1 — worth considering before the silk is drawn, since analyzer probe sets are
-usually ordered from pin 1.
+The header also changed part twice in between: generic 2×16 vertical → Samtec
+`TSM-110-01-L-DH(-A)` 2×10 horizontal (`HISTORY.md` 2026-08-09/08-10) → and back to a
+**2×16 vertical, `TSM-116-01-L-DV-A`**, which is what is fitted. The 2×10 step retired the
+ground-per-signal row; the revert restored it.
 
 
 ---
@@ -220,7 +220,7 @@ Invariants preserved: byte in two contiguous sections, **XCL at the row end with
 guard beside it**, **XOE the single deliberate crossing** (1A4/Y6 vs J2's XLE|XSTL slot —
 crosses on the U3→R33 segment, inner layer). Input-side crossings from J6 increased; they are
 pre-termination, routed on B.Cu, and the host GPIO order is a firmware matter
-(`PIHAT_LAYOUT_BRIEF.md` §4).
+(`HOST_HEADER.md` §7).
 
 **33 Ω array (board, left→right, J2 pin order):**
 R55 R49 R32 R33 R34 R35 R36 R37 R38 R39 R40 R41 R42 R43 R31
@@ -236,3 +236,132 @@ given gap, since one resistor of the other row sits between any two of the same 
 **Centred on U3, not J2.** Bank centre board-x 40.000 = U3's pad centre. This supersedes the
 2026-07-31 arrangement, which centred the array on J2's pad field (board-x 36.92 … 55.42); the
 EPD side now fans right to reach J2. ⚠ `R47` does not exist — the fifteenth part is `R55`.
+
+---
+
+# As-built 2026-08-10 — the three tables that are current
+
+All three read back from `scratch-001.kicad_pcb` pad nets. Anything above this line is
+history. Signal chain, per line:
+
+```
+J6 (host)  --CONN-*-->  U4 A-side  ==>  U4 B-side  --BUFF-*-->  33R0  --EPD-*-->  J2 (panel)
+                                                                   |
+                                                                 150R0
+                                                                   |
+                                                                --PRB-*-->  J5 (analyzer tap, DNP)
+```
+
+`U4` is **`SN74AVC16T245`**, a dual-supply translator: A side referenced to `VDD_BUFF_A`
+(host), B side to `VDD_BUFF_B` (panel), both `DIR` high and both `~{OE}` grounded, so it runs
+**A→B, host→panel, always enabled**. See `CLAUDE.md` for the rail selectors `J4`/`J8`.
+
+## 1. `U4` channel map — A pin ↔ B pin
+
+The pairing is arithmetic: **B = 49 − A**, with no exceptions. Fifteen signals plus one
+unused channel.
+
+| signal | A pin (`CONN-*`) | B pin (`BUFF-*`) | 33R0 | 150R0 | J5 |
+|---|---:|---:|---|---|---:|
+| `SPV`   | 47 | 2  | `R55` | `R15` | 1 |
+| `CKV`   | 46 | 3  | `R49` | `R16` | 3 |
+| `MODE1` | 44 | 5  | `R32` | `R17` | 5 |
+| `XOE`   | 43 | 6  | `R33` | `R18` | 7 |
+| `D7`    | 41 | 8  | `R34` | `R19` | 9 |
+| `D6`    | 40 | 9  | `R35` | `R20` | 11 |
+| `D5`    | 38 | 11 | `R36` | `R21` | 13 |
+| `D4`    | 37 | 12 | `R37` | `R22` | 15 |
+| `D3`    | 36 | 13 | `R38` | `R23` | 17 |
+| `D2`    | 35 | 14 | `R39` | `R24` | 19 |
+| `D1`    | 33 | 16 | `R40` | `R25` | 21 |
+| `D0`    | 32 | 17 | `R41` | `R26` | 23 |
+| `XSTL`  | 30 | 19 | `R42` | `R27` | 25 |
+| `XLE`   | 29 | 20 | `R43` | `R30` | 27 |
+| **`XCL`** | **26** | **23** | `R31` | `R29` | **31** |
+| *(unused)* | 27 = `GND` | 22 = open | — | — | — |
+
+⚠ **Channel `2A7`/`2B7` is the unused one.** `2A7` (pad 27) is **grounded** as an unused
+input; `2B7` (pad 22) is left **open** as an unused output. That grounded input is the source
+of the project's one accepted ERC `pin_to_pin` warning, carried as an exclusion in
+`.kicad_pro` — the symbol must type it `bidirectional` for a '245, so ERC sees a
+bidirectional pin sharing `GND` with a `PWR_FLAG`.
+
+⚠ **There is no `R44`–`R48` in this chain.** The fifteen 33R0 parts are `R31`–`R43` plus
+`R49` and `R55`; the fifteen 150R0 parts are `R15`–`R27` plus `R29` and `R30`. `R28` is a
+100K0 on the PMIC sheet and `R44`/`R45` are 100K0 there too — not bus parts.
+
+Power/ground pins, for decoupling placement: `VDD_BUFF_A` on pads **1, 24, 31, 42**;
+`VDD_BUFF_B` on pads **7, 18**; `GND` on pads 4, 10, 15, 21, 25, 27, 28, 34, 39, 45, 48.
+Pads 1 and 24 are the two `DIR` pins tied high; pads 25 and 48 include the two `~{OE}` tied
+low. (Decoupling: `C26`/`C27` + `C29` on the A rail, `C23`/`C25` + `C36` on the B rail.)
+
+## 2. Probe header `J5` — as-built pin map
+
+**Samtec `TSM-116-01-L-DV-A`**, 2×16, 2.54 mm, vertical SMD with two Ø1.73 mm alignment
+posts. **DNP.** Footprint `Inkwell:TSM-116-01-L-DV-A_2x16_P2.54mm_Vertical_SMD`.
+
+Signals on the **odd** row, **all sixteen even pads `GND`** — one return per signal:
+
+| J5 | signal | J5 | signal | J5 | signal |
+|---:|---|---:|---|---:|---|
+| 1 | `PRB-SPV`   | 13 | `PRB-D5` | 25 | `PRB-XSTL` |
+| 3 | `PRB-CKV`   | 15 | `PRB-D4` | 27 | `PRB-XLE` |
+| 5 | `PRB-MODE1` | 17 | `PRB-D3` | 29 | **`GND`** |
+| 7 | `PRB-XOE`   | 19 | `PRB-D2` | 31 | **`PRB-XCL`** |
+| 9 | `PRB-D7`    | 21 | `PRB-D1` | | |
+| 11 | `PRB-D6`   | 23 | `PRB-D0` | | |
+
+Even pins **2–32 are all `GND`**, and pin **29** — a signal-row position — is grounded too.
+15 signals + 17 grounds = 32.
+
+⚠ **This is the reverse of the 2026-07-30 order.** Silkscreen analyzer-channel labels must be
+generated from *this* table. `PRB-XCL` (the 40 MHz clock — the channel you always want) is at
+**pin 31**, the far end from pin 1, which is worth weighing before the silk is drawn since
+analyzer probe sets are usually ordered from pin 1.
+
+⚠ **Pins 29 and 30 both being `GND`** is why `review.txt` asks for a custom-shaped connection
+between them that follows the alignment-hole outline.
+
+## 3. Bank ordering on the board
+
+**33R0 array**, left→right as placed: the bank sits in `U4` **B-pin order** (which is the
+reverse of the A-pin order), so:
+
+`R55 R49 R32 R33 R34 R35 R36 R37 R38 R39 R40 R41 R42 R43 R31`
+= `SPV CKV MODE1 XOE D7 D6 D5 D4 D3 D2 D1 D0 XSTL XLE XCL`
+
+**150R0 array** is one row at y = 124.50, one resistor per `J5` column on its 2.54 mm pitch,
+each directly above the pad it feeds — so it is in `J5` odd-pin order, which is the same
+sequence: `R15 R16 R17 R18 R19 R20 R21 R22 R23 R24 R25 R26 R27 R30 R29`.
+
+Every `PRB` drop is a straight 3.21 mm vertical with 1.59 mm clear either side. See
+`STATUS.md` 2026-08-10 for the geometry and the open 33R0 re-pitch (1.0 → ~1.2 mm) needed to
+clear the 0.2 mm track-to-foreign-courtyard rule.
+
+## 4. Layout priorities
+
+*(Absorbed from the retired `PIHAT_LAYOUT_BRIEF.md` §8, 2026-08-10. These are
+the electrical priorities — the load-bearing ones, in order.)*
+
+1. **`XCL` is the clock.** The fastest line (**40 MHz nominal at the ED060KC1, 45 MHz
+   ceiling**) and the reference the data byte is captured against. Guaranteed 33 Ω, shortest
+   route, cleanest reference.
+   ⚠ *This corrects the original belief that `SPH`/`XSTL` was the clock — `XSTL` is a
+   once-per-row envelope. See `HISTORY.md` 2026-07-27.*
+   ⚠ As-built, `XCL` sits on `J6` Pi 32 with **no same-row `GND` return**, which the
+   2026-07-28 pinout had deliberately provided. Lost in the routing-pass re-pinout; see
+   `HOST_HEADER.md` §2.
+2. **`D0–D7` length-matched to `XCL`**, < ~3 cm, over solid uninterrupted ground.
+3. **`J5` probe tap at a board edge**, signal row outward; keep the 33 Ω / 150 Ω network and
+   the interleaved GND stitching tight behind it. Silk the analyzer channels from §2 of this
+   file — DSLogic = 16 channels, Saleae = `XCL` + 7.
+4. **Decoupling tight to each IC's VCC pins.** `U2` COUT (`C21`/`C20`) at the OUT pin;
+   `C26`/`C27` + `C29` on `VDD_BUFF_A` and `C23`/`C25` + `C36` on `VDD_BUFF_B` at `U4`.
+5. **`HV` netclass** — `VDDH`, `VEE`, `VPOS`, `VNEG`, `/PMIC/VB`, `/PMIC/VN` plus the
+   charge-pump nodes. Clearance and creepage; keep the PMIC switching nodes and both
+   inductors away from the data bus and the FPC.
+   ⚠ **Four charge-pump nets are currently missed by the netclass patterns** and running at
+   Default 0.2 mm — `Net-(D4-A)`, `Net-(D6-A)`, `Net-(D7-A)`, `Net-(D9-A)`. Run
+   `python3 tools/board_query.py patterns`; a dead pattern is silent in KiCad.
+6. **Ground**: continuous reference under the whole bus path from buffer outputs → FPC, with
+   stitching near the header and the tap.

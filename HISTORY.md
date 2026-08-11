@@ -1,4 +1,4 @@
-# DECISIONS — scratch-001
+# HISTORY — scratch-001
 
 Append-only design log for traceability. **Don't rewrite history** — to reverse a past
 decision, add a new dated entry that references and supersedes it. Newest entries at the
@@ -8,6 +8,137 @@ bottom. Volatile, still-open working state (open questions, pending change list)
 Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the rationale.
 
 ---
+
+
+<!-- BEGIN GENERATED: index -- tools/gen_history_index.py, do not hand-edit -->
+
+**83 entries.** Newest last — this log is append-only. Regenerate this index with `python3 tools/gen_history_index.py --write` after appending.
+
+
+**2026-07-01**
+- [Backfilled baseline](#2026-07-01-backfilled-baseline)
+- [Symbol library reorganization](#2026-07-01-symbol-library-reorganization)
+- [Footprints & fp-lib-table](#2026-07-01-footprints-fp-lib-table)
+- [EPD bus test-bench front end (FPGA drive + logic-analyzer tap)](#2026-07-01-epd-bus-test-bench-front-end-fpga-drive-logic-analyzer-tap)
+
+**2026-07-04**
+- [VBUS inrush soft-start (USB-C ≤10 µF compliance)](#2026-07-04-vbus-inrush-soft-start-usb-c-10-f-compliance)
+
+**2026-07-05**
+- [Schematic complete: review closed + as-built reconciliation](#2026-07-05-schematic-complete-review-closed-as-built-reconciliation)
+
+**2026-07-27**
+- [SPH/NWE role correction (supersedes the 2026-07-01 clock characterization)](#2026-07-27-sphnwe-role-correction-supersedes-the-2026-07-01-clock-characterization)
+
+**2026-07-28**
+- [HAT rev: host socket J8 defined (Pi-HAT header template)](#2026-07-28-hat-rev-host-socket-j8-defined-pi-hat-header-template)
+
+**2026-07-29**
+- [Project renamed `halo-one` → `scratch-001`](#2026-07-29-project-renamed-halo-one-scratch-001)
+- [Front light deferred: no driver on scratch-001](#2026-07-29-front-light-deferred-no-driver-on-scratch-001)
+- [ED060KC1 datasheet obtained; "drop-in" claim retired](#2026-07-29-ed060kc1-datasheet-obtained-drop-in-claim-retired)
+- [KC1 rename applied; repaired two nets split by a partial rename](#2026-07-29-kc1-rename-applied-repaired-two-nets-split-by-a-partial-rename)
+- [USB-C symbol swapped to `PowerOnly_24P`; four floating power contacts fixed](#2026-07-29-usb-c-symbol-swapped-to-poweronly24p-four-floating-power-contacts-fixed)
+- [`VGG` dialled in: `R3` `47K5` → `41K2`](#2026-07-29-vgg-dialled-in-r3-47k5-41k2)
+- [1.8 V LDO: `TPS7A2618` (fixed) supersedes `TPS7A2601` (adjustable)](#2026-07-29-18-v-ldo-tps7a2618-fixed-supersedes-tps7a2601-adjustable)
+- [`TPS7A2618DRVR` added to `Inkwell IC` as a derived symbol](#2026-07-29-tps7a2618drvr-added-to-inkwell-ic-as-a-derived-symbol)
+
+**2026-07-30**
+- [HAT rev wired; host mechanicals resolved; schematic layout-ready](#2026-07-30-hat-rev-wired-host-mechanicals-resolved-schematic-layout-ready)
+- [Tooling: two review findings were artifacts, not defects](#2026-07-30-tooling-two-review-findings-were-artifacts-not-defects)
+- [XCL buffer removed; U3 → SN74AUC16244; AVC1G125 was not a real part](#2026-07-30-xcl-buffer-removed-u3-sn74auc16244-avc1g125-was-not-a-real-part)
+- [Buffer consolidation complete: U3 channel map, guard channel, XOE crossing](#2026-07-30-buffer-consolidation-complete-u3-channel-map-guard-channel-xoe-crossing)
+- [1V8 link stays 0 Ω (bead recommendation reversed); VBUS fuse specified](#2026-07-30-1v8-link-stays-0-bead-recommendation-reversed-vbus-fuse-specified)
+- [VBUS fuse part selected: Littelfuse `1206L150TH`](#2026-07-30-vbus-fuse-part-selected-littelfuse-1206l150th)
+- [J6 host header: vertical THT pins, hand-soldered](#2026-07-30-j6-host-header-vertical-tht-pins-hand-soldered)
+- [Phase 0 (board setup) closed](#2026-07-30-phase-0-board-setup-closed)
+- [Mounting holes moved into the schematic; pre-Phase-1 review](#2026-07-30-mounting-holes-moved-into-the-schematic-pre-phase-1-review)
+
+**2026-07-31**
+- [Selectable EPD logic rail (`J4`); the 1.8 V hard-commit is superseded](#2026-07-31-selectable-epd-logic-rail-j4-the-18-v-hard-commit-is-superseded)
+- [`VDD_BUFF`: the `3V3` position sits behind a 10 Ω switch](#2026-07-31-vddbuff-the-3v3-position-sits-behind-a-10-switch)
+- [Findings: powering from the host header vs USB-C (exploration, not adopted)](#2026-07-31-findings-powering-from-the-host-header-vs-usb-c-exploration-not-adopted)
+- [Implemented: `J4` EPD logic selector + `J7` input-source selector (as-built)](#2026-07-31-implemented-j4-epd-logic-selector-j7-input-source-selector-as-built)
+- [Board outline adopts the HAT+ envelope (Fig 3), without the cut-outs](#2026-07-31-board-outline-adopts-the-hat-envelope-fig-3-without-the-cut-outs)
+- [Board moved to a round page origin](#2026-07-31-board-moved-to-a-round-page-origin)
+
+**2026-08-01**
+- [Full placement pass complete: 108/108 on board, zero courtyard overlaps](#2026-08-01-full-placement-pass-complete-108108-on-board-zero-courtyard-overlaps)
+- [J3 deleted; top band redistributed across the full width](#2026-08-01-j3-deleted-top-band-redistributed-across-the-full-width)
+- [DRC carve-out for package-pitch pads; Phase 2 routing plan](#2026-08-01-drc-carve-out-for-package-pitch-pads-phase-2-routing-plan)
+- [J2 to the back of the board; U3 channel map mirrored](#2026-08-01-j2-to-the-back-of-the-board-u3-channel-map-mirrored)
+- [Pad angles in `.kicad_pcb` are absolute; 44 footprints had counter-rotated pads](#2026-08-01-pad-angles-in-kicadpcb-are-absolute-44-footprints-had-counter-rotated-pads)
+
+**2026-08-02**
+- [Board re-anchored to (120, 130); everything unlocked on a 0.1 mm grid](#2026-08-02-board-re-anchored-to-120-130-everything-unlocked-on-a-01-mm-grid)
+
+**2026-08-03**
+- [Netclass patterns never matched two HV rails; HV clearance cut to 0.3 mm](#2026-08-03-netclass-patterns-never-matched-two-hv-rails-hv-clearance-cut-to-03-mm)
+- [Board reaches DRC-clean; silkscreen strategy and three accepted exclusions](#2026-08-03-board-reaches-drc-clean-silkscreen-strategy-and-three-accepted-exclusions)
+
+**2026-08-04**
+- [Fab release: part numbers, BOM resync, thermal-via tenting, layout gate](#2026-08-04-fab-release-part-numbers-bom-resync-thermal-via-tenting-layout-gate)
+
+**2026-08-05**
+- [`track-runt`: reroute leftovers are found by length, not by proximity](#2026-08-05-track-runt-reroute-leftovers-are-found-by-length-not-by-proximity)
+- [`track_angle` loses its `max`; a full-severity DRC view for the CLI](#2026-08-05-trackangle-loses-its-max-a-full-severity-drc-view-for-the-cli)
+- [`vdd_buff_island` corner; a real concurrency guard](#2026-08-05-vddbuffisland-corner-a-real-concurrency-guard)
+- [BOM grade revision; `J1` stays through-hole and is hand-soldered](#2026-08-05-bom-grade-revision-j1-stays-through-hole-and-is-hand-soldered)
+- [`L1` resolved from TI's recommended-components table; switch-node rule encoded](#2026-08-05-cont-l1-resolved-from-tis-recommended-components-table-switch-node-rule-encoded) *(cont.)*
+- [LDO family changed: `U2` → TPS7A2533, `U5` → LP5912-1.8](#2026-08-05-ldo-family-changed-u2-tps7a2533-u5-lp5912-18)
+- [`L1` land check closed: `NRS4018T2R2MDGJ` fits](#2026-08-05-cont-l1-land-check-closed-nrs4018t2r2mdgj-fits) *(cont.)*
+- [`U3` settled on `SN74AVC16244DGGR`; 88 schematic MPN fields resynced](#2026-08-05-cont-u3-settled-on-sn74avc16244dggr-88-schematic-mpn-fields-resynced) *(cont.)*
+- [PG-to-GND tie on `U2`/`U5`: tried, reverted](#2026-08-05-cont-pg-to-gnd-tie-on-u2u5-tried-reverted) *(cont.)*
+
+**2026-08-06**
+- [Hand-soldered parts excluded in the generator, not in the output](#2026-08-06-hand-soldered-parts-excluded-in-the-generator-not-in-the-output)
+- [`10K0` switched to `RC0603FR-0710KL` (C98220)](#2026-08-06-10k0-switched-to-rc0603fr-0710kl-c98220)
+- [BOM consistency is now a release gate; `make-fab.sh` split up](#2026-08-06-bom-consistency-is-now-a-release-gate-make-fabsh-split-up)
+
+**2026-08-07**
+- [`U3` buffer → `U4` `SN74AVC16T245`; `VDD_BUFF` splits; second selector `J8`](#2026-08-07-u3-buffer-u4-sn74avc16t245-vddbuff-splits-second-selector-j8)
+- [`U3` `SN74AVC16244` → `U4` `SN74AVC16T245`; `VDD_BUFF` splits in two](#2026-08-07-u3-sn74avc16244-u4-sn74avc16t245-vddbuff-splits-in-two)
+- [sub-micron track runts: tried twice, reverted twice](#2026-08-07-sub-micron-track-runts-tried-twice-reverted-twice)
+- [Full review: netclass coverage lost by both reworks; board↔BOM becomes a gate](#2026-08-07-full-review-netclass-coverage-lost-by-both-reworks-boardbom-becomes-a-gate)
+- [the netclass fix applied; what the stricter rules then found](#2026-08-07-cont-the-netclass-fix-applied-what-the-stricter-rules-then-found) *(cont.)*
+
+**2026-08-09**
+- [`PMEG4010CEJ` adopted as the charge-pump diode alternate; symbol added](#2026-08-09-pmeg4010cej-adopted-as-the-charge-pump-diode-alternate-symbol-added)
+- [`J5` probe header: 2×16 → Samtec `TSM-110-01-L-DH` 2×10 horizontal SMT](#2026-08-09-j5-probe-header-216-samtec-tsm-110-01-l-dh-210-horizontal-smt)
+
+**2026-08-10**
+- [`J5` amended to the `-A` variant: `TSM-110-01-L-DH-A`](#2026-08-10-j5-amended-to-the--a-variant-tsm-110-01-l-dh-a)
+- [`VDD_BUFF_B` leaves the `BUFF` corridor and descends right of the bank](#2026-08-10-vddbuffb-leaves-the-buff-corridor-and-descends-right-of-the-bank)
+- [via geometry: 0.2 mm drill for signals, 0.3 mm for power rails](#2026-08-10-via-geometry-02-mm-drill-for-signals-03-mm-for-power-rails)
+- [I/O traces to 0.2 mm; why the 33R right-end fan-out is blocked by J2, not the bank](#2026-08-10-io-traces-to-02-mm-why-the-33r-right-end-fan-out-is-blocked-by-j2-not-the-bank)
+- [`EPD-XLE`'s via onto its main run; why sliding `J2` could not do it](#2026-08-10-epd-xles-via-onto-its-main-run-why-sliding-j2-could-not-do-it)
+- [the `u1_escape` / `j2_escape` rule areas had been deleted, silently](#2026-08-10-the-u1escape-j2escape-rule-areas-had-been-deleted-silently)
+- [Doc resync against the as-built board; `J6`'s undocumented re-pinout; three host GPIO conflicts](#2026-08-10-doc-resync-against-the-as-built-board-j6s-undocumented-re-pinout-three-host-gpio-conflicts)
+- [U1 PMIC review: spacing first, then widths](#2026-08-10-u1-pmic-review-spacing-first-then-widths)
+
+**2026-08-11**
+- [`u1_escape` redrawn to the courtyard + 1.0 mm](#2026-08-11-u1escape-redrawn-to-the-courtyard-10-mm)
+- [VBUS width splits at the load switch; vias sized to their track](#2026-08-11-vbus-width-splits-at-the-load-switch-vias-sized-to-their-track)
+
+**2026-08-10**
+- [doc consolidation: 13 files → 9, and the J6 table stops being hand-maintained](#2026-08-10-cont-doc-consolidation-13-files-9-and-the-j6-table-stops-being-hand-maintained) *(cont.)*
+- [`PASSIVES.md` deleted; the BOM CSV is the single source of truth](#2026-08-10-cont-passivesmd-deleted-the-bom-csv-is-the-single-source-of-truth) *(cont.)*
+
+**2026-08-11**
+- [width sweep, the `VBUS` split at `C31`, via geometry re-applied, and the dead `HV` patterns closed](#2026-08-11-width-sweep-the-vbus-split-at-c31-via-geometry-re-applied-and-the-dead-hv-patterns-closed)
+- [`track width: U1 escape ring`, and why the standing objection to it had expired](#2026-08-11-track-width-u1-escape-ring-and-why-the-standing-objection-to-it-had-expired)
+- [`J5`'s pin-1 chamfer off pad 1; the board reaches 0 errors / 0 warnings](#2026-08-11-j5s-pin-1-chamfer-off-pad-1-the-board-reaches-0-errors-0-warnings)
+- [Two layout choices rescued from `STATUS.md` before its session log was deleted](#2026-08-11-two-layout-choices-rescued-from-statusmd-before-its-session-log-was-deleted)
+- [Docs split by lifetime, and the volatile half is now generated](#2026-08-11-docs-split-by-lifetime-and-the-volatile-half-is-now-generated)
+- [`DECISIONS.md` renamed to `HISTORY.md`](#2026-08-11-cont-decisionsmd-renamed-to-historymd) *(cont.)*
+- [`datasheets/` holds only what is on the board; everything else is `ref/`](#2026-08-11-cont-datasheets-holds-only-what-is-on-the-board-everything-else-is-ref) *(cont.)*
+- [BOM ↔ board drift closed: one stale row caused all four findings](#2026-08-11-bom-board-drift-closed-one-stale-row-caused-all-four-findings)
+- [sub-micron residue swept: `snap.py` → `rmzero.py`, layout findings 84 → 53](#2026-08-11-sub-micron-residue-swept-snappy-rmzeropy-layout-findings-84-53)
+- [via-grid and mid-diagonal-via checks switched off in `check_layout.py`](#2026-08-11-via-grid-and-mid-diagonal-via-checks-switched-off-in-checklayoutpy)
+- [Nine missing datasheets fetched; five remain, and one of those matters](#2026-08-11-cont-nine-missing-datasheets-fetched-five-remain-and-one-of-those-matters) *(cont.)*
+- [BOM drift closed; the diode rows now match the board](#2026-08-11-cont-bom-drift-closed-the-diode-rows-now-match-the-board) *(cont.)*
+
+<!-- END GENERATED: index -->
 
 ## 2026-07-01 — Backfilled baseline
 
@@ -198,7 +329,7 @@ Reference designators (suggested): buffer U4, headers J2 (FPGA in, `Conn_02x20`)
 (2 units: A = buffer, B = power block) was authored into `Inkwell IC` (no stock AVC symbol
 exists) on the stock footprint
 `Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm` (DGG). Pinout verified against
-`datasheets/sn74avc16244.pdf` (logic diagram + terminal table).
+`ref/sn74avc16244.pdf` (logic diagram + terminal table).
 **Why:** A buffered, source-terminated, iso-tapped bus is the standard way to share a
 moderate-speed CMOS bus between a driver, a load, and probes without the taps ringing it.
 This expands the coupon's scope from pure power validation to a driver test bench — an
@@ -356,7 +487,7 @@ recorded here.
   9/14/20/25; PMIC control is banished to Pi 33–38, away from the bus.
 
 **Two questions closed while specifying this:**
-- **No I2C address collision.** TPS65186 = **0x48** (7-bit, per `datasheets/tps65186.pdf`);
+- **No I2C address collision.** TPS65186 = **0x48** (7-bit, per `ref/tps65186.pdf`);
   the only other device on the host's GPIO7/8 bus is the **ES8311** codec at **0x18/0x19**.
   Reusing the host bus for the PMIC is safe. *(Supersedes the "verify first" caveat in
   `PIHAT_LAYOUT_BRIEF.md` §5.)*
@@ -456,7 +587,7 @@ commitment — no rev is promised here.
 
 ## 2026-07-29 — ED060KC1 datasheet obtained; "drop-in" claim retired
 
-`datasheets/epd/ED060KC1-V2.pdf` (E Ink P-511-695 V:2, Aug 2014) replaces the `vroland/epdiy`
+`ref/epd/ED060KC1-V2.pdf` (E Ink P-511-695 V:2, Aug 2014) replaces the `vroland/epdiy`
 inference that the KC1 "should work as ED060XC3." The panel is **mechanically** pin-compatible
 on the same 34-pin 0.5 mm FPC, but **it is not electrically a drop-in.** Four rework items and
 one newly-found defect follow. Full analysis and per-step work orders: `KC1_REWORK.md`.
@@ -584,7 +715,7 @@ islands. Fixed (local labels merge within a sheet, global/hierarchical across sh
 first pass's "163 nets before and after, topology identical" check was run with the
 un-merged solver and was therefore blind to exactly the split this entry describes; with
 merging the count is **144 → 142**, the two rejoined nets. Earlier pin-membership findings in
-`DECISIONS.md` 2026-07-29 are unaffected — name-merging only ever *adds* connections, so
+`HISTORY.md` 2026-07-29 are unaffected — name-merging only ever *adds* connections, so
 nothing previously reported as connected was wrong.
 
 **Still open before ERC is meaningful:** `KC1_REWORK.md` items 2 (Border → `VCOM`), 4 (`R3`
@@ -898,8 +1029,8 @@ an earlier run.**
 ## 2026-07-30 — XCL buffer removed; U3 → SN74AUC16244; AVC1G125 was not a real part
 
 Three linked changes, driven by an external review that turned out to be right for the wrong
-reason. Basis: `datasheets/sn74auc16244.pdf`, `datasheets/sn74avc16244.pdf`,
-`datasheets/sn74lvc1g125.pdf`, `datasheets/sn74auc1g125.pdf`, and a TI parametric export
+reason. Basis: `ref/sn74auc16244.pdf`, `ref/sn74avc16244.pdf`,
+`ref/sn74lvc1g125.pdf`, `ref/sn74auc1g125.pdf`, and a TI parametric export
 (non-inverting buffers, 16/18 channel, Vmin 0.8/1.65) taken 2026-07-30.
 
 **1. `SN74AVC1G125` does not appear to be a real TI part.** U4 was specified as
@@ -909,7 +1040,7 @@ AUC single/dual-gate parts and no AVC single-gate part; TI's own parametric expo
 category returns no AVC `1G` device. **AVC is TI's low-voltage *bus* family; AUC is the
 low-voltage *gate* family** — a single-gate AVC appears not to exist.
 
-This was never verified when the symbol was built, and it propagated into `DECISIONS.md`,
+This was never verified when the symbol was built, and it propagated into `HISTORY.md`,
 `HOST_HEADER.md` and `SIGNAL_CONDITIONING.md` as established fact. **Lesson: a part number
 that exists only in our own library, with a hand-built datasheet URL, is a claim — not a
 fact.** Verify against the vendor's parametric search before it reaches a BOM.
@@ -1003,7 +1134,7 @@ updated Value/MPN/Datasheet/Description; pins untouched. The dead `SN74AVC1G125`
 ## 2026-07-30 — Buffer consolidation complete: U3 channel map, guard channel, XOE crossing
 
 Closes the buffer rework begun earlier today. Schematic verifies clean, ERC passes, BOM and
-schematic are in sync. Basis: `datasheets/sn74auc16244.pdf` and `datasheets/epd/ED060KC1-V2.pdf`.
+schematic are in sync. Basis: `ref/sn74auc16244.pdf` and `ref/epd/ED060KC1-V2.pdf`.
 
 **As-built channel map:**
 
@@ -2457,7 +2588,7 @@ same centreline test used here, but with **no length limit**. On this board it r
 segments, not 13: 1.8 mm inside `L1.1`, 1.77 mm ×2 and 1.06 mm inside `U1.49`, and 35 others
 above the runt threshold. All are electrically safe in isolation, since pad copper subsumes
 them — but three of them sit inside the **`U1` EPAD**, which is on **`VN`, not `GND`**
-(`DECISIONS.md` 2026-07-2x, line ~1353), and this project has a documented history of EPAD/`VN`
+(`HISTORY.md` 2026-07-2x, line ~1353), and this project has a documented history of EPAD/`VN`
 connectivity regressions that **ERC and DRC both stay green through**. A global checkbox is the
 wrong instrument there. Delete selectively, or leave them — they cost nothing.
 
@@ -2574,7 +2705,7 @@ regression.
 **10 → 2**. Every via-against-GND-zone `clearance` and `hole_clearance` at *"actual 0.0000 mm"*
 was a stale fill. **Read "actual 0.0000 mm" against a zone as stale-fill until proven otherwise.**
 
-The fill was **not** saved from the CLI deliberately: `DECISIONS.md` requires confirming after
+The fill was **not** saved from the CLI deliberately: `HISTORY.md` requires confirming after
 every zone fill that U1's EPAD and PBKG still net to `VN` and no GND pour touches the 16 thermal
 vias — a failure that **ERC and DRC both stay green through**, so a CLI refill would be an
 unverifiable change. Refill in the GUI and run that check.
@@ -3064,7 +3195,7 @@ does not "fix" it.
   recommended maximum, with no datasheet guarantee on levels or timing. The AUC is the better
   and cheaper part **if this build is committed to the 1.8 V KC1**; choosing it retires `J4`'s
   `3V3` leg, which `CLAUDE.md` currently presents as equally supported. Note also that
-  `DECISIONS.md` 2026-07-05 says `SN74AVC16244` while the BOM and symbol library say
+  `HISTORY.md` 2026-07-05 says `SN74AVC16244` while the BOM and symbol library say
   `SN74AUC16244` — that inconsistency predates this entry and needs resolving either way.
 
 ---
@@ -3251,11 +3382,11 @@ originally captured against.
 **Chosen AVC, which covers both `J4` positions.** That keeps `CLAUDE.md`'s description of the
 selectable rail honest: both legs are supported, as documented, rather than one of them
 quietly becoming unusable. It also resolves the long-standing inconsistency where
-`DECISIONS.md` 2026-07-05 said `SN74AVC16244` while the BOM and symbol library said `AUC` —
+`HISTORY.md` 2026-07-05 said `SN74AVC16244` while the BOM and symbol library said `AUC` —
 in favour of the older entry.
 
-**Pinout verified, not assumed**, against `datasheets/sn74auc16244.pdf` and
-`datasheets/sn74avc16244.pdf`: both DGG packages are
+**Pinout verified, not assumed**, against `ref/sn74auc16244.pdf` and
+`ref/sn74avc16244.pdf`: both DGG packages are
 `1OE,1Y1,1Y2,GND,1Y3,1Y4,VCC,2Y1…4OE` / `3OE,4A4,4A3,GND…2OE` — **identical across all 48
 pins**. A true drop-in; no layout or wiring change.
 
@@ -3735,7 +3866,7 @@ before the board order, or fall back to Samtec direct/samples.
 
 **Footprint `Inkwell:TSM-110-01-L-DH_2x10_P2.54mm_Horizontal_SMD` added** (no stock
 horizontal-SMD pin header exists). Land pattern per Samtec print
-`TSM-1XX-XX-X-DH` rev E (`datasheets/Samtec-TSM-DH-footprint.pdf`): 1.27 × 3.18 mm pads,
+`TSM-1XX-XX-X-DH` rev E (the Samtec `TSM-1XX-XX-X-DH` land-pattern print (rev E)): 1.27 × 3.18 mm pads,
 2.54 mm pitch, **4.19 mm row-centre spacing**; verified parseable via
 `kicad-cli fp export svg`. **Pin 1 = the row nearer the body** (Samtec Table 1 "bottom
 row"; the print's "01" row). The Ø1.78 mm holes in the print belong to the `-A`/solder-lock
@@ -3769,3 +3900,1121 @@ flush. Render re-verified via `kicad-cli fp export svg`.
 
 JLC does list the `-A` (**C19193160**, 10 pcs at the 2026-08-09 refresh) but at that depth
 DigiKey + hand-place is the realistic sourcing; J5 is DNP anyway.
+
+## 2026-08-10 — `VDD_BUFF_B` leaves the `BUFF` corridor and descends right of the bank
+
+`VDD_BUFF_B` reached `J2` pad 6 by leaving `U4` pad 18 downwards, threading between
+`BUFF-D0` and `BUFF-XSTL`, and changing layer on a **0.8 mm via at (170.25, 104.51)** inside
+a 1.0 mm lane. That via was the board's standing `shorting_items` against `BUFF-D0`, plus two
+clearance errors either side of it.
+
+**Widening the bank cannot fix it.** A 0.8 mm via between two 0.2 mm tracks needs 1.4 mm of
+interleaved pitch (0.4 + 0.1 + 0.2 each side); the bank cannot reach 1.4 without running the
+right-hand column into `J2`'s courtyard edge. Dropping to a 0.6 mm via only needs 1.2 mm, but
+at the 1.25 mm pitch that fits, the margin is **0.025 mm** — inside the coordinate noise this
+board already generates (`grid-noise`, 1061 endpoints), so it would not stay DRC-clean.
+
+**The layer change is what is actually constrained, not the via size.** `VEE` runs on B.Cu
+straight across at **y = 102.81** (x 152.89 → 174.15, then out to x = 176.25 and down), so
+anything heading to `J2` must stay on F.Cu until it is below that line, and `J2`'s right-hand
+pads (`VNEG`/`VEE`/`GND` at 174.25 / 173.75 / 173.25) block any B.Cu approach to pad 6 from
+the right. That confines the via to the band the bank occupies.
+
+**Adopted: go around the right on F.Cu.** The rail already reaches x = 173.55 at `C23`;
+extend it east to **x = 175.00** and descend there. F.Cu in that lane is empty — 2.25 mm
+clear of the rightmost `BUFF` column (172.75) and clear of `VEE`, which is on B.Cu. Via to
+B.Cu at **(175.00, 105.20)**, comfortably below `VEE`'s crossing and 1.089 mm off its
+diagonal, then down x = 175.00 to y = 111.66 (1.25 mm clear of `VEE`'s x = 176.25 descent)
+and 45° onto the kept approach at (173.55, 113.11). Run widened to the Power netclass
+0.3 mm; the last 1.09 mm into pad 6 stays 0.2 mm, necking at the 0.5 mm-pitch FPC land.
+
+`VDD_BUFF_B` now reports **zero** DRC findings of any kind. Board 106 → 102 errors.
+
+⚠ This lane belongs to `VDD_BUFF_B` now. The 33R bank re-spacing must keep its rightmost
+column at or left of **x ≈ 173.50**, or it will close the lane back up.
+
+## 2026-08-10 — via geometry: 0.2 mm drill for signals, 0.3 mm for power rails
+
+Was 0.6/0.3 for signals and 0.8/0.4 for power. Now **0.5 / 0.2** for signals and
+**0.6 / 0.3** for power. Both keep a 0.15 mm annular ring, so `min_via_annular_width`
+(0.13) and `min_via_diameter` (0.5) are untouched; the only rule that had to move is
+**`min_through_hole_diameter` 0.3 → 0.2**. `HV` was already 0.6/0.3 and did not change.
+31 vias shrank to the signal geometry, 10 came down from 0.8/0.4, 60 were already right.
+DRC 98 → 94 errors purely from the extra clearance.
+
+⚠ **`GND` gained its own netclass**, because it resolved to `Default` and would otherwise
+have taken 0.2 mm drills across the whole return path. It is a power rail — the highest
+current net on the board — so it gets the power geometry. The class is `Default` in every
+other respect (track 0.2, clearance 0.2), so no `track_width` warnings appear and no
+existing routing changes class. Doing it as a netclass rather than hand-sizing those 60
+vias is deliberate: a hand-sized via silently reverts the next time someone routes ground,
+which is the failure mode of `HISTORY.md` 2026-08-03.
+
+⚠ **This board now has 0.2 mm drills, and `CLAUDE.md`'s "drills 0.3/0.4/1.0/2.7 (none under
+0.3)" no longer holds.** Confirm JLCPCB's price break for holes below 0.3 mm before ordering
+— it is a capability they have, not necessarily one at the base tier.
+
+**Where this does not help: the `J2` pad-32 GND tail.** It ends on a via at
+(157.850, 118.763) that clears `R19`'s `PRB-D7` pad by **0.205 mm against a 0.2 mm rule** —
+5 µm of margin. Moving it "off R19's corner" was tried and is not possible: the pocket is
+walled by `J2`'s left mounting pad (no net, x 156.45…157.05) and closed from below by
+`VCOM`'s B.Cu diagonal (`y + x = 277.928`), which a B.Cu tail cannot cross. A 0.6 mm via
+does not fit with real margin; the best reachable point gives ~0.01 mm. Options, none taken
+yet: shrink that one via to the 0.5 mm signal geometry (+0.05 mm, but a per-object exception
+that will revert), extend the `j2_escape` rule area to cover it — the carve-out already
+exists for exactly this class of problem — or re-route `VCOM`'s escape off pad 31.
+
+## 2026-08-10 — I/O traces to 0.2 mm; why the 33R right-end fan-out is blocked by J2, not the bank
+
+**Rule of thumb adopted: 0.2 mm I/O, 0.3 mm power.** 125 I/O segments were drawn at 0.3 —
+mostly the EPD runs through `J2`'s escape, the tightest copper on the board. Narrowing them
+took DRC **94 → 84 errors** on its own, clearing five `J3`-side clearances, the
+`EPD-D3`/`EPD-D2` pair, both `EPD-MODE1`/`EPD-CKV` pairs and `EPD-D6` against a GND via.
+Power nets were left alone: their 0.2 mm segments are the standing thin-copper debt, which is
+a widening job, not this one.
+
+**Via centring is met on the right side.** All 17 remaining `track_not_centered_on_via`
+findings sit at x ≤ 151.4, i.e. in the PMIC region. `EPD-XLE`'s via at (172.10, 111.50) is
+the terminus of both its F.Cu 45° branch and its B.Cu run, so it is centred by construction.
+
+**The fan-out was attempted (R43 → 172.20, R31 → 173.60) and reverted — it cost 10 errors.**
+The blocker is not the 33R bank; it is `J2`'s right-end escape.
+
+Five nets land on `J2` pads 12/11/10/8/6 (`XSTL`, `XOE`, `XLE`, `XCL`, `VDD_BUFF_B`) as
+parallel 45° B.Cu diagonals. Write each as `C = y_elbow + x_pad`; perpendicular spacing
+between two of them is `|ΔC| / √2`, and the order must increase outward, `C_XSTL < C_XOE <
+C_XLE < C_XCL < C_VDD`. At `J2`'s **0.5 mm pad pitch** adjacent nets give
+**0.5 / √2 = 0.354 mm**, against the **0.35 mm** the `j2_escape` carve-out allows
+(0.1 + 0.1 + 0.15). **The nest is already at its minimum by construction — there is no slack
+to absorb a net that moves.**
+
+Pushing `R31` right by 0.85 raises `C_XCL` past `C_VDD`, so `EPD-XCL` lands on top of
+`VDD_BUFF_B`'s approach to pad 6 (`tracks_crossing` + `shorting_items`), and `VDD_BUFF_B`
+cannot yield outward because pads 3/2/1 (`GND`/`VEE`/`VNEG` at 173.25/173.75/174.25) bound it.
+
+**So: not unsolvable, but it is not a nudge.** The fan-out requires re-nesting all five
+escapes as one coordinated re-route. Without touching `J2`, the most `XLE` can gain is
+x ∈ **[172.00, 172.05]** — bounded by `EPD-XOE`'s B.Cu at 171.45 on the left and `R43`'s pad
+against `EPD-XCL`'s trace on the right — which is ~0.22 mm of margin against today's 0.05.
+Worth taking only as part of the same re-route.
+
+⚠ **The via geometry change earlier today rests on a misreading** — "0.2 signal / 0.3 power"
+meant *trace* widths, not vias. The via change (0.5/0.2 signal, 0.6/0.3 power, and
+`min_through_hole_diameter` 0.3 → 0.2) was kept because it is independently good here: it
+cleared 4 errors and widened `EPD-XLE`'s window from 0.10 to 0.20 mm. **It is reversible in
+one step** and should be reverted if the 0.2 mm drill is unwelcome at JLCPCB's price tier.
+
+## 2026-08-10 — `EPD-XLE`'s via onto its main run; why sliding `J2` could not do it
+
+`EPD-XLE`'s via sat 0.35 mm off its own trace, tied on by a stub. The cause is a lane
+contest: `EPD-XOE` is the board's one deliberate crossing, so it runs east on B.Cu above the
+bank and drops **between** `XSTL`'s and `XLE`'s columns before doubling back west to `J2`
+pad 11. At the bank's 1.00 mm pitch there is no room for it — a 0.6 mm via needs 0.60 mm to a
+0.2 mm track, so `XOE`'s vertical must sit ≥ 0.60 right of `XSTL`'s via **and** ≤ 0.60 left of
+`XLE`'s. That wants 1.20 mm of pitch against 1.00: **short by exactly 0.20 mm**, which is the
+offshoot's whole reason for existing.
+
+**Sliding `J2` cannot fix it, for two independent reasons.** Both vias sit on the 33R bank,
+which does not travel with the connector; and under any slide each escape diagonal keeps its
+`y + x` constant (the elbow rises by Δ as the pad moves left by Δ), so the nest's internal
+spacing is unchanged. The lane is set on the bank side, not the connector side.
+
+**Fanning the two columns apart is what fixes it:**
+
+| | was | now |
+|---|---|---|
+| `R42` (`XSTL`) | 170.75 | **170.55** |
+| `R43` (`XLE`) | 171.75 | **171.95** |
+| `EPD-XOE` vertical | 171.45 | **171.25** |
+| `EPD-XLE` via | (172.10) offshoot | **(171.95, 111.50), on-run** |
+
+Gaps go 1.00 → 1.40, so `XOE` clears both vias by 0.70 against the 0.60 needed. All three
+escape diagonals keep their constants (283.75 / 284.457 / 285.164), so the nest into `J2` is
+untouched, and **no via right of x = 155 is off-centre any more**.
+
+⚠ **A 0603 pad rotated 90° is 0.95 mm wide in x, not 0.8** — the half-extent is 0.475, so a
+neighbouring 0.2 mm track needs **0.775 mm from the pad centre**. A first attempt at
+170.50 / 172.00 missed this by 0.025 mm and produced four clearance errors against `R41`,
+`R31` and their traces. That is what pins `R42` at 170.55 (off `EPD-D0` at 169.75) and `R43`
+at 171.95 (off `EPD-XCL` at 172.75) — the columns cannot fan further without moving those.
+
+**Via geometry reverted** to sizes that follow the netclass with drills off the floor:
+Default/HV **0.6 / 0.3**, Power/VCOM **0.8 / 0.4**, `min_through_hole_diameter` back to 0.3.
+The 0.2 mm drills are gone and `CLAUDE.md`'s "none under 0.3" holds again. 44 vias restored;
+the `GND` netclass added earlier was dropped with them, since GND's 0.2 mm track takes the
+0.6/0.3 size under the size-follows-trace-width rule anyway.
+
+## 2026-08-10 — the `u1_escape` / `j2_escape` rule areas had been deleted, silently
+
+**DRC 57 → 38 errors from restoring two zones.** Nothing was re-routed.
+
+`scratch-001.kicad_dru` scopes four rules with `insideArea('u1_escape')` and
+`insideArea('j2_escape')` — the fine-pitch carve-outs that let `U1`'s 0.40 mm-pitch escape and
+`J2`'s 0.50 mm-pitch escape exist at all. **Neither area was in the board.** They are present
+at `HEAD~1`, absent at `HEAD`, so they were deleted during the third re-layout and the
+2026-08-10 checkpoint commit captured the deletion.
+
+⚠ **A rule whose area is missing matches nothing and reports nothing.** Same silent-failure
+class as the netclass patterns in `HISTORY.md` 2026-08-03 and the refdes-scoped rules that
+died with the `U3` → `U4` re-annotation: KiCad does not warn that `insideArea('x')` names an
+area that does not exist. It just quietly applies full netclass clearance and the escape fans
+light up with errors that look like routing faults.
+
+Polygons restored verbatim from `HEAD~1`:
+- `u1_escape` — (129.066673, 96.5) (138.177613, 96.5) (138.330862, 107.326311) (129.086237, 107.473418)
+- `j2_escape` — (156.5, 115.2) (175.8, 115.2) (175.8, 118.6) (156.5, 118.6)
+
+Both are keepout zones with everything *allowed* on `F.Cu`+`B.Cu` — they carry no copper and
+exist only to be named by the DRU.
+
+**Worth a gate.** `board_query.py patterns` already catches dead netclass patterns; nothing
+catches a dead `insideArea()`. Comparing the set of names in the `.kicad_dru` against the zone
+names in the board is a two-line check and would have caught this at the commit that made it.
+
+One consequence to know: the restored `J2 escape fan` (0.15 mm) is **stricter** than the
+refdes-scoped `fine-pitch escape at J2` (0.13 mm) and sits later in the file, so it wins.
+`EPD-XLE` cleared J2 pad 9 by 0.1403 — fine under 0.13, failing under 0.15 — and needed a
+0.02 mm nudge. Expect a couple of those rather than a pure win.
+
+⚠ Also fixed here: a GND stitching via at (148.4251, 108.700) sat 0.2 mm off the joint its two
+tracks share. Re-centring it needed the joint's **exact literal, 148.625057** — writing
+`148.6251` left a **40 nm** mismatch that still reported as off-centre. That is the same
+57 nm signature `STATUS.md` records; sub-micron coordinates must be copied, not rounded.
+
+---
+
+## 2026-08-10 — Doc resync against the as-built board; `J6`'s undocumented re-pinout; three host GPIO conflicts
+
+Triggered by a review in the sibling repo which raised two items against `scratch-001`'s
+docs. Both were valid. Chasing them found a third, larger problem underneath.
+
+### 1. `J6` was re-pinned nine days ago and no document said so
+
+`HOST_HEADER.md` §2 and `J6_WIRING.md` described the **2026-07-28 plan**. The board has
+carried a different assignment since **commit `5bb9a28`** ("Fix pad rotations, repair DRC
+rules, and begin routing", 2026-08-01/02) — the signals were reshuffled for routing during
+the first layout pass. Fifteen of the twenty-two signals moved. `CONN-XCL` went **Pi 13 →
+Pi 32**; `~{PMIC-INT}` went **Pi 7 → Pi 10**; `CONN-SPV` took Pi 7. The `GND` and power
+positions are unchanged, which is why nothing looked obviously wrong.
+
+Nothing caught it because **nothing could**: ERC, DRC and board↔schematic parity are all
+clean either way — the docs are the only artefact that encodes intent, and they are not
+checked by anything. Bisected by replaying `board_query.py pads J6` over each commit.
+
+**Both files are now generated from board pad nets and carry a resync banner.** Totals
+verified 40/40: 15 `CONN-*` + 7 `PMIC-*` + 8 `GND` + 2 `VBUS_HOST` + 8 `NC`.
+
+⚠ Two side-effects of the reshuffle are recorded rather than fixed:
+- **`XCL` lost its adjacent-row `GND` return**, which was the entire reason for the original
+  ordering. Pi 32's row-mate is `CONN-D1`; nearest returns are Pi 30 / Pi 34.
+- **PMIC control is no longer "at the far end, away from the bus"** — `PMIC-WAKEUP` and
+  `~{PMIC-INT}` sit at Pi 8/10, inside the bus neighbourhood.
+
+### 2. The missing datasheet — recovered, and it settles the pin map
+
+`ref/ESP32-P4-WIFI6-DEV-KIT-datasheet.pdf` is cited by `HOST_HEADER.md` and
+`PIHAT_LAYOUT_BRIEF.md` as the basis for the whole `J6` wiring table and the HAT mechanical
+derivation, and **was never committed** — `git log --diff-filter=A` finds it in no commit.
+Re-downloaded from `files.waveshare.com/wiki/ESP32-P4-WIFI6-DEV-KIT/`, 3 pages, 4.2 MB,
+Altium output; page 1 is the schematic, page 2 the assembly drawing, matching both citations.
+
+**Re-verified the `Waveshare P6 → Pi` swap rule and the entire `Host GPIO` column against
+it** — not by reading the render (hard rule 1), but by extracting every word with its
+bounding box (`pdftotext -bbox`), isolating the `P6` symbol, and pairing pin designators to
+net labels geometrically. The label sits ~1.2 pt above its pin row; the pairing was validated
+against three anchors that were not fitted to it (GND set, 3V3 set, 5V set), all of which
+match a Raspberry Pi exactly.
+
+**Result: that column was never the stale part.** `Waveshare odd N → Pi N+1`, `even N →
+Pi N−1` holds, and every GPIO in the old table was right. Only the `scratch-001 net` column
+was wrong.
+
+### 3. Three `CONN-*` signals are on host GPIO wired to other chips
+
+The review flagged `CONN-SPV`/GPIO54 as a possible ESP32-C6 reset conflict. **Correct in
+substance, aimed at the stale table** — and on the as-built board it lands somewhere worse.
+
+Extracted from page 1: the only two P4-GPIO-to-C6 links on the board are 0 Ω resistors.
+
+| Pi | as-built net | GPIO | host connection | severity |
+|---:|---|---|---|---|
+| **32** | **`CONN-XCL`** | GPIO54 | 0R `R78` → **`C6_CHIP_PU`** | ⛔ the 40 MHz source clock drives the radio's enable/reset |
+| **15** | `CONN-D6` | GPIO6 | 0R `R77` → `C6_IO2` | ⛔ contends with the P4↔C6 link |
+| **35** | `CONN-XSTL` | GPIO53 | 0R `R73` → `PA_CTRL` | ⚠ removable — already the documented reclaim path |
+
+`CHIP_PU` is an analog enable with an RC, so this is not "WiFi and the panel are mutually
+exclusive" — a 40 MHz square wave on it parks the C6 in an indeterminate brown-out. Removing
+`R78` disables the radio permanently, so that is not an escape either.
+
+**Why the original reasoning missed it.** `HOST_HEADER.md` §3 and `PIHAT_LAYOUT_BRIEF.md` §4
+both asserted that GPIO assignment is "a layout convenience — both P4 and S31 route PARLIO
+through the GPIO matrix, so the firmware pin map follows the board." That is true of the
+**peripheral** and false of the **board**: the matrix can put a PARLIO signal on any GPIO, but
+it cannot undo a 0 Ω link from a header pin to another chip's reset pin. The premise was
+right about the SoC and silently over-applied to the system.
+
+**It closes.** Exactly two header pins have nothing on them but the SoC pin: **Pi 36
+(GPIO46)** and **Pi 38 (GPIO27)**. Moving `CONN-XCL` and `CONN-D6` onto them clears both C6
+conflicts with **no host modification**, leaving `CONN-XSTL` on GPIO53 where the `R73`
+removal was always the plan. Pi 32 and Pi 15 become NC.
+
+**Also identified while auditing the spares**, correcting two long-standing entries:
+- **Pi 40 / GPIO45** — recorded for weeks as "conflict not identified in the datasheet". It
+  gates the **microSD card's power switch** (`AO3401` P-FET, `R7` 10K). Not a spare.
+- **Pi 26 / GPIO32 and Pi 29 / GPIO33** are the host's **second I2C bus**, with 2.2 kΩ
+  pull-ups (`R50`/`R49`) and a Qwiic connector `J9`. `CONN-D2` currently sits on Pi 29 —
+  a static 3.3 V pull and a connector stub on a bus line. Lower severity, not blocking, but
+  Pi 26 is disqualified as a clean spare.
+- **Pi 8 / Pi 10** (GPIO37/38) are the ROM **UART0 console** pair. This is a *function*
+  default with **no extra part on the board** — a firmware console-reassignment cost, not a
+  copper conflict. Accepted.
+- The main I2C bus (GPIO7/8, Pi 3/5) is also exposed on Qwiic `J10`. Relevant to the open
+  **0x68 address** question — anything plugged into `J10` shares the address space.
+
+⚠ All of this is specific to the Waveshare ESP32-P4-WIFI6-DEV-KIT. A different host reopens
+it; the board-side net names do not change.
+
+**Rule adopted:** *verify each chosen host GPIO against the host schematic before committing
+copper.* "The GPIO matrix will sort it out" is a statement about the peripheral only.
+
+### 4. Four `HV` netclass patterns are dead — the third instance of this failure
+
+`board_query.py patterns` exits 1: **`Net-(D5-K)`, `Net-(D6-K)`, `Net-(D1-COM)`,
+`Net-(D5-COM)` match no net.** The charge-pump diode rework (`BAT54S` duals → discrete
+`PMEG4010CE*`) removed `D5` entirely and removed the `COM` mid-nodes with the dual packages.
+
+The nets that replaced them are sitting in `Default` at 0.2 mm clearance:
+
+| net | node | rail |
+|---|---|---|
+| `Net-(D4-A)` | `U1.34 VDDH_D` + `C5` | charge-pump drive, ~+25 V |
+| `Net-(D6-A)` | `U1.25 VN_SW` + `L2` | **the −16 V inverter switch node** |
+| `Net-(D7-A)` | `D9`/`D7` midpoint + `C9` | ~`VEE`, −20 V |
+| `Net-(D9-A)` | `U1.30 VEE_D` + `C10` | charge-pump drive, ~−20 V |
+
+`Net-(D1-A)` and `Net-(D3-A)` are correctly `HV` already. **Not fixed in this entry** — the
+board is open in KiCad and mid-rework, and re-classing does not re-widen copper that is
+already routed (2026-08-07). Tracked in `STATUS.md`.
+
+This is the **third** time an unmatched netclass pattern has silently dropped an elevated
+rail to Default: `/PMIC/VB`/`VN` behind bare `VB`/`VN` (2026-08-03), `VDD_BUFF` after the
+split (2026-08-07), and now the pump. The pattern is always the same — **a rename or
+renumber somewhere else orphans a pattern, and KiCad says nothing.** `board_query.py
+patterns` exists precisely for this and should be run after *any* re-annotation.
+
+### 5. BOM ↔ board drift, against a declared release gate
+
+`board_query.py bom scratch-001-BOM.csv`: **`D4`, `D7`, `D9` placed but not in the BOM;
+`D5` in the BOM but not placed.** Same root cause as §4. BOM consistency was made a release
+gate on 2026-08-06; the gate is currently failing.
+
+### 6. What was resynced
+
+| File | Change |
+|---|---|
+| `HOST_HEADER.md` | §2 regenerated from board pad nets; new §7 (GPIO conflicts); §1 designator table corrected; §4 (obsolete KiCad work order) replaced with status; §6 rewritten for host power; §8 for the 65 × 64.5 outline |
+| `J6_WIRING.md` | both tables regenerated; conflict markers added |
+| `PIHAT_LAYOUT_BRIEF.md` | de-future-tensed; §4 budget corrected with the conflict analysis; §6 host power; §7 HAT envelope retired; §9 BOM gate |
+| `CLAUDE.md` | new **designator map** section; `J1` corrected to `PowerOnly_24P`/GCT `USB4085`; diode set corrected; dead-pattern warning; `J5` footprint added to the lib list |
+| `SIGNAL_CONDITIONING.md` | new "As-built 2026-08-10" section — `U4` A↔B channel map (`B = 49 − A`), `J5` pin map, bank ordering; old `U3` and `J5` tables marked superseded |
+| `PASSIVES.md` | diode banner; `C2`/`C9` and `C5`/`C10` rail columns re-netted; `BAT54S` rows struck; "`D1`/`D5` stay at 30 V" marked reversed; `J3`/`J5` MPN item closed |
+| `TPS651851_REWORK.md` | net-name substitution table in the banner; charge-pump topology note corrected |
+| `KC1_REWORK.md` | §3b re-checked — conclusion survives the buffer swap, its reasoning does not; the 40 MHz / 1.8 V termination re-derivation is still open |
+| `ref/` | `ESP32-P4-WIFI6-DEV-KIT-datasheet.pdf` restored |
+
+**Not changed:** no `.kicad_sch`, no `.kicad_pcb`, no `.kicad_pro`, no BOM. Every finding
+above is documentation plus a worklist; the fixes are the user's call.
+
+### Lesson
+
+**The three findings share one shape: an artefact that nothing checks.** The `J6` pinout, the
+`ref/` PDF and the netclass patterns are all things ERC, DRC and the pre-commit hook are
+structurally blind to, and all three drifted. Two of the three now have a checker
+(`board_query.py patterns`, `board_query.py bom`) and those checkers were already written —
+they simply were not run. The `J6`-vs-doc gap has no checker at all; the closest thing is
+regenerating the table from pad nets, which is what the file now says it is.
+
+## 2026-08-10 — U1 PMIC review: spacing first, then widths
+
+⚠ **U1 is the PMIC** (`TPS651851`, 135.9/104.9). `U4` is the buffer (`SN74AVC16T245`,
+166.0/96.0). The escape area is `u1_escape`; the `fine-pitch escape at U4 (buffer)` rule is a
+different, refdes-scoped thing. All 47 errors at the start of this pass were around U1.
+
+**Order matters, and the requested order was inverted.** Widening to the guideline first
+(VBUS* 0.5, other power 0.3, I/O 0.2) took DRC 35 → 80. A back-off pass — return just the
+segments that now violate to their previous width, i.e. as wide as the guideline *and* the
+neighbours allow — converged at 49, so wholesale widening cost ~14 errors net. After the
+spacing relaxation below, the same exercise keeps **173 of 224** widenings for **+2**.
+
+- **"Pad width permitting" is a LOCAL rule.** A segment necks only if one of its own endpoints
+  lands on a pad narrower than the guideline. Taking each net's *minimum* pad instead collapses
+  the whole board to 0.2, because U1's signal pads are 0.20 × 0.55 — the first version of the
+  scan did exactly that and reported 131 false "too wide" segments.
+- **Spacing relaxation to a 0.1 mm courtyard minimum.** 26 PMIC pairs were under, three at
+  **0.000** (C12/C15, C16/R13, C2/R3). Iterative pairwise push, ICs/connectors/holes anchored;
+  **40 nudges, max 0.210 mm**, and **0 pairs remain under 0.1**. Error count did not move.
+  - **Footprints only — no copper touched.** Every nudge is ≤ 0.21 mm against 0.8–0.9 mm pads,
+    so each existing track endpoint stays well inside its pad: connectivity holds and every
+    45° stays exactly 45°. Moving the copper too would bend each stub a fraction of a degree
+    and light up `segment-off-45` for nothing.
+  - ⚠ **C6 had to be pinned.** The relaxation wanted to shove it 0.135 mm into `/PMIC/VB`'s
+    run, trading a courtyard gap for three clearance errors. Anchoring it and letting its
+    neighbours give way fixed the same pairs for free.
+  - Round nudges **away from zero**, not to nearest: rounding to nearest on a 0.005 grid left
+    two pairs 5 µm short of target.
+- **Refdes hidden** — all 109 on silkscreen, temporary. Warnings 299 → 93.
+
+**Net result of the pass: 47 → 49 errors, warnings 299 → 37, unconnected 0, and
+`board_query.py widths` from 171.7 mm across 15 nets down to 68.2 mm across 8.** Of the four
+errors the widening introduced, three need ≤ 0.016 mm.
+
+## 2026-08-11 — `u1_escape` redrawn to the courtyard + 1.0 mm
+
+The area had been deleted (deliberately, 2026-08-10) and the old polygon was wrong anyway:
+17.55 × 11.94 mm centred on (131.86, 102.36), sized for the 7×7 RGZ package U1 has not been
+since 2026-08-06, and sitting up-and-left of where the part actually is. The `.kicad_dru`
+comment at the `U1 Escape` rule had been asking for exactly this fix — "shrink it to roughly
+the courtyard plus 1 mm".
+
+`RSL0048G` courtyard is **6.590 mm square, x 132.605…139.195, y 101.605…108.195**, so the new
+area is **x 131.605…140.195, y 100.605…109.195** — uniform 1.0 mm margin, 8.59 mm square.
+
+Margin swept before choosing:
+
+| margin | errors |
+|---|---|
+| no area | 83 |
+| +0.5 | 57 |
+| +0.75 | 54 |
+| **+1.0** | **49** |
+| +1.25 | 47 |
+
++1.0 is the knee: +1.25 buys 2 more errors while relaxing 0.15 mm clearance across more board,
+which is the scoping objection the rule's own comment raises. **The area is what makes U1's
+0.4 mm-pitch escape legal** — without it those fan segments face full HV netclass clearance
+(0.85–0.95 mm at a 0.50 mm pitch) and cannot leave the package.
+
+⚠ **This is the second time a missing rule area has been mistaken for a routing fault.** The
+DRU still has no gate on `insideArea()` names resolving to real zones; `board_query.py
+patterns` covers netclass patterns only. Worth adding — it would have caught both.
+
+## 2026-08-11 — VBUS width splits at the load switch; vias sized to their track
+
+**Guideline change: 0.5 mm only on the connector-to-switch input path, 0.3 mm on the rail.**
+The chain is J1/J6/J7 → `VBUS_IN` → `F1` → `Net-(Q5-S)` → `Q5` → `VBUS`, so VBUS is generated
+at Q5's pad 3 and everything downstream is the rail. `VBUS_USB` / `VBUS_IN` / `VBUS_HOST` /
+`Net-(Q5-S)` keep 0.5; the 96.4 mm `VBUS` net drops to 0.3. **48 segments retargeted, DRC
+49 → 41** — narrowing can only relieve clearance, unlike the earlier widening pass.
+
+⚠ **`C31` is Q5's gate cap** (pad 1 `Net-(Q5-G)`, pad 2 `VBUS`), not a bulk cap on the input
+path — it hangs off the rail Q5 generates rather than sitting in series with it. The 1 µF at
+the connector that the inrush rule cares about is **`C32`**, on `Net-(Q5-S)`. Naming the split
+point "C31" is right about *where* (Q5's output) but the part is a gate cap, so if the intent
+was "the cap at the connector" the boundary is C32 and one segment moves.
+
+**Vias now match the widest track that meets them:** ≤ 0.3 mm track → **0.6 / 0.3** (the
+smallest the board's 0.3 mm `min_through_hole_diameter` allows), > 0.3 mm → **0.8 / 0.4**.
+21 vias resized — 13 downsized off 0.3 mm tracks, 8 upsized onto the 1.0 mm GND bus bar.
+Final inventory **100 × 0.6/0.3 and 8 × 0.8/0.4, with zero vias mismatched to their track**.
+Vias carrying no track (zone/pad connections only) were left alone rather than guessed at.
+
+---
+
+## 2026-08-10 (cont.) — doc consolidation: 13 files → 9, and the J6 table stops being hand-maintained
+
+Follow-on from the resync entry above. That entry found three drifted artefacts; this one
+removes the conditions that let two of them drift, and cuts the surface area that has to be
+kept true.
+
+### The principle
+
+**Every deletion here targets an artefact that nothing checks and that duplicated a source
+of truth.** Documentation drifts in proportion to how many places restate the same fact, and
+the resync found the cost is not hypothetical: `J6_WIRING.md` and `HOST_HEADER.md` §2 were
+two hand-maintained copies of one table, and *both* went stale, in the same way, for nine
+days.
+
+### 1. `HOST_HEADER.md` §2 is now generated — `tools/gen_j6_table.py`
+
+The table is emitted from `J6`'s board pad nets between HTML markers, and
+`--check` is wired into `tools/hooks/pre-commit`, so **a commit that changes the J6 pinout
+without regenerating the doc is blocked.** Verified both directions: corrupt one row → exit 1
+with the fix command; restore → exit 0.
+
+What is generated is only the two columns that drifted — `scratch-001 net` and `Place`.
+`Waveshare P6`, `Host GPIO` and the per-pin conflict notes are hand-verified constants living
+in the script, because they describe the *host*, which no local file can observe. One edit
+there updates the doc.
+
+This is the first check in the project that gates a **document** rather than a design file,
+and it exists because the J6 drift was structurally invisible: ERC, DRC and board↔schematic
+parity are all clean whichever pin a net lands on.
+
+### 2. Deleted outright
+
+- **`J6_WIRING.md`** — 100 % derivable from `HOST_HEADER.md` §2, and the file that went stale
+  twice. Its one unique column, `Place` (label / global / GND symbol / no-connect), is folded
+  into the generated table.
+- **`FRONTLIGHT.md`** — untouched since the initial commit, specified a subsystem deferred
+  off this board (`HISTORY.md` 2026-07-29), and its one live constraint was the 65 × 56 mm
+  envelope, which is now wrong. Front-light work restarts from the datasheets, not from a
+  year-old parked spec.
+
+### 3. Merged into `PANEL_AND_PMIC.md`
+
+**`KC1_REWORK.md` + `TPS651851_REWORK.md` + `PIHAT_LAYOUT_BRIEF.md`** — 1264 lines of
+completed rework whose work orders were all done. All three had reached the state where the
+superseded-banner outweighed the content; the resync entry above had just *added* to those
+banners, which is the smell that prompted this.
+
+The new file is a **reference sheet, not a design log**: panel levels and pin map, PMIC pin
+map and rail setpoints, the discharge-pin design, panel retargeting, and the open items.
+Roughly 300 lines against 1264. The narratives, package-comparison tables and audits
+(Figure 46 passive check, panel-retargeting sweep, `tps65185.pdf` §11.1 layout-rule check)
+are **not** copied forward — they are decisions, and decisions live here.
+`git log --follow <path>` recovers any original in full.
+
+Two sections went elsewhere because they are not panel or PMIC:
+- The **HAT mechanical derivation** (the three cross-checks that establish the host is Pi
+  Model B form factor) → `HOST_HEADER.md` §8, which owns the host.
+- The **layout priorities** → `SIGNAL_CONDITIONING.md` §4, which owns the bus.
+
+### 4. `STATUS.md` pruned 614 → 345 lines
+
+It is "volatile working state" and was carrying entries back to 2026-08-01, including nine
+references to a `J3` that no longer exists and a 123-line "where we are" section describing a
+layout superseded twice. Restructured to **live state → open work → session log**, with every
+open item deduplicated across the old entries and grouped by what unblocks what: 34 items,
+each stated once. Closed items dropped; `git log -p STATUS.md` has them.
+
+Checked rather than assumed before dropping anything: the `.bak` files (still there — kept as
+an open item), `VB`/`VN` label types (still local labels — kept), `fab/` CPL (no longer lists
+`U3` — dropped), board↔schematic sync (parity 0 — dropped), `J3` deletion (gone — dropped).
+
+### Result
+
+| | before | after |
+|---|---:|---:|
+| `.md` files at repo root | 13 | **9** |
+| hand-maintained copies of the J6 pinout | 2 | **0** |
+| `STATUS.md` | 614 lines | **345** |
+| doc-vs-board checks in the pre-commit hook | 0 | **1** |
+
+Remaining: `CLAUDE.md`, `HISTORY.md`, `STATUS.md`, `HOST_HEADER.md`, `PANEL_AND_PMIC.md`,
+`PASSIVES.md`, `SIGNAL_CONDITIONING.md`, plus the two `inkwell_*` briefs from the sibling
+project.
+
+⚠ **Dated entries above this one still cite the deleted files** — `KC1_REWORK.md`,
+`TPS651851_REWORK.md`, `PIHAT_LAYOUT_BRIEF.md`, `J6_WIRING.md`, `FRONTLIGHT.md`. That is
+correct: they were accurate when written, and this is an append-only log. Content is in
+`PANEL_AND_PMIC.md`, `HOST_HEADER.md` and `SIGNAL_CONDITIONING.md`, or in git.
+
+---
+
+## 2026-08-10 (cont.) — `PASSIVES.md` deleted; the BOM CSV is the single source of truth
+
+`CLAUDE.md` had named **both** `scratch-001-BOM.csv` and `PASSIVES.md` as the source of truth
+for part numbers. That is one too many, and the drift was already measurable.
+
+### It had gone wrong in the way two-sources-of-truth always goes wrong
+
+Checked against the CSV before deleting anything:
+
+| `PASSIVES.md` claimed | `scratch-001-BOM.csv` actually has |
+|---|---|
+| "**`U4` has no part number chosen and no stock check done** — that is now the open sourcing item" | `SN74AVC16T245DGGR`, LCSC `C148481` |
+| "**31 of 36 BOM rows still TBD**" on `LCSC Part#` | **37 of 38 rows filled**; the one gap is `J5`, which is DNP |
+| `C14`/`C15` at 25 V X7R `GRM21BR71E475KA73L` | `HGC0805R7475K500NSLJ`, 50 V |
+| `D1`/`D5` `BAT54S`, `L1` `NR4012T2R2M`, `R52` the only `0R0` | discrete `PMEG4010CE*`, `NRS4018T2R2MDGJ`, four `0R0` |
+
+The CSV was right in every case. The prose file was describing a board two reworks old while
+carrying the authority of a source of truth — which is worse than being merely stale, because
+the sourcing items it listed as open were **already closed**, and someone acting on it would
+have re-done settled work.
+
+### The CSV already carries every per-part fact
+
+`Comment, Designator, Footprint, Qty, MPN, LCSC Part#, Voltage, Dielectric, Tolerance, TCR,
+DNP, DatasheetCritical` — 38 rows. There is nothing in `PASSIVES.md`'s tables that the CSV
+does not hold, and unlike the prose the CSV is **checked**: `board_query.py bom` gates it
+against placed footprints, and BOM consistency is a release gate (2026-08-06).
+
+### What was worth keeping was never the tables
+
+It was the **selection rules** — the reasoning that governs a future substitution. Those moved
+to `CLAUDE.md` → **Passive selection rules**, stated as standing rules rather than as a
+snapshot: why every 0603 100 nF is ≥50 V (`C2`/`C5`/`C9`/`C10` sit at ±25/−20 V and the BOM
+groups them with ordinary decoupling); why the MLCC lever is dielectric and voltage rather
+than tolerance; which five resistors are precision and the rail equation that makes them so;
+where tolerance was deliberately *not* bought and why 0.1 % there would be theatre; that
+`L1`/`L2` are bound by Isat and DCR and came from TI's own recommendation table; the
+don't-accept list (`FNR4012S2R2MT`, `AO3401A` clones, SOD-123FL diodes, two obsolete Murata
+MLCCs); and that JLC assembly stock is a different pool from LCSC retail.
+
+Three genuinely open items moved to `STATUS.md`: the `C14`/`C15` datasheet check (carried
+since 2026-07-30 and never closed), and the `L2` / `TH1` / `R2`-`R5` stock re-checks.
+
+The per-revision narrative — the grade-upgrade tiers, the `L1` land verification, the
+inductor sweep — is already in this file at 2026-08-05, 08-06 and 08-09, which is where
+per-decision reasoning belongs. `git log --follow PASSIVES.md` has the original in full.
+
+### Result
+
+**8 `.md` files at repo root**, down from 13 this session. One source of truth for parts, and
+it is the one a script can check.
+
+⚠ Dated entries above still cite `PASSIVES.md`. Correct — append-only log; they were accurate
+when written.
+
+## 2026-08-11 — width sweep, the `VBUS` split at `C31`, via geometry re-applied, and the dead `HV` patterns closed
+
+Four changes, all landed with the board at **0 errors / 0 unconnected** before and after.
+Warnings moved **42 → 27**, and every one of the 27 is now a *visible* debt rather than a
+hidden one.
+
+**1. Trace-width sweep — take what fits, back off what does not.** 101 segments were under
+their netclass width. Widening all of them costs **21 clearance errors**, which is the same
+trade seen twice before: the guideline is right where there is room and wrong where there is
+not. So the sweep runs, then `backoff.py` walks the DRC report and returns *only* the
+offending segments to their previous width, and the loop repeats to convergence — "as wide as
+the guideline **and** the neighbours allow". It converged in one pass at **78 of 101 kept**.
+
+⚠ The last surviving error was `VCOM`'s diagonal into `C17` widened to 0.3 against
+`/PMIC/VN`'s vertical 0.50 mm away: two 0.3 mm tracks need 0.60 mm centre-to-centre and had
+0.50. Narrowing that one diagonal back to 0.2 cleared it. **Thin copper next to an HV
+neighbour is frequently load-bearing, not laziness** — that pair had already been hand-fixed
+once this session by *moving* `VCOM`, and the widening quietly undid the fix.
+
+Standing thin copper: **40.6 mm → 15.7 mm** across 4 nets (was 9).
+
+**2. `VBUS` is 0.5 mm only from the connectors to `C31`; 0.3 mm downstream.** Per the revised
+guideline. The width sweep got this wrong twice — it treats "VBUS supply area" as a whole-net
+property and widened all 34 downstream segments to 0.5, which is most of the net (it feeds
+`U2`, the LDO and the entire lower half of the board).
+
+⚠ **`C31` is not an inline node, so "split the net at `C31`" is not a subtree cut.** `VBUS`
+leaves `Q5`'s drain and fans **both** to `C31` and into the board spine; `C31` pad 2
+(135.450, 90.400) is a *tap*. Cutting the track graph there and taking the component
+containing the drain returns **42 of 49 segments** — i.e. almost the whole net, because the
+spine is reachable without passing the tap. The correct construction is the **shortest path**
+between the drain and `C31`'s pad: **4 segments**. `vbussplit.py` asserts on both failure
+modes (no path, or a "connector side" larger than 8 segments) rather than trusting the walk.
+
+Final: `VBUS` = 44 × 0.3, 2 × 0.5 (the drain→`C31` run), 2 × 0.2 (necks past `C12`'s `VNEG`
+pad, which is what keeps them legal).
+
+⚠ Widening the drain→`C31` run to 0.5 across **all four** segments does **not** fit — the two
+nearest `C31` clash with `+3V3_EPD` at 0.15 mm against 0.20. Only two segments take 0.5.
+
+**3. Via geometry re-applied: 0.5/0.2 signal, 0.6/0.3 power.** ⚠ **The 2026-08-10 entry above
+says this change "was kept". That is wrong** — the `.kicad_pro` revert that followed the
+trace-width misreading took the via change with it, and both board and project were back at
+0.6/0.3 signal and 0.8/0.4 power. It is now genuinely applied: 31 signal vias shrank, 9 power
+vias came down from 0.8/0.4, 67 were already right. `min_through_hole_diameter` 0.3 → 0.2.
+`GND` keeps its own netclass (identical to `Default` but 0.6/0.3) so the return path does not
+inherit 0.2 mm drills.
+
+**This board is 4 copper layers**, which is the relevant fact for the drill question the
+2026-08-10 entry left open — 0.2 mm holes are a normal 4-layer capability. ⚠ Still confirm
+JLCPCB's price tier before ordering; it is a capability, not necessarily a base-tier one.
+
+⚠ **Shrinking a via can strand a sub-micron stub.** A 0.081 µm `GND` segment at
+(145.600, 100.100) went `track_dangling` when its via lost 0.05 mm of radius. Six such
+segments were removed (0.057 µm is the recurring signature `STATUS.md` warns about). They
+cannot carry connectivity that the copper they touch does not already carry.
+
+**4. The four dead `HV` patterns are closed.** `Net-(D5-K)`, `Net-(D6-K)`, `Net-(D1-COM)`,
+`Net-(D5-COM)` → `Net-(D9-A)`, `Net-(D6-A)`, `Net-(D4-A)`, `Net-(D7-A)`. Verified from pad
+membership, not from the names: `Net-(D6-A)` carries `U1.25 VN_SW` + `L2`, `Net-(D9-A)`
+carries `U1.30 VEE_D`, and `Net-(D4-A)` / `Net-(D7-A)` are the `C5` / `C9` flying-cap
+midpoints. `board_query.py patterns` now reports **all 29 live** — the first time this board
+has had no dead pattern.
+
+**Correcting them exposed exactly one real clearance error**, which is the encouraging part:
+`Net-(D4-A)`'s hop over `C5` cleared `C5`'s **own** `GND` pad by 0.275 mm against HV's 0.300.
+Raising that run from y = 102.20 to **102.10** fixes it — 102.10 and not 102.15 because the
+fix must also survive the HV *track* width: at 0.3 mm the run's lower edge is y + 0.15 and the
+pad's top edge is 102.575, so y ≤ 102.125. Both 45° elbows shift 0.10 in x to hold angle.
+
+⚠ **Re-classing did not re-widen the copper — and here it could not.** The widening pass over
+the four newly-`HV` nets was attempted and **backed off to zero**: there is no room in the
+PMIC fan. Thin copper rose 15.7 → **35.0 mm** across 8 nets, entirely because ~19 mm of
+long-standing debt on those four nets became *visible* when they left `Default`. No copper got
+worse. Re-routing them is a real, separate job.
+
+## 2026-08-11 — `track width: U1 escape ring`, and why the standing objection to it had expired
+
+Added to `scratch-001.kicad_dru`, immediately after `track width: pad-forced necks` (KiCad
+applies the **last** matching rule) and before the `RSL0048G corner pads` block that must stay
+last:
+
+```
+(rule "track width: U1 escape ring"
+  (severity warning)
+  (condition "A.insideArea('u1_escape')")
+  (constraint track_width (min 0.2mm) (opt 0.2mm)))
+```
+
+**25 → 13 `track_width` warnings**; board unchanged at 0 errors / 0 unconnected.
+
+**The rule file argued against exactly this, and that argument had gone stale.** The comment
+above `pad-forced necks` said "COURTYARD, NOT THE `u1_escape` RULE AREA", because `u1_escape`
+was sized 17.55 × 11.94 mm for the old 7×7 RGZ package — exempting by it would have hidden 27
+violations nowhere near a pad. That stopped being true when `u1_escape` was redrawn to
+**8.590 mm square**: the 6.590 mm courtyard plus a uniform 1.0 mm. The comment is now rewritten
+to record both the original objection and its expiry, because a reader who finds only the
+conclusion will re-litigate it.
+
+**Why a ring rule is needed at all:** a track cannot make the 0.3 → 0.2 mm transition exactly
+at the courtyard boundary, so the neck necessarily begins outside it, where
+`intersectsCourtyard('U1')` cannot see it.
+
+⚠ **The justification is PITCH, not pads.** Inside the courtyard 0.2 mm is forced by the
+0.20 × 0.55 mm pads. Out in the ring the pads are irrelevant and the binding constraint is the
+0.4 mm escape pitch via `width + clearance ≤ pitch`. Two different constraints that happen to
+land on the same number; the rule carries its own reasoning so it does not inherit the wrong one.
+
+⚠ **`insideArea()` is an intersects test.** The manual: *"returns true if any part of the object
+is inside the named rule area"* — so a segment merely clipping the ring is exempt over its whole
+length. That is the same failure mode the original objection raised, at 1 mm scale instead of
+6 mm, and it was checked rather than assumed: **all 12 silenced segments belong to nets that
+terminate on a U1 pad** (`VBUS`, `VNEG`, `VPOS`, `VCOM`, `+3V3`, `+3V3_EPD`, `/PMIC/VB`,
+`/PMIC/VN`, `Net-(D3-A)`, `Net-(D6-A)`, `Net-(D9-A)`), i.e. every one is a real escape and not a
+trace routing past U1. Longest is 2.58 mm. **Re-check that if the ring is ever enlarged** — it is
+the entire basis for scoping by area rather than by refdes.
+
+⚠ **Area-scoped rules fail silently, exactly like the refdes-scoped ones.** Rename or delete the
+`u1_escape` rule area and this rule stops matching with no error. Verified live by re-scoping it
+to a nonexistent area, which returned the count to 25 — the same technique used on 2026-08-07
+with the fake `U99`. **`board_query.py patterns` does not cover this**; it checks netclass
+patterns only. A rule-area equivalent is worth writing.
+
+## 2026-08-11 — `J5`'s pin-1 chamfer off pad 1; the board reaches 0 errors / 0 warnings
+
+The last standing warning was `silk_over_copper` on `J5`: the pin-1 chamfer against pad 1
+(`/Connectors/PRB-SPV`). Cause, in footprint-local coordinates: the chamfer ran
+(−20.320, −3.650) → (−19.320, −4.650), i.e. the line `x + y = −23.970`, while pad 1's top-left
+corner is (−19.685, −4.315) at `x + y = −24.000`. The corner therefore sat **0.021 mm** on the
+wrong side of the chamfer line, and a 0.12 mm silk stroke (half-width 0.06) covered it. A
+0.02 mm nick, nothing more.
+
+**Enlarged the chamfer rather than clipping a gap into the outline.** The chamfer *is* the
+pin-1 indicator, so an open outline there reads as an artifact rather than a marking. New line
+`x + y = −24.400`:
+
+```
+left vertical  ends   (−20.320, −4.080)      [was −3.650]
+chamfer        (−20.320,−4.080) → (−19.750,−4.650)
+top horizontal starts (−19.750, −4.650)      [was −19.320]
+```
+
+Perpendicular from the pad corner to the new line is 0.400/√2 = **0.283 mm** with the foot
+inside the segment, so it governs: silk edge to pad = **0.223 mm**. The top horizontal still
+clears every top-row pad by 0.275 mm, unchanged and already passing.
+
+⚠ **Fixed in `lib/footprints.pretty/TSM-116-01-L-DV-A_2x16_P2.54mm_Vertical_SMD.kicad_mod`
+*and* in the board's embedded copy.** A footprint's graphics are stored in the `.kicad_pcb`
+too — editing only the library changes nothing on the board, and editing only the board makes
+it diverge from its library. ⚠ Inside the `.kicad_pcb` those graphics are in **local**
+coordinates, exactly as in the `.kicad_mod`, so the same numbers apply — an absolute-coordinate
+patch matches zero lines. The board patch is confined to `J5`'s own footprint block, because
+identical local geometry in another footprint would otherwise be rewritten silently.
+
+**Board state: DRC 0 errors / 0 warnings / 0 unconnected with zones refilled, ERC 0/0, parity
+0, all 29 netclass patterns live, `check_layout` clean against baseline.** From 60 errors and
+334 warnings on 2026-08-10.
+
+⚠ **A zero is worth nothing unless the rules that produce non-zeros still fire.** 13
+`track_width` warnings disappeared between two runs, which a silkscreen edit cannot explain —
+the actual cause was the user re-routing that copper, but the same signature is what a silently
+dead rule produces. Confirmed real by raising the `track_width` min from 0.3 to 0.5 mm on a
+copy: **199 warnings appeared**. Adopt this as the standard probe on any drop to zero; it is
+the width-rule analogue of the fake-`U99` and dead-rule-area probes.
+
+⚠ **`board_query.py widths` now over-reports** — it still marks 7.7 mm across 5 nets, all of
+which sit inside the `u1_escape` ring exempted by the new rule. Its neck/run heuristic knows
+only about courtyards. Teach it the ring, or the two numbers will keep disagreeing.
+
+---
+
+## 2026-08-11 — Two layout choices rescued from `STATUS.md` before its session log was deleted
+
+`STATUS.md`'s session log was 176 lines of layout narrative — coordinates, evening DRC
+counts, why a resistor sat at a particular y. That is snapshot state, not decision record,
+and it was deleted (`git log -p STATUS.md` retains it). Two entries were genuine decisions
+rather than snapshots and are preserved here.
+
+### `J5` pads 29→30: a poured zone, not a track
+
+Pads 29 and 30 are both `GND` and sit either side of one of `J5`'s Ø1.73 mm alignment-post
+holes. The original connection was a 0.2 mm track squeezed down the left of the hole.
+
+Replaced with a small poured `F.Cu` `GND` zone (`J5_align_gnd`, solid pad connection). **The
+reason is structural, not cosmetic:** a fill carves its own clearance around the hole, so the
+copper follows the hole outline at a constant margin **by construction** and wraps it on
+three sides, where the track passed on one side at whatever clearance the router happened to
+leave. A hand-drawn arc would have to be re-drawn every time the hole moves; the zone does
+not.
+
+Generalises: **where copper must follow a non-copper feature at a constant margin, pour it.**
+
+### Bus-run pitch: uniform beats locally-optimal
+
+The seven horizontal bus runs above the buffer were at mixed 0.40 / 0.60 / 0.60 / 0.80 /
+0.60 / 0.80 mm spacing, an artefact of routing order. The 0.40 pair (`SPV`/`CKV`) had exactly
+0.20 mm clearance — legal, and on the limit with no margin for the next nudge.
+
+Re-levelled to an exact uniform 0.600 mm pitch. **What made this cheap is worth recording:**
+re-levelling needed no re-aiming of the long 45° diagonals, because each diagonal rides a
+fixed `y + x` constant off its source — so moving a horizontal by *d* just slides its landing
+point *d* along, with the constant unchanged. That property is why the diagonals were laid
+out on constants in the first place, and it is what makes the bus cheap to re-pitch again.
+
+⚠ `SPV` deliberately keeps a longer elbow leg: its vertical must start below `VBUS`'s run,
+and the uniform value would have put it within 0.02 mm of it.
+
+---
+
+## 2026-08-11 — Docs split by lifetime, and the volatile half is now generated
+
+The three core docs mixed three kinds of fact with different lifetimes, and nothing
+distinguished them. Measured before the change: `CLAUDE.md` 482 lines carrying 32 measured
+quantities and 15 dated incident retellings; `STATUS.md` 361 lines, 176 of them session
+narrative; `HISTORY.md` 4412 lines across 73 entries with no index.
+
+**The rot was demonstrable, not theoretical.** During the session that produced this entry the
+board moved under the docs repeatedly: `board_query widths` 163.1 → 8.1 → 3.3 mm, DRC 60 → 29
+→ 0 errors, `check_layout` 136 → 91 → 84. `CLAUDE.md` asserted "134 standing violations"
+against a real figure of 24. While `board_status.py` was being *written*, the board went from
+29 errors to 0 between two consecutive commands.
+
+### The model: one lifetime per file
+
+| File | Holds | Admission rule |
+|---|---|---|
+| `CLAUDE.md` | invariants + how to work here | no measured quantity, no coordinate, no incident narrative |
+| `REFERENCE.md` *(new)* | designators, rails, libraries, netclass membership, part selection | same rule; lookup rather than working guidance |
+| `STATUS.md` | open worklist + a **generated** live-state block | no narrative; never hand-type a board figure |
+| `HISTORY.md` | append-only history | the **only** home for "why", past errors and superseded reasoning |
+
+**On refdes**, which was the specific complaint: a refdes earns its place when it names a part
+with a constraint attached — `J8` sets panel `VDD`, `R3` sets `VGG`, `U1`'s pad 49 is `PBKG`.
+It is noise when it is a layout inventory — "worst offenders `R45`, `R11`, `C6`, `C22`".
+Inventories are now tool output; constraints stayed prose.
+
+### Result
+
+| | before | after |
+|---|---:|---:|
+| `CLAUDE.md` | 482 lines | **226** |
+| `STATUS.md` | 361 lines | **~155**, live block generated |
+| `REFERENCE.md` | — | 288 lines |
+| generated doc blocks | 1 | **3** |
+| doc checks in the pre-commit hook | 1 | **4** |
+
+All twelve traps that cost this project real time were verified present after the rewrite
+(`hasNetclass` vs `NetClass == 'Default'`, full-hierarchical-name patterns, `PBKG` not
+ground, "Remove fields if not in library symbol", the 3.6 V pull-up ceiling, the diagonal
+corner gap, refdes-scoped DRU rules, `TLV757P`'s pin 3, zone-fill invalidation, never infer
+nets from a render, and the over-firing-guard rule itself).
+
+### Three generators, one contract
+
+`gen_j6_table.py` (existing), **`board_status.py`** and **`gen_history_index.py`** all take
+`--write` / `--check` and splice between HTML markers. `board_status.py` **measures nothing
+itself** — every figure is the summary line of an existing checker (`drc.py`,
+`board_query.py`, `check_layout.py`, `crtyd_pad.py`, `gen_j6_table.py`) quoted verbatim, so
+there is no second implementation to drift.
+
+⚠ **The three gate differently, and that distinction is the design.** `gen_j6_table.py`
+compares content, because a pinout should only change deliberately. `board_status.py` compares
+only a **board content hash** — those numbers change on every routing move, so content
+comparison would fire on every commit and get switched off. It answers "you committed a board
+without refreshing the block", never "the numbers moved". A no-op save does not trip it.
+
+### `doc_lint.py`, and why it matches phrasings rather than numbers
+
+It enforces the admission rule for `CLAUDE.md` and `REFERENCE.md`. **Deliberately narrow**,
+for the reason `guard_kicad_writes.py` already documents from its own bare-`>` bug: an
+over-firing guard gets switched off, which is worse than no guard.
+
+These files are *full* of durable numbers — `0.20 × 0.55 mm` pads, `0.40 mm` pitch, `±0.1 %`,
+`41K2`, `25.22 V`, `40 MHz`, `2.1 V` max. Measured against `CLAUDE.md`, a naive "no numbers"
+rule flagged **12** such lines and would have been disabled within a day. The narrow rule —
+counts of findings, lengths of copper, and coordinate pairs inside the board's own frame —
+flagged **4**, all genuinely volatile, with zero false positives. Both directions were tested,
+as for `gen_j6_table.py`.
+
+### Also corrected
+
+- **`board_query.py widths`** printed "DRC cannot see any of this — no `track_width`
+  constraint in the `.kicad_dru`". False since 2026-08-07, and it now matters more because
+  `board_status.py` quotes that line into `STATUS.md` verbatim. Reworded to what is actually
+  true: DRC sees them as warnings only, and by count rather than length — length being why
+  the tool still exists.
+- **A structural bug introduced on 2026-08-10**: inserting `## Passive selection rules` into
+  the middle of `## Field / value conventions` orphaned the netclass and `PWR_FLAG` bullets
+  under the wrong heading. Split correctly during the move to `REFERENCE.md`.
+- The `HV` netclass list in `CLAUDE.md` had named the ten nodes by their dead pre-2026-08-09
+  net names in its lead sentence, with the correction eleven lines below — a skim got the
+  wrong list.
+
+### What this does not do
+
+It does not stop anyone writing something false. It stops **one specific, repeatedly-observed
+failure**: a fact with a short lifetime being typed into a file with a long one. Everything
+here follows the shape that worked for the `J6` pinout — generate what can be generated, and
+gate the rest at commit time.
+
+---
+
+## 2026-08-11 (cont.) — `DECISIONS.md` renamed to `HISTORY.md`
+
+The file was never only decisions. Alongside them it carries incident post-mortems, reversed
+positions, superseded reasoning and the odd measurement snapshot — and the 2026-08-11 split
+made that explicit by naming it, in `CLAUDE.md`, as *the only home for "why", past errors and
+superseded reasoning*. `HISTORY.md` describes what is in it.
+
+Renamed with `git mv`, so `git log --follow HISTORY.md` reaches back through the whole log.
+65 references updated across 16 files: every `.md`, the tools that cite entries in their
+docstrings (`board_query.py`, `check_layout.py`, `snap.py`, `rmzero.py`, `doc_lint.py`,
+`board_status.py`, `guard_kicad_writes.py`, `make-fab.sh`), the pre-commit hook, and one
+comment in `scratch-001.kicad_dru`.
+
+`tools/gen_decisions_index.py` → **`tools/gen_history_index.py`**, and the generated-block
+marker inside `HISTORY.md` retargeted with it — the marker embeds the generator's filename,
+so a rename that missed it would have orphaned the index block and failed `--check` on the
+next commit.
+
+⚠ **The `.kicad_dru` edit was a comment only**, made after confirming no board lock, no
+`_autosave-`, and no write to that file for eleven hours. DRC was re-run on a copy afterwards
+to confirm the rules still parse — a `.dru` that fails to parse is silent, and every rule in
+it stops applying (2026-08-01).
+
+---
+
+## 2026-08-11 (cont.) — `datasheets/` holds only what is on the board; everything else is `ref/`
+
+Rule adopted (user): **`datasheets/` is reserved for parts actually on the board. `ref/` =
+everything else** — superseded parts, alternates evaluated and rejected, host and panel
+documentation, background material. **Both stay tracked.** Untracking `ref/` was considered
+and rejected: three of its documents are load-bearing citations, and a claim that cannot be
+re-verified from a clone is the defect this session already fixed once (2026-08-10).
+
+### Reclassified
+
+Nine files moved `datasheets/` → `ref/`, each documenting a part that is not on the board:
+
+| file | why it is not on the board |
+|---|---|
+| `tps65186.pdf` | the superseded PMIC; `U1` is `TPS651851` (2026-08-06) |
+| `sn74auc16244.pdf`, `sn74avc16244.pdf` | the retired `U3` single-supply buffer (2026-08-07) |
+| `sn74auc1g125.pdf`, `sn74ahc1g125.pdf`, `sn74lvc1g125.pdf` | the retired single-gate clock buffer |
+| `Samtec-TSM-DH-footprint.pdf` | the 2×10 horizontal `J5` variant, reverted to 2×16 vertical |
+| `Samtec-TSW-catalog.pdf` | the THT escape-hatch alternative, never adopted |
+| **`tps7a26.pdf`** | ⚠ see below |
+
+Seven remain in `datasheets/`: `tps65185.pdf` (`U1`), `sn74avc16t245.pdf` (`U4`),
+`NRS4018T2R2MDGJ_SS.pdf` (`L1`), `PMEG4010CEJ.pdf` (`D1`/`D4`/`D7`/`D9`), the Hirose 2D
+drawing (`J2`), and the two Samtec `TSM` documents for `J5`.
+
+Also removed: a **duplicate** of the Hirose 2D drawing that existed in both directories.
+`J2` is fitted, so `datasheets/` is its home; the broader `FH34` *catalog* stays in `ref/`.
+
+### ⚠ `tps7a26.pdf` documented a part that is not fitted, and the fitted one has no datasheet
+
+Checked rather than assumed: the file is `SBVS290B`, *"TPS7A26 500-mA, 18-V, Ultra-Low IQ,
+Low-Dropout Linear Voltage Regulator"*. As-built `U2` is **`TPS7A2533DRVR`** — the
+**TPS7A25**, a 300 mA part on the same `DRV0006A` land, adopted 2026-08-05. Different
+datasheet. So the only LDO datasheet in the tree described a regulator that had been swapped
+out three weeks earlier, and neither as-built LDO (`U2` TPS7A25, `U5` LP5912) has one at all.
+
+That is worth more than the tidy-up itself: **a superseded datasheet sitting in
+`datasheets/` is worse than no datasheet**, because it answers the question you asked with a
+number for the wrong part. The audit that found it is now a `STATUS.md` item — 13 of 18 rows
+flagged `DatasheetCritical` in the BOM have nothing on disk.
+
+### Citations repaired
+
+The `datasheets/` cleanup had already broken every citation of the **ED060KC1 datasheet** —
+the most frequently cited document in the project, and the ground truth for `CLAUDE.md`'s
+panel section and all of `PANEL_AND_PMIC.md` §1 — because the whole EPD folder had moved from
+`datasheets/` to `ref/epd/` and nothing followed it. Repointed,
+along with the nine files above and `hat-outlines/README.md`'s reference to the HAT+ spec,
+which had lost its `RPI/` subdirectory.
+
+**Every `datasheets/` and `ref/` path cited anywhere in the repo now resolves**, verified by
+sweep. Paths were updated inside `HISTORY.md` too: relocating a file is not rewriting the
+log, and a citation that does not resolve is no use to the reader.
+
+## 2026-08-11 — BOM ↔ board drift closed: one stale row caused all four findings
+
+`board_query.py bom` reported three unordered parts (`D4`, `D7`, `D9`) and one orphan (`D5`),
+and it read as four problems. It was **one row**:
+
+```
+-  BAT54S,"D1,D5",Package_TO_SOT_SMD:SOT-23,2,BAT54SLT1G,C19726,,,,,,Y
++  PMEG4010CEJ,"D1,D4,D7,D9",Diode_SMD:D_SOD-323F,4,"PMEG4010CEJ,115",C50704,,,,,,Y
+```
+
+The charge-pump rework replaced the `BAT54S` dual packages with discrete `PMEG4010CE*`, and
+the BOM kept the old line. `D1` was therefore not merely mis-designated — **it was carried as
+the wrong part in the wrong package**, a SOT-23 dual against a SOD-323F single, and would have
+been ordered and fitted that way. `D5` never existed after the rework; the orphan finding was
+the same row's other designator.
+
+Both gates now pass: `board_query.py bom` exit 0 (109 placed, all accounted for),
+`check_bom.py` exit 0 (37 LCSC codes agree with their MPN). `sync_mpn.py` reports 0 to update
+— the schematic instance fields already carried `PMEG4010CEJ,115`, so only the BOM was behind.
+
+**The LCSC code came from JLC's own catalogue, not from a search.** `C50704` =
+`PMEG4010CEJ,115`, Nexperia, **SOD-323F**, 3313 in stock. ⚠ **Picking by part name alone would
+have been wrong here** — the catalogue also lists `PMEG4010CEJ-QX` (`C7508902`) in **SOT-23**
+and `PMEG4010CEJ,115-JSM` (`C53114040`) in **SOD-323**, which is a different land from
+SOD-323F. The package column is what disambiguates, and it is exactly the check that
+`C7461`/`BAT54S-7-F` failed. This is the second time a diode order code on this board has been
+wrong in a way only the package column catches.
+
+⚠ **`PMEG4010CEJ` is ~5.6× the price of the `CEH`** ($0.590 vs $0.106 at 1-9). Immaterial at
+four pieces, but it is the reason to keep `D3`/`D6` on the `CEH` rather than unifying the pump
+on one part number for tidiness. Both are JLC **Extended** parts, so neither avoids the
+setup fee.
+
+⚠ **Surfaced by `check_bom.py`, not a gate failure: `J6` `PPPC202LFBN-RC` (`C3322233`) is at
+ZERO stock.** It is the 2×20 host socket — the one connector the whole host interface depends
+on. Not urgent for a coupon build, but re-check before ordering; catalogue stock is JLC
+assembly stock, a different pool from LCSC retail.
+
+## 2026-08-11 — sub-micron residue swept: `snap.py` → `rmzero.py`, layout findings 84 → 53
+
+Routine de-noising after a heavy routing session, run exactly as the tools document it. The
+board was already DRC-clean and stayed that way: **0 errors / 0 warnings / 0 unconnected**,
+zones refilled.
+
+`check_layout.py` **84 → 53 findings across 8 → 7 rules**; the *gated* subset, which is what
+the pre-commit hook acts on, went **30 → 19**.
+
+| rule | before | after |
+|---|---|---|
+| grid-noise | 1 (676 endpoints) | **0** |
+| track-runt | 12 | **4** |
+| via-off-any-grid *(advisory)* | 46 | **11** |
+| acute-corner | 3 | **2** |
+| via-mid-diagonal | 10 | **9** |
+| via-off-anchor-grid *(advisory)* | 8 | **23** |
+| segment-off-45 · pad-entry-offset | 3 · 1 | unchanged |
+
+⚠ **`via-off-anchor-grid` going UP is the expected shape of this fix, not a regression.** A via
+that was off *any* grid cannot also be reported as off the *anchor* grid; snapping it onto a
+fine grid moves it from the first bucket to the second. Total advisory went 54 → 34. Read the
+two together or the sweep looks like it made things worse.
+
+⚠ **`rmzero.py` alone would have done nothing here** — it requires `start == end` exactly, and
+these runts were **100 nm** long, not zero. That is precisely why the two tools are documented
+as a pair: `snap.py` collapses near-zero segments onto a single point, and only *then* does
+`rmzero` see them. Reaching for `rmzero` first and concluding "0 redundant segments, nothing to
+do" is the trap.
+
+The 8 runts cleared were the recurring `xxx.xxx0057` / `xxx.xxx9943` signature. Two of them
+were also anchoring `acute-corner` findings, which is why that count fell without any
+deliberate corner work.
+
+**Left standing, deliberately:** 4 real runts (7.1–42.3 µm on `GND`, `PMIC-SCL`, `VCOM` — short
+but genuine jogs that kink a run, so straightening them is a geometry change, not de-noising),
+3 `segment-off-45` (134.4°–135.8°, i.e. off true 45° by under a degree), 9 `via-mid-diagonal`
+and 1 `pad-entry-offset`. None is noise; each needs a routing decision.
+
+## 2026-08-11 — via-grid and mid-diagonal-via checks switched off in `check_layout.py`
+
+User's call, and the right one. `DROPPED = {'via-mid-diagonal', 'via-off-any-grid',
+'via-off-anchor-grid'}` — not reported, not counted, not gated, not baselined. Kept as a name
+list rather than deleted code, so re-enabling is one edit.
+
+**`check_layout.py` 53 → 10 findings across 7 → 4 rules.** What remains is entirely gated and
+entirely real: 4 `track-runt`, 3 `segment-off-45`, 2 `acute-corner`, 1 `pad-entry-offset`.
+
+**Why they earned it: volume without a decision attached.** The two grid rules trade findings
+between themselves — a via that is off *any* grid cannot also be off the *anchor* grid, so the
+same sweep that cleaned 46 + 8 = 54 findings left 11 + 23 = 34 without a single via having been
+wrong. A count that moves like that is not measuring anything you can act on. Both were already
+`ADVISORY` for that reason; this finishes the job. `via-mid-diagonal` is the same shape — a via
+mid-run on a diagonal is a routing style, and this board's instances are deliberate (the EPD
+series-resistor fan-out passes straight through its vias by design, already documented in the
+`track_angle` note in `scratch-001.kicad_dru`).
+
+⚠ **`grid-noise` was deliberately NOT dropped.** It is the trigger for `tools/snap.py` — what
+tells you a routing session left sub-micron residue behind — and it is one aggregate line
+rather than a list, so it costs nothing to read. The `DROPPED` comment says so, because the
+next reader will reasonably assume "off-grid checks" meant all of them.
+
+⚠ **The baseline was left alone.** `--baseline` now filters `DROPPED` out of the stored
+`located` and `counted` entries at comparison time, so the stale entries neither count as new
+findings nor as fixed ones. Rewriting `tools/layout-baseline.json` needs `--update-baseline`,
+which is a deliberate act requiring approval — and it is not needed here.
+
+---
+
+## 2026-08-11 (cont.) — Nine missing datasheets fetched; five remain, and one of those matters
+
+Follow-on from the `datasheets/` reclassification. The audit there found **13 of 18 BOM rows
+flagged `DatasheetCritical` had nothing on disk**. Nine are now present.
+
+| added | for | source |
+|---|---|---|
+| `tps7a25.pdf` | `U2` `TPS7A2533DRVR` | TI |
+| `lp5912.pdf` | `U5` `LP5912-1.8DRVR` | TI |
+| `PMEG4010CEH.pdf` | `D3` `D6` | Nexperia |
+| `AO3401A.pdf` | `Q5` | Alpha & Omega |
+| `GCT-USB4085.pdf` | `J1` | GCT |
+| `LQH44PN4R7MPRL.pdf` | `L2` | Murata (via Farnell mirror) |
+| `Yageo-RT-thin-film-series.pdf` | `R2` `R5` | Yageo |
+| `Murata-NCP18-NTC-series.pdf` | `TH1` | Murata (Jameco redistribution) |
+| `Sullins-PPPC-female-header-series.pdf` | `J6` | Sullins |
+
+**Each was verified to name its part before being installed**, by extracting the PDF text and
+matching the MPN — not by trusting the URL. That check earned its keep twice: a Mouser link
+returned an anti-bot HTML page with `Content-Type: application/pdf`, and an Octopart link
+returned a *valid* 41-page PDF whose cover page is a Jameco wrapper, so a naive
+first-page check would have rejected a good file. Three of the nine are **series**
+documents rather than part-specific, and are named accordingly (`…-series.pdf`).
+
+⚠ **`PMEG4010CEJ.pdf` does not cover `PMEG4010CEH`.** An earlier audit reported `D3`/`D6` as
+covered because a loose prefix match hit the CEJ file. They are separate Nexperia datasheets
+for different packages (SOD-323F vs SOD-123F). Fixed by matching the full MPN.
+
+### The five that resist
+
+`HHV1206R7475K101NSPJ` (Chinocera), `CL31B225KCHSNNE` (Samsung), `ARG03BTC4122` (Viking),
+`ERA3AEB433V` and `ERA3AEB5232V` (Panasonic). All are behind vendor sites that block scripted
+download — Panasonic and Littelfuse return `403`, Samsung's `weblib` endpoint needs a session,
+Viking serves HTML for `.pdf` paths. Tracked in `STATUS.md` with the specific obstacle for
+each, so the next attempt starts from the manufacturer rather than repeating distributor
+mirrors.
+
+⚠ **`HHV1206R7475K101NSPJ` is the one that matters.** It is the 4u7 100 V 1206 line carrying
+`/PMIC/VB`, `VPOS`, `/PMIC/VN` and `VNEG` — the highest-stress capacitors on the board, seven
+positions — and **no public datasheet for it could be found at all**, only distributor
+listings. A part whose ratings cannot be checked against a primary source is a poor choice for
+the highest-stress line on a board whose entire purpose is validating power delivery. Worth
+deciding before ordering whether a documented equivalent should replace it.
+
+---
+
+## 2026-08-11 (cont.) — BOM drift closed; the diode rows now match the board
+
+Recorded because it closes a standing release-gate failure, and because the datasheet audit
+above depended on it.
+
+`scratch-001-BOM.csv` had carried `D1`,`D5` as `BAT54SLT1G` since before the charge-pump went
+discrete, while the board had `PMEG4010CEJ` on `D1`/`D4`/`D7`/`D9` and `PMEG4010CEH` on
+`D3`/`D6` — so `board_query.py bom` reported three designators unordered and one orphaned, and
+`D5` did not exist at all. The rows are now `PMEG4010CEJ` ×4 (`C50704`) and `PMEG4010CEH` ×2
+(`C193342`), both `DatasheetCritical`.
+
+**`board_query.py bom` exits 0: 109 placed footprints all accounted for.** The BOM-consistency
+release gate (2026-08-06) passes for the first time since the diode rework.
+
+⚠ Note the interaction with the datasheet audit: while that BOM row was stale it made `D1`
+appear to need a `BAT54S` datasheet, which is a part the board does not have. **A stale BOM
+row generates phantom work in every check that reads the BOM** — worth remembering, since the
+BOM is the source of truth for part numbers.

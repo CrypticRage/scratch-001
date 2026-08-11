@@ -1,131 +1,71 @@
 # CLAUDE.md — scratch-001
 
-> **Last structural change: 2026-08-07 — `U3` buffer replaced by `U4` `SN74AVC16T245`
-> dual-supply translator; `VDD_BUFF` split into `VDD_BUFF_A` (host, `J4`) and `VDD_BUFF_B`
-> (panel, `J8`); PMIC swapped to `TPS651851` in `RSL0048G`.**
-> If your context believes there is a `U3` buffer, a single `VDD_BUFF` net, one selector header,
-> or a `TPS65186` at I2C 0x48, **it is stale — re-read this file, `DECISIONS.md` 2026-08-07 and
-> `TPS651851_REWORK.md`.**
+> **Read `HISTORY.md`'s newest entries for what changed recently.** This file holds only
+> what stays true across reworks, so it will not tell you what moved last week — and the
+> designators in this project have been reused more than once. `REFERENCE.md` §Designator map
+> is the current mapping; trust it over any memory of `U3`, `J3`, `D5` or a single
+> `VDD_BUFF`, none of which exist.
 > Forked sessions share these files; they do not share context.
 
 Coupon / test PCB for validating EPD power delivery. Drives an **E Ink ED060KC1**
-(6", 1072×1448, 300 ppi, parallel) via a **TI TPS651851 PMIC** (`U1`, 48-VQFN `RSL0048G`;
-was `TPS65186` until 2026-08-06 — see `TPS651851_REWORK.md`). Power-only USB-C input.
-Part of the **Inkwell** project (purpose-built EPD UI framework + hardware).
+(6", 1072×1448, 300 ppi, parallel) via a **TI TPS651851 PMIC** (`U1`, 48-VQFN `RSL0048G`).
+Power-only USB-C input, plus a jumpered host-5 V option. Part of the **Inkwell** project
+(purpose-built EPD UI framework + hardware).
 
-**Panel note.** The board was captured against the **Soldered ED060XC3** (6", 758×1024,
-212 ppi). The KC1 is **mechanically** pin-compatible on the same 34-pin 0.5 mm FPC, but the
-"drops in without a schematic change" claim is **retired** — it came from `vroland/epdiy`
-("should work as ED060XC3") and the real datasheet
-(`datasheets/epd/ED060KC1-V2.pdf`) contradicts it. Rework is tracked in
-[`KC1_REWORK.md`](KC1_REWORK.md); decision record is `DECISIONS.md` 2026-07-29.
+**Panel ground truth**, from `ref/epd/ED060KC1-V2.pdf` — full detail in
+`PANEL_AND_PMIC.md` §1:
 
-Ground truth from the datasheet, superseding earlier estimates:
 - **`XCL` (source clock) is 40 MHz** nominal in mode 3, `tcy` min 22.22 ns → 45 MHz ceiling.
-  Supersedes the earlier ~37 MHz figure. Source = 1448, gate = 1072.
-- **Panel `VDD` is 1.8 V** (1.7 / 1.8 / **2.1 max**) — *not* 3.3 V. Drives the 1.8 V rail work.
-- **`VGG` is 24 / 25 / 26 V**, which the PMIC reaches only with the VDDH divider reset from
-  TI's 22 V values to its 25 V values — `R2` 1M0 / `R3` 41K2, giving +25.22 V. `VDDH` and
-  `VEE` have **no register**; those two dividers are the only way to set them.
-- **`VCOM` is panel-specific** (window −1.5 to −3.5 V, ±0.1 V of the assigned value); read it
-  off the physical panel flex.
+  Source = 1448, gate = 1072.
+- **Panel `VDD` is 1.8 V** (1.7 / 1.8 / **2.1 max**) — *not* 3.3 V. This drives the whole
+  1.8 V rail arrangement.
+- **`VGG` is 24 / 25 / 26 V.** `VDDH` and `VEE` have **no register**; their two dividers are
+  the only way to set them.
+- **`VCOM` is panel-specific** (−1.5 to −3.5 V, ±0.1 V of the assigned value); read it off
+  the physical panel flex.
 - **Pin 31 `Border` is a VCOM-referenced supply**, not a ground.
+
+⚠ The board was captured against the **Soldered ED060XC3**, and the "KC1 drops in without a
+schematic change" claim is **retired** — it came from `vroland/epdiy`, and the datasheet
+contradicts it.
 
 This is a **learning exercise**. Symbols are placed and wired manually, by hand, in the
 KiCad GUI — *not* by generating s-expr. Do not hand-place or wire components by editing
 `.kicad_sch` directly. Your schematic scope is surgical: field/value edits, symbol-library
-(`.kicad_sym`) work, BOM generation, and doc maintenance.
+(`.kicad_sym`) work, BOM generation, and doc maintenance. **`.kicad_pcb` is different** —
+board edits by script are in scope, under `board_guard.py` every time.
 
-## Environment & concurrency
+## Where things live
 
-- **KiCad 10.0** on Kubuntu 25.10. Emit only KiCad-10-compatible s-expr; do not downgrade
-  the file format version.
-- **The version-matched manual is on disk — grep it, don't answer from memory.**
-  `kicad-doc-en` installs the full manual set at `/usr/share/doc/kicad/help/en/` as single-file
-  greppable HTML, tracking the installed binary (both 10.0.5 as of 2026-08-07 — check with
-  `kicad-cli version`). `pcbnew.html` carries the **complete DRU custom-rules reference**
-  (every `constraint` keyword, netclass and zone behaviour), `eeschema.html` the symbol-library
-  and field-inheritance behaviour, `cli.html` the full `kicad-cli` reference.
-  **Consult it before asserting anything about DRU syntax, `kicad-cli` flags, or
-  `Update Symbols from Library`.** Tags interleave the prose, so strip them before matching a
-  phrase — a windowed `grep -oE '.{160}foo.{160}'` silently finds nothing:
-  `python3 -c "import re,html,sys;print(re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',open(sys.argv[1]).read()))))" pcbnew.html | grep -o '.\{200\}custom rule.\{400\}'`
-  Do **not** vendor a copy into the repo: it duplicates 62 MB and goes stale against the binary
-  the moment the package updates. Note the manual only *names* the traps recorded in this file
-  (e.g. "Remove fields if not in library symbol", "net name pattern") — the consequences that
-  actually bit this project are documented here and in `DECISIONS.md`, not upstream.
-  Not installed, and absent from `kicad-doc-en`: the `.kicad_sch`/`.kicad_pcb` s-expr format
-  spec (upstream dev docs; incomplete and lagging — our own files are better ground truth) and
-  the IPC API bindings (`kipy`), which no workflow here uses.
-- **`tools/board_query.py` answers *resolved* board questions read-only**, through the distro
-  `pcbnew` Python bindings (`/usr/lib/python3/dist-packages/`, version-matched to `kicad-cli`;
-  PCB-only — there is no schematic API, so it cannot see `.kicad_sch`). Subcommands:
-  `patterns` (netclass patterns matching no net — **exit 1**), `widths` (**exit 1**), `nets`,
-  `pads`, `refs`, `bom`.
-  ⚠ **A netclass `track_width` is a drawing default, not a constraint.** Nothing re-widens
-  copper already routed when a net changes class, so every netclass fix leaves the old thin
-  segments behind, silently. Bare DRC will not tell you — it took the two
-  `(constraint track_width …)` rules added to `scratch-001.kicad_dru` on 2026-08-07 to make it
-  look at all. Run `board_query.py widths` after any netclass change; it sees this without DRC,
-  and unlike DRC it reports **length**, which is what distinguishes a 0.3 mm neck stub from an
-  18 mm unwidened rail.
-  It splits thin copper into **neck** and **run**, because thin is not automatically wrong:
-  `U1`'s 48 signal pads are **0.2 × 0.55 mm**, so a 0.3 mm HV track *cannot* enter one and
-  **must** neck down. Only *run* — thin copper not reaching a too-narrow pad within the
-  `--neck` budget (default 2 mm) — sets the exit code. The split is a heuristic and the budget
-  moves it (1 mm → 266 mm of run, 8 mm → 147 mm as of 2026-08-07), so treat run length as a
-  worklist ordering, not a verdict. Design intent as of 2026-08-07: **VBUS supply area 0.5 mm**
-  (`VBUS_USB`/`VBUS_IN`/`VBUS_HOST` — note the bare `VBUS` net is *not* among them), PMIC
-  output rails **0.3 mm** necking to 0.2 mm only at `U1`.
-  Prefer it over parsing s-expr whenever the question is "what did KiCad actually resolve
-  this to": netclass membership is the product of pattern matching, explicit assignment and
-  precedence, and re-deriving that by hand is how you get a confidently wrong answer.
-  It never calls `SaveBoard`, so it needs no `board_guard` cycle — but it *reports* an
-  `_autosave-` file, because then the board on disk is not what is on screen.
-- **A pre-commit hook gates every commit** (`tools/hooks/pre-commit`, symlinked into
-  `.git/hooks/`). It runs `kicad-cli pcb drc` on the *staged* board and `tools/check_layout.py`
-  against `tools/layout-baseline.json`, and blocks on **new** findings only — the baseline
-  accepts what already exists, so it never blocks on the standing backlog. Accept new findings
-  deliberately with `--update-baseline`; bypass once with `git commit --no-verify`.
-  `check_layout.py` covers what DRC structurally cannot express: vias mid-run on a diagonal,
-  segments off 45°, acute (acid-trap) corners, and off-grid via centres.
-  ⚠ Anything that copies a `.kicad_pcb` elsewhere must copy `scratch-001.kicad_dru` and
-  `.kicad_pro` beside it under the **same basename** — KiCad resolves custom rules and
-  netclasses by filename. Without them DRC silently drops every escape-area relaxation and
-  reports ~116 phantom clearance errors.
-- KiCad and Claude Code operate on the **same files**. KiCad rewrites the entire
-  `.kicad_sch` / `.kicad_pcb` on save and will clobber external edits made while it holds
-  unsaved changes. **Never co-edit.** "Ask the user" is not a protocol — on 2026-08-05 pcbnew
-  was closed when a task began, the user reopened and saved mid-task, and a `--save-board`
-  write survived only by luck. Use **`tools/board_guard.py`** instead, every time:
+| File | Holds | Rule |
+|---|---|---|
+| **`CLAUDE.md`** | invariants + how to work here | no measured quantity, no coordinate, no incident narrative |
+| **`REFERENCE.md`** | designators, rails, libraries, netclass membership, part selection | same rule; lookup rather than working guidance |
+| **`STATUS.md`** | open worklist + a **generated** live-state block | no narrative; never hand-type a board figure |
+| **`HISTORY.md`** | append-only history | the **only** home for "why", past errors and superseded reasoning |
+| `PANEL_AND_PMIC.md` · `HOST_HEADER.md` · `SIGNAL_CONDITIONING.md` | panel/PMIC · host `J6` · the bus | subsystem reference |
 
-  ```bash
-  python3 tools/board_guard.py check scratch-001.kicad_pcb   || exit 1   # before reading
-  S=$(python3 tools/board_guard.py stamp scratch-001.kicad_pcb)
-  # ... read, compute the edit ...
-  python3 tools/board_guard.py verify scratch-001.kicad_pcb "$S" || exit 1  # before writing
-  ```
+⚠ **Board state goes stale within the hour.** On 2026-08-10 a hand-typed status block was
+wrong on every line inside one session. `tools/board_status.py` generates it;
+`tools/doc_lint.py` fails a commit that types a finding count or a board coordinate into
+`CLAUDE.md` or `REFERENCE.md`. Both are gated by the pre-commit hook. See `HISTORY.md`
+2026-08-11.
 
-  Two independent signals, because neither alone is sufficient:
-  - **Lock files.** KiCad writes `~<filename>.lck` beside a file an editor has open, and
-    `~<project>.kicad_pro.lck` whenever the **manager** is running. ⚠ The project lock does
-    **not** mean the board is open — manager-up-with-pcbnew-closed shows only the `.kicad_pro`
-    lock. Contents are `{"hostname","username"}` with **no pid**, so a crashed KiCad leaves a
-    stale lock indistinguishable from a live one. Advisory, never proof.
-  - **The mtime tripwire.** The real protection, and the only one that catches KiCad saving
-    *between* your read and your write. `stamp` then `verify`; if it moved, re-read and redo
-    rather than overwrite. Refuses even when content is byte-identical, and says which case
-    it saw.
+### `datasheets/` vs `ref/`
 
-  `_autosave-<name>.kicad_pcb` means KiCad is holding **unsaved** edits — a write from here
-  destroys them. `check` treats that as a hard stop.
+**`datasheets/` is reserved for parts actually on the board.** Nothing else goes in it — not
+a part you evaluated, not the previous revision of a part you swapped, not a family catalog
+for something unfitted. Everything else is `ref/`: superseded parts, rejected alternates,
+host and panel documentation, background reading. Both are tracked.
 
-  ⚠ **Moving copper invalidates zone fills.** Fills are stored, not recomputed on load, so a
-  via nudged even 5 µm can violate clearance against its own stale plane cutout — this
-  produced two `clearance` errors on 2026-08-05 from a 5 µm move. Refill after any copper
-  edit: `kicad-cli pcb drc --refill-zones --save-board <board>`. That is itself a write, so
-  it needs the same guard.
-- Fab/assembly target: **JLCPCB**. Solder: **SAC305** reflow.
+⚠ **A superseded datasheet in `datasheets/` is worse than a missing one**, because it answers
+the question you asked with a number for the wrong part. `tps7a26.pdf` sat there for three
+weeks after `U2` became a TPS7A**25**, while neither as-built LDO had a datasheet at all
+(`HISTORY.md` 2026-08-11).
+
+**When a part changes, move its old datasheet to `ref/` in the same commit.** The BOM's
+`DatasheetCritical` column marks the rows where having the document actually matters; audit
+with a full-MPN match, never a prefix — `PMEG4010CEJ.pdf` does not cover `PMEG4010CEH`.
 
 ## Two hard rules
 
@@ -136,224 +76,167 @@ KiCad GUI — *not* by generating s-expr. Do not hand-place or wire components b
 2. **Every logic pull-up/pull-down goes to `+3V3`, never `VBUS`.** The PMIC's digital
    pins have a **3.6 V absolute-maximum**; a 5 V pull would exceed it.
 
-## Rail naming
+## Environment & concurrency
 
-As actually present in the schematics: **`VBUS_USB`** (USB-C connector side), **`VBUS_HOST`**
-(`J6` 5 V pins), `VBUS_IN` (`J7` centre pin, into `F1`), **`VBUS`** (the main 5 V rail,
-downstream of `F1` and `Q5`), `+3V3`, `+3V3_EPD`, **`+3V3_BUFF`**,
-**`+1V8_EPD`**, **`+1V8_BUFF`**, **`VDD_BUFF_A`**, **`VDD_BUFF_B`**, `VB`, `VN`, `VDDH`, `VEE`,
-`VPOS`, `VNEG`, `VCOM`.
-⚠ There is no longer a net called `VDD_BUFF` (split 2026-08-07) — nor `VBUS_SW`, which
-earlier revisions of this list carried.
+- **KiCad 10.0** on Kubuntu 25.10. Emit only KiCad-10-compatible s-expr; do not downgrade
+  the file format version.
+- **The version-matched manual is on disk — grep it, don't answer from memory.**
+  `kicad-doc-en` installs the full manual set at `/usr/share/doc/kicad/help/en/` as single-file
+  greppable HTML, tracking the installed binary (check with `kicad-cli version`).
+  `pcbnew.html` carries the **complete DRU custom-rules reference** (every `constraint`
+  keyword, netclass and zone behaviour), `eeschema.html` the symbol-library and
+  field-inheritance behaviour, `cli.html` the full `kicad-cli` reference.
+  **Consult it before asserting anything about DRU syntax, `kicad-cli` flags, or
+  `Update Symbols from Library`.** Tags interleave the prose, so strip them before matching a
+  phrase — a windowed `grep -oE '.{160}foo.{160}'` silently finds nothing:
+  `python3 -c "import re,html,sys;print(re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',open(sys.argv[1]).read()))))" pcbnew.html | grep -o '.\{200\}custom rule.\{400\}'`
+  Do **not** vendor a copy into the repo: it duplicates 62 MB and goes stale against the binary
+  the moment the package updates. The manual only *names* the traps recorded here (e.g.
+  "Remove fields if not in library symbol", "net name pattern") — the consequences that
+  actually bit this project are in `HISTORY.md`, not upstream.
+  Not installed and absent from `kicad-doc-en`: the `.kicad_sch`/`.kicad_pcb` s-expr format
+  spec (upstream dev docs; incomplete and lagging — our own files are better ground truth) and
+  the IPC API bindings (`kipy`), which no workflow here uses.
 
-**Panel-name mapping.** Our rail names follow the PMIC, the panel datasheet does not.
-`VDDH` (PMIC, gate positive) is the panel's **`VGG`**; **`VDD_BUFF_B` feeds the panel's `VDD`**.
-`VEE`, `VPOS`, `VNEG` and `VCOM` are the same word on both sides. Use the PMIC name for rails
-and the E Ink name for connector signals — see `KC1_REWORK.md` §2.
+### The toolbox — prefer these over hand-parsing
 
-**Both logic rails are independently selectable (as-built 2026-08-07).** `U4` is a
-**dual-supply level translator**, so the host side and the panel side have separate supplies
-and separate jumpers. This supersedes the 2026-07-31 single-`VDD_BUFF` arrangement, which
-belonged to the single-supply `SN74AVC16244` (`U3`) that `U4` replaced.
+Run `--help` on any of them. All are read-only unless noted.
 
+| Tool | Answers | Gates? |
+|---|---|---|
+| `board_query.py` | resolved board questions: `patterns`, `widths`, `nets`, `pads`, `refs`, `bom` | `patterns`/`widths`/`bom` exit 1 |
+| `drc.py` | full DRC, all three severities **plus which checks are disabled outright** | exit 1 on error |
+| `check_layout.py` | what DRC cannot express: track runts, segments off 45°, acute (acid-trap) corners, pad-entry offsets. ⚠ Via-grid and mid-diagonal-via rules are in its `DROPPED` set — off by choice, not missing | exit 1 on new findings |
+| `crtyd_pad.py` | track-to-foreign-courtyard padding, which DRC never checks | reports |
+| `board_guard.py` | is it safe to write this file right now | exit 1 |
+| `board_status.py` | regenerates `STATUS.md`'s live block | `--check` |
+| `gen_j6_table.py` | regenerates `HOST_HEADER.md` §2 from `J6` pad nets | `--check` |
+| `doc_lint.py` | volatile facts in `CLAUDE.md`/`REFERENCE.md` | exit 1 |
+| `check_bom.py` · `sync_mpn.py` · `make-fab.sh` | BOM/order-code integrity, MPN push, fab package | — |
+
+- ⚠ **A netclass `track_width` is a drawing default, not a constraint.** Nothing re-widens
+  copper already routed when a net changes class, so every netclass fix leaves the old thin
+  segments behind, silently. Bare DRC will not tell you — it took `(constraint track_width …)`
+  rules in `scratch-001.kicad_dru` to make it look at all. Run `board_query.py widths` after
+  any netclass change; it sees this without DRC, and unlike DRC it reports **length**, which
+  is what distinguishes a neck stub from an unwidened rail.
+  It splits thin copper into **neck** and **run**, because thin is not automatically wrong:
+  `U1`'s signal pads are 0.20 × 0.55 mm, so a 0.3 mm HV track *cannot* enter one and **must**
+  neck down. Only *run* — thin copper not reaching a too-narrow pad within the `--neck`
+  budget — sets the exit code. The split is a heuristic and the budget moves it, so treat run
+  length as a worklist ordering, not a verdict. Design intent: **VBUS supply area 0.5 mm**
+  (`VBUS_USB`/`VBUS_IN`/`VBUS_HOST` — the bare `VBUS` net is *not* among them), PMIC output
+  rails **0.3 mm**, necking to 0.2 mm only at `U1`.
+- Prefer `board_query.py` over parsing s-expr whenever the question is "what did KiCad
+  actually resolve this to": netclass membership is the product of pattern matching, explicit
+  assignment and precedence, and re-deriving that by hand is how you get a confidently wrong
+  answer.
+- **A pre-commit hook gates every commit** (`tools/hooks/pre-commit`, symlinked into
+  `.git/hooks/`). It runs DRC and `check_layout.py` on the *staged* board against
+  `tools/layout-baseline.json`, blocking on **new** findings only — the baseline accepts what
+  already exists, so it never blocks on the standing backlog. It also checks the two generated
+  doc blocks and the doc lint. Accept new layout findings deliberately with
+  `--update-baseline`; bypass once with `git commit --no-verify`.
+  ⚠ Anything that copies a `.kicad_pcb` elsewhere must copy `scratch-001.kicad_dru` and
+  `.kicad_pro` beside it under the **same basename** — KiCad resolves custom rules and
+  netclasses by filename. Without them DRC silently drops every escape-area relaxation and
+  reports a flood of phantom clearance errors.
+
+### Never co-edit — use `board_guard.py`
+
+KiCad and Claude Code operate on the **same files**. KiCad rewrites the entire
+`.kicad_sch` / `.kicad_pcb` on save and will clobber external edits made while it holds
+unsaved changes. **"Ask the user" is not a protocol** — it failed exactly as conventions do
+(`HISTORY.md` 2026-08-05). Use the guard, every time:
+
+```bash
+python3 tools/board_guard.py check scratch-001.kicad_pcb   || exit 1   # before reading
+S=$(python3 tools/board_guard.py stamp scratch-001.kicad_pcb)
+# ... read, compute the edit ...
+python3 tools/board_guard.py verify scratch-001.kicad_pcb "$S" || exit 1  # before writing
 ```
-+3V3 → PMIC VIN3P3/V3P3 → +3V3_EPD ─┬─ R53 0R0 → +3V3_BUFF →┬─ J4.1 ┐         ┌ J8.1 ─┬
-                                     │                       │        ├ shunt   ├       │
-                                     └─ U5 LP5912 → +1V8_EPD │        │         │       │
-                                            └ R52 0R0 → +1V8_BUFF →┴─ J4.3 ┘         └ J8.3 ─┘
 
-  J4.2 → VDD_BUFF_A  (host side)          J8.2 → VDD_BUFF_B  (panel side)
-           ├── U4 VCCA  pins 31, 42                 ├── J2.6  panel VDD
-           ├── U4 1DIR/2DIR  pins 1, 24             ├── U4 VCCB  pins 7, 18
-           └── C26/C27 100n + C29 1u                └── C23/C25 100n + C36 1u
-```
+A `PreToolUse` hook (`tools/hooks/guard_kicad_writes.py`) makes calling it non-optional for
+`Write`/`Edit` on a KiCad file and for `Bash` commands that both name one and carry a write
+indicator. Two independent signals, because neither alone is sufficient:
 
-**The invariant still holds, on the side that matters: panel `VDD` and the translator's
-panel-side `VCCB` are one node, `VDD_BUFF_B`.** `J2.6`, `U4.7` and `U4.18` sit on it directly,
-with no series part — so panel input thresholds and B-port output levels cannot skew.
+- **Lock files.** KiCad writes `~<filename>.lck` beside a file an editor has open, and
+  `~<project>.kicad_pro.lck` whenever the **manager** is running. ⚠ The project lock does
+  **not** mean the board is open — manager-up-with-pcbnew-closed shows only the `.kicad_pro`
+  lock. Contents are `{"hostname","username"}` with **no pid**, so a crashed KiCad leaves a
+  stale lock indistinguishable from a live one. Advisory, never proof.
+- **The mtime tripwire.** The real protection, and the only one that catches KiCad saving
+  *between* your read and your write. `stamp` then `verify`; if it moved, re-read and redo
+  rather than overwrite. Refuses even when content is byte-identical, and says which case
+  it saw.
 
-**Why splitting the rails is now correct, where it was a defect before.** The old invariant
-existed because a *single-supply* buffer fed from a rail that differed from panel `VDD` created
-a guaranteed back-powering window (`+3V3_EPD` is U5's input, so it is necessarily up before
-`+1V8_EPD`), and `~{OE}` was strapped low so the outputs could not be held Hi-Z through it.
-The `SN74AVC16T245` removes that failure mode by design: it is "fully specified for
-partial-power-down applications using `Ioff`", so `VCCA` and `VCCB` may come up in any order.
-Separate supplies are the entire point of a translator. See `DECISIONS.md` 2026-08-07.
+`_autosave-<name>.kicad_pcb` means KiCad is holding **unsaved** edits — a write from here
+destroys them. `check` treats that as a hard stop.
 
-**Direction and enable are hard-strapped.** Both `DIR` pins tie to `VDD_BUFF_A` (high) and both
-`~{OE}` pins tie to `GND`. Per the datasheet, "a high on `DIR` allows data transmission from A
-to B", so the part runs **A→B, host→panel, always enabled**. `DIR` and `~{OE}` are referenced
-to `VCCA`, which is why they belong on `VDD_BUFF_A` and not `VDD_BUFF_B`. Channel `2A7`/`2B7`
-is unused: `2A7` (pin 27) is grounded as an unused input, `2B7` (pin 22) left open as an
-unused output. That grounded input produces the one accepted ERC `pin_to_pin` warning — the
-symbol must type it `bidirectional` for a '245, so ERC sees a bidirectional pin sharing `GND`
-with a `PWR_FLAG`. It is carried as an **exclusion in `.kicad_pro`** (annotated
-"Unidirectional for this project"), which is why `kicad-cli sch erc` reports 0/0 rather than
-one warning. Harmless as strapped; it would only matter if `DIR` were ever pulled low,
-which no fit option allows.
+⚠ **Moving copper invalidates zone fills.** Fills are stored, not recomputed on load, so a
+via nudged even 5 µm can violate clearance against its own stale plane cutout. Refill after
+any copper edit: `kicad-cli pcb drc --refill-zones --save-board <board>`. That is itself a
+write, so it needs the same guard.
 
-⚠ **`J8` is the header that destroys the panel — not `J4`.** `J8.2` feeds `VDD_BUFF_B` and
-therefore `J2.6`. `3V3` = ED060XC3, `1V8` = ED060KC1, and the KC1's `VDD` absolute max is
-**2.1 V**. `J4` only sets host-side `VCCA`; mis-setting it is a logic-level compatibility
-problem, not a dead panel. **Any silkscreen legend naming a panel family belongs on `J8`.**
-Set `J8` before fitting a panel.
+⚠ **Any guard or lint added here must be narrow enough to survive.** An over-firing guard
+gets switched off, which is worse than no guard — `guard_kicad_writes.py` carries two
+documented false-positive fixes of its own, and `doc_lint.py` matches a closed set of
+phrasings rather than "numbers" for the same reason.
 
-⚠ **Both headers can bridge the rails, so the hazard now exists twice.** Two shunts on `J4`
-*or* on `J8` shorts `+3V3_BUFF` to `+1V8_BUFF` through `R53`+`R52` (both `0R0`) with no current
-limit. **Nothing limits this fault** — both centre pins go straight to their rail with no series
-part. (`R54` is *not* involved: it is `1K5` feeding `D2`, the ~2 mA `VBUS` power LED. Earlier
-revisions of this file said otherwise and were wrong.) Series resistance cannot fix it either:
-`R52`/`R53` carry the whole supply and the droop budget from U5's 1.8 V down to the panel's
-1.7 V minimum is only ~60 mV. Mitigation is procedural — **one shunt only, on each of `J4` and
-`J8`**. A single shunt per header is always safe: `VDD_BUFF_A` and `VDD_BUFF_B` are separate
-nets, so one shunt each cannot bridge anything.
+## Design and layout rules
 
-⚠ **In the `3V3` position the load runs through the PMIC's 10 Ω `V3P3` switch.**
-`U1` pin 46 (`V3P3`, power_out) is `+3V3_EPD`, and `V3P3` is **a switch, not a regulator**.
-`+3V3_BUFF` feeds both `J4.1` and `J8.1`, so whichever selectors sit in `3V3` put their load
-through that 10 Ω — and with both there, both loads. ~30–50 mA drops **300–500 mV**, and
-**the sag tracks bus activity** — a pattern-dependent logic rail. `C29`/`C36` cover the
-switching edge, not sustained draw. Measure `VDD_BUFF_A` and `VDD_BUFF_B` under worst-case
-pattern at bring-up. If it is a problem, moving `R53` to `+3V3` (upstream of the switch) removes
-the 10 Ω, at the cost of the PMIC no longer being able to gate panel `VDD`.
-See `DECISIONS.md` 2026-07-31.
-
-`R52`/`R53` also keep the rails as separate nets for layout (quiet ~8 mA panel rail vs.
-pulsed 40 MHz buffer rail). Do not delete them, and do not add a second link between rails.
-
-## Library structure
-
-- Project-local libraries under `lib/`, registered in `sym-lib-table` and referenced
-  portably via `${KIPRJMOD}`:
-  - `lib/inkwell_ic.kicad_sym` — lib nickname **`Inkwell IC`**; 10 symbols:
-    `TPS65186RGZR` (superseded), **`TPS651851RSLR`** (the as-built PMIC from 2026-08-06,
-    48-VQFN `RSL0048G`), `SN74AUC16244` + derived `SN74AVC16244` (both now unused — `U3` was
-    removed 2026-08-07), **`SN74AVC16T245`** (the as-built translator, `U4`, TSSOP-48 DGG),
-    **`PMEG4010CEJ`** (added 2026-08-09 — SOD-323F alternate for the six `PMEG4010CEH`
-    diodes, stock `Diode_SMD:D_SOD-323F` footprint; see `DECISIONS.md` 2026-08-09),
-    and the LDO family — `TPS7A2633DRVR` (the parent,
-    fixed 3.3 V) plus three derived symbols that all `extends "TPS7A2633DRVR"`:
-    `TPS7A2618DRVR` (1.8 V, added 2026-07-29), and **`TPS7A2533DRVR`** + **`LP5912-1.8DRVR`**
-    (added 2026-08-05 for the as-built parts — see `DECISIONS.md` 2026-08-05).
-    All *fixed* TPS7A26 variants share one pinout; only the *adjustable* `TPS7A2601` differs,
-    in exactly one pin — **pin 2 is `FB` on the adjustable and `NC` on the fixed; pin 4 is `EN`
-    on both.** The adjustable part is **not** the one to use here.
-    ⚠ 3.3 V and 1.8 V are visually identical — marking `1WRP` vs `1X8P`. **Every symbol carries
-    an explicit `MPN` field**; never let the Value field alone distinguish them.
-
-    **The `DRV0006A` land is shared by three TI LDO families, but not all of them fit.**
-    Verified pinouts: `TPS7A25`, `TPS7A26` and `LP591x` are all `1=OUT 2=NC 3=PG 4=EN 5=GND
-    6=IN` — interchangeable. **`TLV757P` is not**: its pin 3 is `GND` and pin 5 is `NC`, and on
-    this board **pin 3 is unconnected**, so a TLV757P would have no ground at all. ⚠ Check the
-    pinout, not the package, before substituting anything into this footprint.
-  - `lib/inkwell_power.kicad_sym` — lib nickname **`Inkwell Power`**; 16 flat-bar power
-    symbols: `+1V8_BUFF`, `+1V8_EPD`, `+3V3`, `+3V3_BUFF`, `+3V3_EPD`, `VBUS`, `VBUS_HOST`,
-    `VBUS_IN`, `VBUS_USB`, `VCOM`, `VDD_BUFF_A`, `VDD_BUFF_B`, `VDDH`, `VEE`, `VNEG`, `VPOS`
-    (`VBUS_SW` was retired); comments stripped for parser compatibility; pin numbers/names hidden
-  - `lib/inkwell_conn.kicad_sym` — lib nickname **`Inkwell Conn`**; the EPD FPC connector,
-    symbol name **`FH34-34S`** (Hirose FH34SRJ-34S, 34-pin 0.5 mm; generic `P1…P34` pins).
-    Plain 0.1" headers use stock `Connector_Generic:Conn_01xNN` + net labels — not custom symbols.
-  - `lib/footprints.pretty/` — footprints, registered in `fp-lib-table` as lib nickname
-    **`Inkwell`**: `RGZ48_4P1X4P1` (PMIC), `DRV0006A` / `DRV0006A_NV` (LDO),
-    `FH34SRJ-34S-0.5SH_1x34-2MP_P0.50mm` (EPD FPC). Symbol Footprint fields use the
-    `Inkwell:` prefix; 0.1" headers use stock `Connector_PinHeader_2.54mm` footprints.
-  - **no sibling `.bak` files.** Git supersedes them; `.gitignore` excludes `*.bak*`. Commit
-    before a risky library edit rather than leaving a `.bak` beside it.
-- Stock symbols/footprints are fine where they fit (e.g. USB-C uses stock
-  `Connector:USB_C_Receptacle_PowerOnly_6P`; passives use `Device:*`, ground `power:GND`).
-
-## Field / value conventions
-
-⚠ **`Tools → Update Symbols from Library` will silently delete every custom field.**
-The option **"Remove fields if not in library symbol"** removes any *instance* field the
-library symbol does not define. Stock `Device:R` / `Device:C` / `Device:Polyfuse` and the stock
-connectors define only Reference / Value / Footprint / Datasheet / Description — so **`MPN`,
-`Voltage`, `Dielectric`, `Tolerance` and `TCR` are wiped from every stock-symbol instance.**
-Parts from the `Inkwell` libraries survive, because those symbols *do* define `MPN`. This
-happened on 2026-07-31 and cost ~200 fields.
-
-- **Untick "Remove fields if not in library symbol".** It is incompatible with this project.
-- Also leave **"Reset fields if empty in library symbol"** unticked — library `Footprint`
-  fields are usually empty, so ticking it wipes all footprint assignments too.
-- To refresh one symbol (e.g. after editing the PMIC geometry), scope it with
-  **"Update symbols matching library identifier"**, not "Update all symbols in schematic".
-
-**`MPN` on stock symbols is inherently per-instance** — one `Device:R` covers 47 different
-values — so it can never live in a library and will always be vulnerable to a resync.
-**`scratch-001-BOM.csv` and `PASSIVES.md` are the source of truth; the schematic fields are a
-convenience copy.** Restore from the BOM, matching on Value so a repurposed designator cannot
-inherit a stale part number.
-
-
-- **Value field:** RKM / IEC 60062 notation — `4K7`, `47R5`, `2u2`. No concatenated
-  value+MPN strings.
-- Ratings, tolerance, and dielectric live in **dedicated fields**, not the Value.
-- **Diodes / semiconductors:** base part number as Value, full ordering code in **MPN**.
-- **Inductors:** RKM Value + saturation current / DCR / MPN in separate fields.
-- Netclass **`HV`** (0.3 mm track / 0.3 mm clearance) for elevated rails — `VDDH`, `VEE`,
-  `VPOS`, `VNEG`, `/PMIC/VB`, `/PMIC/VN` — plus **ten** charge-pump / discharge nodes: the
-  drive and pumped nodes (`Net-(D1-A)`, `Net-(U1-VDDH_DRV)`, `Net-(D5-K)`,
-  `Net-(U1-VEE_DRV)`, `Net-(D3-A)`, `Net-(D6-K)`), the flying-cap midpoints
-  (`Net-(D1-COM)`, `Net-(D5-COM)` — diode-clamped to ~`VDDH`/~`VEE` every cycle; missed by
-  the original six-node list until the 2026-08-07 review), and the discharge stubs
-  (`Net-(U1-VPOS_DIS)`, `Net-(U1-VDDH_DIS)` — at 15 V / 25.22 V DC through their `0R0`s).
-  The feedback taps and `PMIC-VCOM-CTRL` stay Default.
-  ⚠ **Netclass patterns match the FULL hierarchical net name.** Bare `VB`/`VN` matched
-  nothing for weeks, so `/PMIC/VN` at −16 V ran at Default 0.2 mm clearance with DRC
-  silent. An unmatched pattern is not an error. See `DECISIONS.md` 2026-08-03.
-  ⚠ **Fixing the netclass does not fix the copper.** The 0.3 mm *track* half of every netclass
-  is a drawing default that DRC ignored until the two `track width:` rules were added to
-  `scratch-001.kicad_dru` on 2026-08-07 (`severity warning`, **134 standing violations**, so
-  the error-gated pre-commit hook is unaffected — escalate to error once re-routed).
-  Necking to 0.2 mm at `U1`/`U2`/`U5`/`J2` is **mandatory and exempted by courtyard**: `U1`'s
-  signal pads are 0.20 × 0.55 mm and cannot accept a 0.3 mm track.
-  ⚠ **Scope netclass conditions with `hasNetclass()`, never `A.NetClass == 'Default'`** —
+- **Authoring conventions.** Value field in RKM / IEC 60062 notation (`4K7`, `47R5`, `2u2`),
+  never a concatenated value+MPN string. Ratings, tolerance and dielectric go in **dedicated
+  fields**, not the Value. Diodes/semiconductors: base part number as Value, full ordering
+  code in `MPN`. Inductors: RKM Value + saturation current / DCR / MPN in separate fields.
+  Netclass membership and part-selection rules are in `REFERENCE.md`.
+- ⚠ **Netclass patterns match the FULL hierarchical net name.** Bare `VB`/`VN` matched
+  nothing for weeks, so `/PMIC/VN` at −16 V ran at Default clearance with DRC silent. **An
+  unmatched pattern is not an error in KiCad** — it is completely silent. This has bitten the
+  project three times, always the same way: a rename or renumber somewhere else orphans a
+  pattern. **Run `python3 tools/board_query.py patterns` after any re-annotation** — it exits
+  1 and nothing else will tell you. See `HISTORY.md` 2026-08-03, 08-07, 08-11.
+- ⚠ **Fixing the netclass does not fix the copper.** The track half of a netclass is a
+  drawing default; already-routed segments keep their old width. Pair any re-class with a
+  re-route, and check with `board_query.py widths`.
+- ⚠ **Scope netclass DRU conditions with `hasNetclass()`, never `A.NetClass == 'Default'`** —
   every net carries `Default` as a fallback, so that test is true for *every* copper object on
   the board, `HV` included. It would silently disable whatever it scopes.
 - ⚠ **At a 0.5 mm-pitch escape the binding constraint is track-to-track**, not track-to-pad:
-  `width + clearance ≤ pitch`. That caps track width at 0.30 mm at 0.2 mm clearance. `U1`,
+  `width + clearance ≤ pitch`, which caps track width at 0.30 mm at 0.2 mm clearance. `U1`,
   `U4`, `J2` and `J1` each carry a DRU carve-out because their land patterns cannot meet
-  netclass clearance. ⚠ All of these are **refdes-scoped** — a re-annotation kills them
-  silently (the buffer's rule sat dead, scoped to the retired `U3`, from the 2026-08-07 swap
-  until the same-day review caught it). ⚠ At `U1`'s 0.40 mm pitch the binding number is the **diagonal corner gap**
+  netclass clearance. ⚠ **All of these are refdes-scoped, so a re-annotation kills them
+  silently** — the buffer's rule sat dead, scoped to a retired designator, until a review
+  caught it. ⚠ At `U1`'s 0.40 mm pitch the binding number is the **diagonal corner gap**
   between the four corner pad pairs, 0.0768 mm — see the `RSL0048G corner pads` rule, which
   must stay last in `scratch-001.kicad_dru`.
-- **PWR_FLAG** required on `VIN`, `VB`, `VN`, `GND` (single-ground approach → four flags).
-- All five PMIC ground pins (DGND, AGND1/2, PGND1/2) collapse to a **single `GND`** net.
-  ⚠ On the `TPS651851` the exposed pad is **`PBKG`, not ground** — it is die substrate and ties
-  to `/PMIC/VN` at −16 V, along with `PBKG` itself. Do not pour `GND` under it.
-
-## Symbol library status
-
-- **TPS651851RSLR** — 49 pins verified against the datasheet Pin Functions table; the five
-  `*_DIS` discharge pins are typed `passive`. See `TPS651851_REWORK.md` §7 for which are wired.
-- **TPS65186RGZR** (superseded, kept for history) — fully audited. Pin types corrected (VCOM→input, PBKG/EPAD→passive,
-  PWR_GOOD/nINT→open_collector, VIN pins→power_in, NC→no_connect); geometry reworked per
-  KLC S4.1; pins distributed across all four sides. *Open:* pin 2 `~{INT}` overbar not yet
-  applied.
-- **TPS7A2633DRVR** — imported and corrected.
+- ⚠ **`U1`'s exposed pad is `PBKG`, not ground.** It is die substrate and ties to `/PMIC/VN`
+  at −16 V, along with pin 22, so its thermal vias carry −16 V through the ground pours.
+  **Do not pour `GND` under it**, and re-confirm after every zone fill — ERC and DRC both
+  stay green through that failure.
+- Fab/assembly target: **JLCPCB**. Solder: **SAC305** reflow. BOM consistency is a release
+  gate: `board_query.py bom scratch-001-BOM.csv`.
 
 ## Power front-end (as-built)
 
-USB-C `USB_C_Receptacle_PowerOnly_6P` → dual 5.1 kΩ CC Rd → `VBUS` → **`TPS7A2533DRVR`**
-fixed-3.3 V LDO (`U2`; was `TPS7A2633DRVR` until 2026-08-05 — same pinout, same 18 V input,
-300 mA instead of 500 mA). LDO strapping: **EN hard-tied to VIN; `NC` (pin 2) tied to GND for
-thermal; `PG` (pin 3) left UNCONNECTED**; CIN/COUT = 10 µF + 100 nF each.
-**VBUS inrush cap ≤ 10 µF** at the connector.
+USB-C `USB_C_Receptacle_PowerOnly_24P` (`J1`, GCT `USB4085-GF-A`) → dual 5.1 kΩ CC Rd
+(`R7`/`R8`) → `VBUS_USB` → `J7` selector → `VBUS_IN` → `F1` + `Q5` → `VBUS` →
+**`TPS7A2533DRVR`** fixed-3.3 V LDO (`U2`). LDO strapping: **EN hard-tied to VIN; `NC`
+(pin 2) tied to GND for thermal; `PG` (pin 3) left UNCONNECTED**; CIN/COUT = 10 µF + 100 nF
+each. **VBUS inrush cap ≤ 10 µF** at the connector.
 
-⚠ Earlier revisions of this file said "PG/NC tied to GND". That was wrong — only `NC` is
-grounded, verified against pad nets on both `U2` and `U5` (`unconnected-(U2-PG-Pad3)`,
-`unconnected-(U5-PG-Pad3)`). The distinction is not cosmetic: it is what makes `TLV757P`
-unusable in this footprint, because that family puts `GND` on pin 3.
+⚠ Only `NC` is grounded, **not** `PG` — verified against pad nets on both `U2` and `U5`. The
+distinction is not cosmetic: it is what makes `TLV757P` unusable in this footprint, because
+that family puts `GND` on pin 3. See `REFERENCE.md` §Library structure.
 
 **Keep the 18 V input family on `U2`.** It sits directly downstream of USB `VBUS`, where
-hot-plug cable ringing is real. `U5` is different — it is fed from the already-regulated
+hot-plug cable ringing is real. `U5` is different — fed from the already-regulated
 `+3V3_EPD`, so it runs **`LP5912-1.8DRVR`** (12 µVrms against the TPS7A26's 300 µVrms) on the
 rail that feeds panel `VDD` *and* the 40 MHz buffer `VCC`.
-⚠ **Do not move `LP5912` onto a VBUS-fed rail** — its input is 6.5 V recommended / **7 V
-absolute max**.
+⚠ **Do not move `LP5912` onto a VBUS-fed rail** — 6.5 V recommended / **7 V absolute max**.
 
 ## Design log
 
-Every significant decision is recorded in `DECISIONS.md` for traceability. Append to it;
-don't rewrite history. Volatile working state lives in `STATUS.md`.
+Every significant decision is recorded in `HISTORY.md` for traceability, newest last, with
+an index at the top. **Append; do not rewrite history.** Volatile working state lives in
+`STATUS.md`.

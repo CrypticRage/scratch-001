@@ -9,7 +9,7 @@
 # Verified by experiment: a rule scoped to a non-existent refdes and a rule with a deliberately
 # nonsense condition produce byte-identical DRC output to having no rule at all. An unmatched
 # condition is NOT an error, and nothing warns you.
-# Re-annotated back to U1 on 2026-08-07. See DECISIONS.md 2026-08-03 for the first instance of
+# Re-annotated back to U1 on 2026-08-07. See HISTORY.md 2026-08-03 for the first instance of
 # this failure mode, on netclass patterns.
 (rule "fine-pitch escape at U1 (PMIC)"
   (condition "A.memberOfFootprint('U1') || B.memberOfFootprint('U1')")
@@ -148,15 +148,43 @@
 # track physically cannot enter one. U2/U5 (DRV0006A) are 0.30 x 0.45 mm and J2 is a 0.5 mm
 # pitch FPC land. Inside those courtyards the floor drops to the 0.2 mm the pad allows.
 #
-# ⚠ COURTYARD, NOT THE 'u1_escape' RULE AREA. u1_escape is still sized for the old 7x7 RGZ
-# package (17.55 x 11.94 mm against a 6.5 mm courtyard - see the U1 Escape note above), so
-# exempting by it would hide 27 track_width violations that are nowhere near a pad: 73 reported
-# against 100 for the courtyard. Use the courtyard until that area is resized.
+# ⚠ COURTYARD, NOT THE 'u1_escape' RULE AREA - and this is still true, but for a different
+# reason than it used to be. It ORIGINALLY said "u1_escape is sized for the old 7x7 RGZ package
+# (17.55 x 11.94 mm against a 6.5 mm courtyard), so exempting by it would hide 27 track_width
+# violations nowhere near a pad". That objection died on 2026-08-11 when u1_escape was redrawn
+# to 8.590 mm square - the 6.590 mm courtyard plus a uniform 1.0 mm. The ring is now scoped by
+# its OWN rule below, on a pitch justification rather than this pad one; the two are separate
+# constraints and deliberately not merged.
 #
 # opt stays 0.2 mm here so the router defaults to the width the escape can actually take.
 (rule "track width: pad-forced necks"
   (severity warning)
   (condition "A.intersectsCourtyard('U1') || A.intersectsCourtyard('J2') || A.intersectsCourtyard('U2') || A.intersectsCourtyard('U5')")
+  (constraint track_width (min 0.2mm) (opt 0.2mm)))
+
+# U1's escape RING - the 1.0 mm of 'u1_escape' outside U1's courtyard. A track cannot make the
+# 0.3 -> 0.2 mm transition exactly at the courtyard boundary, so the neck necessarily begins
+# outside it and the courtyard rule above cannot see it.
+#
+# ⚠ THE JUSTIFICATION HERE IS PITCH, NOT PADS. Out in the ring the 0.20 x 0.55 mm pads are no
+# longer the binding constraint - the 0.4 mm escape pitch is, via width + clearance <= pitch.
+# Do not let this rule inherit the "pad-forced" wording above; they are different constraints
+# that happen to land on the same 0.2 mm number.
+#
+# ⚠ insideArea() IS AN INTERSECTS TEST, NOT CONTAINMENT - the manual: "returns true if any part
+# of the object is inside the named rule area". A segment that merely clips the ring is therefore
+# exempt over its WHOLE length. Verified acceptable on 2026-08-11: all 12 segments this silences
+# belong to nets that terminate on a U1 pad (VBUS, VNEG, VPOS, VCOM, +3V3, +3V3_EPD, /PMIC/VB,
+# /PMIC/VN, Net-(D3-A), Net-(D6-A), Net-(D9-A)), i.e. every one is a real escape and not a trace
+# routing past U1. The longest is 2.58 mm. ⚠ RE-CHECK THAT if the ring is ever enlarged - it is
+# the whole basis for scoping by area instead of by refdes.
+#
+# ⚠ AREA-SCOPED, so it fails the same silent way the refdes-scoped rules do: delete or rename
+# the 'u1_escape' rule area and this stops matching with no error. 'board_query.py patterns'
+# does NOT cover rule areas - only netclass patterns.
+(rule "track width: U1 escape ring"
+  (severity warning)
+  (condition "A.insideArea('u1_escape')")
   (constraint track_width (min 0.2mm) (opt 0.2mm)))
 
 # severity warning, deliberately, exactly as for track_angle: 134 segments are standing

@@ -1,6 +1,6 @@
 # HAT+ mechanical outlines — RP-008281 §7.1 Fig 2 & Fig 3
 
-Board-outline studies reproduced from **`ref/RP-008281-DS-1-hat-plus-specification.pdf`**
+Board-outline studies reproduced from **`ref/rpi/RP-008281-DS-1-hat-plus-specification.pdf`**
 (Raspberry Pi HAT+ Specification, build 2024-12-05), section 7.1 "Mechanical examples".
 
 | File | Source | Board |
