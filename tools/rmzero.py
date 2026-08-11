@@ -18,7 +18,7 @@ Zero-length copper carries no current and no meaning, but DRC does see it: it re
 
 These are mostly produced by `tools/snap.py` collapsing a near-zero segment onto a single
 grid point, which is why the two run together - but the GUI makes them too, so run this on
-its own after a routing session as well. Precedent: DECISIONS.md 2026-08-04, where seven
+its own after a routing session as well. Precedent: HISTORY.md 2026-08-04, where seven
 were removed board-wide, and 2026-08-05, where three more appeared twice in one session.
 
 Usage:  python3 tools/rmzero.py BOARD [--apply] [--force]

@@ -2,7 +2,7 @@
 """Snap sub-micron coordinate residue on track endpoints, via centres and footprint origins.
 
 The GUI editing path keeps generating coordinates a few tens of nanometres off grid - see
-DECISIONS.md 2026-08-04 and 2026-08-05, where the same `122.800057, 120.550057` signature
+HISTORY.md 2026-08-04 and 2026-08-05, where the same `122.800057, 120.550057` signature
 reappeared a session apart. This clears it. Expect to re-run it after any routing session.
 
 Covers track endpoints, via centres AND footprint origins - the GUI seeds residue into all
@@ -13,7 +13,7 @@ grid line. It is de-noising, not re-placing - nothing is relocated to a coarser 
 deliberate placement changes and the largest possible move is NOISE (0.5 um).
 
 Endpoints sitting on a pad centre are left alone: the land pattern answers to the datasheet,
-not to a grid, and snapping those pulls the track off the pad (DECISIONS.md 2026-08-04).
+not to a grid, and snapping those pulls the track off the pad (HISTORY.md 2026-08-04).
 
 Edits are TEXTUAL, on the numeric tokens only, so the file is otherwise byte-identical - no
 s-expr round-trip, which would risk reformatting the whole board.

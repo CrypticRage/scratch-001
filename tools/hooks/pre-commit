@@ -1,23 +1,83 @@
 #!/usr/bin/env bash
-# scratch-001 layout-discipline gate.
-# Checks the STAGED .kicad_pcb, not the working tree, so a partial commit is
-# judged on what actually lands. Blocks only on findings NOT in the baseline.
+# scratch-001 commit gate: layout discipline + doc/board consistency.
+#
+# Layout checks judge the STAGED .kicad_pcb, not the working tree, so a partial commit is
+# judged on what actually lands. They block only on findings NOT in the baseline.
+#
+# Doc checks run on every commit, board staged or not -- a doc can go stale on its own.
+# They exist because ERC, DRC and board<->schematic parity are all clean whichever pin a
+# net lands on and whatever a status block claims: docs are the one artefact nothing else
+# validates, and on 2026-08-01 that let the J6 pinout drift for nine days.
+# See HISTORY.md 2026-08-10, 2026-08-11.
 #
 # install:  ln -sf ../../tools/hooks/pre-commit .git/hooks/pre-commit
 # bypass :  SKIP_LAYOUT_CHECK=1 git commit ...   (or git commit --no-verify)
 set -uo pipefail
 [ "${SKIP_LAYOUT_CHECK:-0}" = "1" ] && exit 0
 ROOT="$(git rev-parse --show-toplevel)"; cd "$ROOT" || exit 0
+command -v python3 >/dev/null || { echo "pre-commit: no python3, skipping checks"; exit 0; }
+
+rc=0
+
+# ---------------------------------------------------------------- doc checks (always)
+
+# No measured quantity, board coordinate or incident narrative in the files that are
+# supposed to survive a re-layout. Deliberately narrow -- see tools/doc_lint.py.
+if [ -f tools/doc_lint.py ]; then
+  python3 tools/doc_lint.py >/dev/null 2>&1 || {
+    python3 tools/doc_lint.py
+    echo "pre-commit: volatile facts in CLAUDE.md / REFERENCE.md"
+    rc=1
+  }
+fi
+
+# HISTORY.md is append-only; its index must not lag the entries.
+if [ -f tools/gen_history_index.py ]; then
+  python3 tools/gen_history_index.py --check >/dev/null 2>&1 || {
+    echo "pre-commit: HISTORY.md index is stale"
+    echo "pre-commit:   fix with  python3 tools/gen_history_index.py --write"
+    rc=1
+  }
+fi
+
 PCB=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.kicad_pcb$' | head -1)
-[ -z "$PCB" ] && exit 0
-command -v python3 >/dev/null || { echo "pre-commit: python3 not found, skipping layout check"; exit 0; }
+if [ -z "$PCB" ]; then
+  [ $rc -ne 0 ] && echo "
+pre-commit: commit blocked. Bypass with:  git commit --no-verify"
+  exit $rc
+fi
+
+# ------------------------------------------------- doc<->board checks (board staged only)
+
+# HOST_HEADER.md section 2 is generated from J6's pad nets. Content-compared, because a
+# pinout should only ever change deliberately.
+if [ -f tools/gen_j6_table.py ] && [ -f HOST_HEADER.md ]; then
+  python3 tools/gen_j6_table.py --check --board "$PCB" >/dev/null 2>&1 || {
+    echo "pre-commit: HOST_HEADER.md section 2 is stale against $PCB"
+    echo "pre-commit:   fix with  python3 tools/gen_j6_table.py --write"
+    rc=1
+  }
+fi
+
+# STATUS.md's live block. NOT content-compared -- those numbers change on every routing
+# move, and a gate that fires every commit gets switched off. This only asks whether the
+# block was generated from the board being committed.
+if [ -f tools/board_status.py ] && [ -f STATUS.md ]; then
+  python3 tools/board_status.py --check --board "$PCB" >/dev/null 2>&1 || {
+    echo "pre-commit: STATUS.md live-state block is from a different board revision"
+    echo "pre-commit:   fix with  python3 tools/board_status.py --write"
+    rc=1
+  }
+fi
+
+# ---------------------------------------------------------------- layout checks (staged)
 
 # KiCad resolves custom rules (.kicad_dru) and netclasses (.kicad_pro) from files
 # named after the board and sitting beside it. Reproduce that layout in the temp dir,
 # or DRC runs with default rules and reports hundreds of false clearance errors.
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 BASE=$(basename "$PCB" .kicad_pcb); DIR=$(dirname "$PCB")
-git show ":$PCB" > "$TMP/$BASE.kicad_pcb" 2>/dev/null || exit 0
+git show ":$PCB" > "$TMP/$BASE.kicad_pcb" 2>/dev/null || exit $rc
 for ext in kicad_dru kicad_pro; do
   src="$DIR/$BASE.$ext"
   git show ":$src" > "$TMP/$BASE.$ext" 2>/dev/null || \
@@ -27,8 +87,7 @@ STAGED="$TMP/$BASE.kicad_pcb"
 
 echo "pre-commit: layout check on staged $PCB"
 python3 tools/check_layout.py "$STAGED" \
-        --baseline=tools/layout-baseline.json --quiet --as="$PCB"
-rc=$?
+        --baseline=tools/layout-baseline.json --quiet --as="$PCB" || rc=1
 
 if command -v kicad-cli >/dev/null; then
   out=$(kicad-cli pcb drc --severity-error --exit-code-violations \

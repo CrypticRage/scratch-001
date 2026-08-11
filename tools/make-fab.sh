@@ -13,7 +13,7 @@ OUT="fab"; ZIP="$BASE-gerbers.zip"
 #
 # ⚠ Encode it HERE, not by editing fab/*.csv. Those files are generated -- hand-applied
 # exclusions were silently erased by the next run of this script on 2026-08-06, which put
-# a zero-stock J6 into a live JLC parts cart. See DECISIONS.md 2026-08-05 / 2026-08-06.
+# a zero-stock J6 into a live JLC parts cart. See HISTORY.md 2026-08-05 / 2026-08-06.
 # To have JLC hand-solder them instead (their PTH service, quoted separately), empty this.
 HAND_SOLDER="J1,J4,J6,J7,J8"
 rm -rf "$OUT/gerber"; mkdir -p "$OUT/gerber"

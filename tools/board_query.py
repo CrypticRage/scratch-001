@@ -25,7 +25,7 @@ schematic API, so nothing here can see `.kicad_sch`.
 
 `patterns` is the reason this exists. A netclass pattern matching nothing is NOT an error in
 KiCad -- it is silent. That is how `/PMIC/VN` at -16 V ran at Default 0.2 mm clearance for
-weeks behind a bare `VN` pattern (DECISIONS.md 2026-08-03), and how the 2026-08-07 split of
+weeks behind a bare `VN` pattern (HISTORY.md 2026-08-03), and how the 2026-08-07 split of
 `VDD_BUFF` into `VDD_BUFF_A`/`_B` orphaned the `VDD_BUFF` pattern the same way.
 """
 import csv
@@ -342,9 +342,14 @@ def cmd_widths(board, path, args):
               f'neck {neck_mm:5.2f} mm{tail}')
 
     if bad:
+        # DRC *can* see this since the two `track width:` rules landed in the .kicad_dru
+        # (HISTORY.md 2026-08-07) -- but only as warnings, and it reports segment counts
+        # rather than length. Length is what separates a neck stub from an unwidened rail,
+        # which is why this is still the tool to use. The message said "DRC cannot see any
+        # of this" until 2026-08-11, by which point that was simply false.
         print(f'    widths: {sum(r[0] for r in bad):.1f} mm of unjustified thin copper across '
               f'{len(bad)} net(s); {len(rows) - len(bad)} net(s) thin only at pads. '
-              f'DRC cannot see any of this - no track_width constraint in the .kicad_dru.')
+              f'DRC reports these as track_width warnings only, and by count not length.')
         return 1
     print(f'    widths: {len(rows)} net(s) thin only where a pad forces it (neck budget '
           f'{neck_budget} mm)')

@@ -3,7 +3,7 @@
 
 Reads the hook payload on stdin, decides, and prints a PreToolUse decision on stdout.
 Delegates the actual judgement to tools/board_guard.py so there is exactly one
-definition of "safe to write" in this repo -- see DECISIONS.md 2026-08-05.
+definition of "safe to write" in this repo -- see HISTORY.md 2026-08-05.
 
 Why this exists: "never co-edit, ask the user" is a convention, and on 2026-08-05 it
 failed exactly as conventions do. pcbnew was closed when a task began, the user reopened
