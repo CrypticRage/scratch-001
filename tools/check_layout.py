@@ -60,7 +60,7 @@ def load(path):
             dx=px*math.cos(r)-py*math.sin(r); dy=px*math.sin(r)+py*math.cos(r)
             pads.add((round(ox+dx,6),round(oy+dy,6)))
             # Pad ANGLES are absolute in this file - the footprint rotation is already
-            # folded in (DECISIONS.md 2026-08-01). Pad POSITIONS are relative and rotate.
+            # folded in (HISTORY.md 2026-08-01). Pad POSITIONS are relative and rotate.
             # Adding oa here is the known-wrong model that once claimed 88 phantom shorts.
             sz=kid(pd,'size'); lay=kid(pd,'layers') or []; rr=val(pd,'roundrect_rratio')
             padgeo.append(dict(c=(ox+dx,oy+dy), a=float(a[3]) if len(a)>3 else 0.0,
@@ -305,7 +305,7 @@ def check(path):
     # the shorter lies entirely inside the longer, so it contributes nothing. Invisible on
     # screen - it sits exactly under another track - and well above any runt threshold, so
     # neither the eye nor track-runt finds it. KiCad's track_angle reports these as 0 deg
-    # but misses the case where a third segment shares the joint (DECISIONS.md 2026-08-05).
+    # but misses the case where a third segment shares the joint (HISTORY.md 2026-08-05).
     for pt,lst in idx.items():
         by=defaultdict(list)
         for i,e in lst:
@@ -412,6 +412,22 @@ def check(path):
 # drop the block. (2026-08-05)
 ADVISORY = {'via-off-any-grid','via-off-anchor-grid'}
 
+# Switched OFF at the user's call, 2026-08-11: not reported, not counted, not gated, not
+# baselined. Kept as a name list rather than deleted code so re-enabling is one edit.
+#
+# Why: volume without a decision attached. Via grid placement was already ADVISORY above for
+# exactly this reason, and the two grid rules trade findings between themselves - snapping a
+# via off "any grid" just moves it to "anchor grid", so the pair reported 54 findings that a
+# clean sweep turned into 34 without a single via being wrong. `via-mid-diagonal` is the same
+# shape: a via mid-run on a diagonal is a routing style, and on this board the calls it flags
+# are deliberate (the EPD series-resistor fan-out passes straight through its vias by design -
+# see the track_angle note in scratch-001.kicad_dru).
+#
+# ⚠ NOT dropped: `grid-noise`. It is the trigger for `tools/snap.py` - it is what tells you a
+# routing session left sub-micron residue behind, and it is one aggregate line, not a list.
+# Add it here if that changes.
+DROPPED = {'via-mid-diagonal', 'via-off-any-grid', 'via-off-anchor-grid'}
+
 def fingerprint(F):
     """Stable identity per finding. Aggregate rules keep a count instead."""
     fp=defaultdict(int); loc=set()
@@ -452,7 +468,7 @@ def main():
     for a in sys.argv[1:]:
         if a.startswith('--baseline='): bl=a.split('=',1)[1]
         if a.startswith('--as='): label=a.split('=',1)[1]
-    F=check(path)
+    F=[f for f in check(path) if f[0] not in DROPPED]
     if '--update-baseline' in sys.argv:
         out=bl or 'tools/layout-baseline.json'
         json.dump(fingerprint(F),open(out,'w'),indent=1)
@@ -463,8 +479,10 @@ def main():
         try: base=json.load(open(bl))
         except FileNotFoundError:
             print(f"no baseline at {bl} - run with --update-baseline first"); return 1
-        # stale baseline entries for now-advisory rules must not count as "fixed"
-        base['located']=[x for x in base['located'] if x.split('|')[0] not in ADVISORY]
+        # stale baseline entries for now-advisory or dropped rules must not count as "fixed"
+        base['located']=[x for x in base['located']
+                         if x.split('|')[0] not in ADVISORY and x.split('|')[0] not in DROPPED]
+        for r in DROPPED: base['counted'].pop(r, None)
         new=[x for x in cur['located'] if x not in set(base['located'])]
         grew=[(k,v,base['counted'].get(k,0)) for k,v in cur['counted'].items()
               if v > base['counted'].get(k,0)]
