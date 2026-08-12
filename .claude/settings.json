@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "hooks": {
     "PreToolUse": [
       {
@@ -12,6 +13,93 @@
           }
         ]
       }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(cd:*)",
+
+      "Bash(python3:*)",
+      "Bash(.venv/bin/python:*)",
+      "Bash(lib/.venv/bin/python:*)",
+
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(file:*)",
+      "Bash(stat:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(sed:*)",
+      "Bash(awk:*)",
+      "Bash(echo:*)",
+      "Bash(printf:*)",
+      "Bash(sort:*)",
+      "Bash(uniq:*)",
+      "Bash(cut:*)",
+      "Bash(tr:*)",
+      "Bash(nl:*)",
+      "Bash(diff:*)",
+      "Bash(cmp:*)",
+      "Bash(xxd:*)",
+      "Bash(jq:*)",
+      "Bash(column:*)",
+      "Bash(strings:*)",
+      "Bash(basename:*)",
+      "Bash(dirname:*)",
+      "Bash(realpath:*)",
+      "Bash(du:*)",
+      "Bash(date:*)",
+      "Bash(which:*)",
+      "Bash(pgrep:*)",
+      "Bash(ps:*)",
+      "Bash(xargs:*)",
+      "Bash(timeout:*)",
+      "Bash(mkdir -p:*)",
+
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git branch:*)",
+      "Bash(git blame:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git cat-file:*)",
+      "Bash(git describe:*)",
+      "Bash(git stash list:*)",
+      "Bash(git submodule status:*)",
+      "Bash(git remote -v)",
+
+      "Bash(kicad-cli version)",
+      "Bash(kicad-cli sch export:*)",
+      "Bash(kicad-cli sch erc:*)",
+      "Bash(kicad-cli pcb export:*)",
+      "Bash(kicad-cli sym:*)",
+      "Bash(kicad-cli fp:*)",
+
+      "Bash(pdftotext:*)",
+      "Bash(pdftoppm:*)",
+      "Bash(pdfimages:*)",
+      "Bash(pdfinfo:*)",
+      "Bash(qpdf:*)",
+      "Bash(identify:*)",
+      "Bash(magick:*)",
+      "Bash(convert:*)",
+
+      "Read(//usr/share/doc/kicad/help/en/**)"
+    ],
+    "ask": [
+      "Bash(git commit:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)"
     ]
   }
 }
