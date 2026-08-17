@@ -286,7 +286,9 @@ bidirectional pin sharing `GND` with a `PWR_FLAG`.
 
 ⚠ **There is no `R44`–`R48` in this chain.** The fifteen 33R0 parts are `R31`–`R43` plus
 `R49` and `R55`; the fifteen 150R0 parts are `R15`–`R27` plus `R29` and `R30`. `R28` is a
-100K0 on the PMIC sheet and `R44`/`R45` are 100K0 there too — not bus parts.
+100K0 on the PMIC sheet; `R44` and `R46` are the 0R0 PMIC straps added in the 2026-08-17
+`J6` re-pinout (`PMIC-PWRUP`→`GND`, `+3V3`→`PMIC-VCOM-CTRL`) and `R45` no longer exists —
+none of them bus parts.
 
 Power/ground pins, for decoupling placement: `VDD_BUFF_A` on pads **1, 24, 31, 42**;
 `VDD_BUFF_B` on pads **7, 18**; `GND` on pads 4, 10, 15, 21, 25, 27, 28, 34, 39, 45, 48.

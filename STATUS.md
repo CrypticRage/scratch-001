@@ -13,7 +13,7 @@ generated.
 
 <!-- BEGIN GENERATED: live-state -- tools/board_status.py, do not hand-edit -->
 
-<!-- board-sha: 33dd58a407d1e7a2 -->
+<!-- board-sha: c7eacabd27edc486 -->
 
 | | |
 |---|---|
@@ -23,7 +23,7 @@ generated.
 | Track widths | widths: 0.9 mm of unjustified thin copper across 2 net(s); 14 net(s) thin only at pads. DRC reports these as track_width warnings only, and by count not length. |
 | BOM vs board | bom: 109 placed footprints all accounted for (4 excluded by attribute) |
 | Layout checks | 5 finding(s) across 4 rule(s) |
-| Courtyard padding | tracks closer than 0.1 mm to a foreign courtyard: 56 |
+| Courtyard padding | tracks closer than 0.1 mm to a foreign courtyard: 52 |
 | `HOST_HEADER.md` §2 | gen_j6_table: HOST_HEADER.md §2 matches the board. |
 
 Regenerate with `python3 tools/board_status.py --write`. Every figure above is the
@@ -42,19 +42,22 @@ goes stale within the hour.
 
 ## Blocking — settle before more copper
 
-- [ ] ⛔ **`J6` re-pinout to the FRDM-IMX93 map** — the host decision settled 2026-08-14
-      (`HISTORY.md`): FRDM only, 8-bit bus, PMIC signals on the header, ED060KC1, 60 Hz.
-      Target wiring: **`inkwell_hat_host_interface.md` §3.2**, the wiring of record;
-      **`HOST_HEADER.md` §2b is the full 40-pin rewire worklist** (as-built → target per
-      pin, 2026-08-17).
-      ⚠ The fix previously recorded here (move `CONN-XCL`/`CONN-D6` to Pi 36/38 around the
-      ESP32-C6 conflicts) was Waveshare-specific and is **superseded — do not execute it**.
-      `PMIC-SDA`/`SCL`/`WAKEUP`/`~{PMIC-INT}` already sit on their target pins; the delta is
-      the `CONN-*` block plus `PMIC-VCOM-CTRL`/`PWRUP` → straps and `PMIC-PWR-GOOD` → Pi 36.
-      Afterwards regenerate `HOST_HEADER.md` §2 (`gen_j6_table.py`) and run
-      `python3 tools/board_query.py patterns`.
-      ⚠ **Settle before any further right-side routing** — it re-routes the `J6` → buffer fan
-      and the corridor above `J4`/`J8`.
+- [x] ✅ **`J6` re-pinout to the FRDM-IMX93 map — LANDED 2026-08-17** (`HISTORY.md`).
+      Verified 40/40 against `inkwell_hat_host_interface.md` §3.2 from board pad nets;
+      straps `R44`/`R46` in place; §2 regenerated; §2b worklist deleted. Residuals below:
+      the `PMIC-SCL` runt (blocks the next commit) and the `gen_j6_table.py` host columns.
+
+- [ ] ⛔ **New `check_layout` runt from the re-route — fix before committing.** A 6 µm
+      kink on `PMIC-SCL`, F.Cu; deliberately NOT baselined, so the pre-commit hook blocks
+      until it is deleted (or consciously accepted). `python3 tools/check_layout.py
+      scratch-001.kicad_pcb --baseline=tools/layout-baseline.json` shows it.
+
+- [ ] **`gen_j6_table.py` still emits the retired Waveshare host columns** — `HOST_HEADER.md`
+      §2's `Waveshare P6` / `Host GPIO` / load columns are host-history and their ⛔/⚠ marks
+      now sit on wrong signals. Teach the generator the FRDM P11 map (pad, LCDIF role, load
+      note — data verified 2026-08-17 against `SPF/DNP-94611_B2.pdf`, tabulated in
+      `inkwell_hat_host_interface.md` §3.1), and rewrite `HOST_HEADER.md` §6–§8 as
+      host-history in the same pass.
 
 ## Layout
 

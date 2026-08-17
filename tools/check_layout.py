@@ -64,7 +64,7 @@ def load(path):
             # Adding oa here is the known-wrong model that once claimed 88 phantom shorts.
             sz=kid(pd,'size'); lay=kid(pd,'layers') or []; rr=val(pd,'roundrect_rratio')
             padgeo.append(dict(c=(ox+dx,oy+dy), a=float(a[3]) if len(a)>3 else 0.0,
-                               shape=pd[3], w=float(sz[1]), h=float(sz[2]),
+                               shape=pd[3], type=pd[2], w=float(sz[1]), h=float(sz[2]),
                                rr=float(rr) if rr else 0.25, layers=set(lay[1:]),
                                net=val(pd,'net') or '', ref=ref, num=pd[1]))
     segs=[]
@@ -168,6 +168,19 @@ def sep(a,b):
 def is_diag(a): return abs((a % 90) - 45) < ANG_TOL
 def on45(a):    return min(a % 45, 45 - (a % 45)) < ANG_TOL
 def T(p):       return (round(p[0],4), round(p[1],4))
+
+def seg_x(a,b,c,d):
+    """Intersection of segments ab and cd: (point, u) with u the parameter along cd,
+    or (None, None). Parallel/collinear pairs return None - a trace running ALONG a
+    gate line is entering pads, which the caller's in_pad test already exempts."""
+    r=(b[0]-a[0], b[1]-a[1]); s=(d[0]-c[0], d[1]-c[1])
+    den=r[0]*s[1]-r[1]*s[0]
+    if abs(den)<1e-12: return None,None
+    t=((c[0]-a[0])*s[1]-(c[1]-a[1])*s[0])/den
+    u=((c[0]-a[0])*r[1]-(c[1]-a[1])*r[0])/den
+    if -1e-9<=t<=1+1e-9 and -1e-9<=u<=1+1e-9:
+        return (a[0]+t*r[0], a[1]+t*r[1]), u
+    return None,None
 
 def pt_seg(p,a,b):
     """distance from point p to segment ab"""
@@ -292,6 +305,41 @@ def check(path):
                           f"net {s['net']}, {s['layer']}, pad {pd['ref']}.{pd['num']} - "
                           f"{s['w']:.2f} mm trace enters off-centre and overhangs the pad edge "
                           f"by {over*1000:.0f} um (it would fit centred)"))
+
+    # --- traces threading a 0.1-in connector must run dead-centre between pins ----
+    # Between two pins of a 2.54 mm header the free gap is ~0.84 mm; a 0.2 mm trace
+    # fits with margin either way, so DRC stays silent until the netclass floor is
+    # actually hit - but every micron off the midline is clearance donated from one
+    # pin to the other for nothing. Requested as a gate 2026-08-17.
+    # A "gate" is the segment between two pad centres exactly one pitch apart, on any
+    # footprint with >=2 plated TH pads whose minimum pad spacing is the 2.54 mm pitch
+    # (that is what "a 0.1-in connector" means structurally - no refdes list to rot).
+    # A crossing inside either pad's copper is a pad entry, not a thread - exempt.
+    PITCH=2.54; PITCH_TOL=0.02; GATE_TOL=0.005
+    byref=defaultdict(list)
+    for pd in padgeo:
+        if pd['type']=='thru_hole': byref[pd['ref']].append(pd)
+    seen_gate=set()
+    for ref,pds in sorted(byref.items()):
+        if len(pds)<2: continue
+        dmin=min(math.dist(p['c'],q['c']) for i,p in enumerate(pds) for q in pds[i+1:])
+        if abs(dmin-PITCH)>PITCH_TOL: continue
+        gates=[(p,q) for i,p in enumerate(pds) for q in pds[i+1:]
+               if abs(math.dist(p['c'],q['c'])-PITCH)<=PITCH_TOL]
+        for s in segs:
+            for p,q in gates:
+                x,u=seg_x(s['a'],s['b'],p['c'],q['c'])
+                if x is None: continue
+                if in_pad(x,p) or in_pad(x,q): continue
+                off=abs(u-0.5)*math.dist(p['c'],q['c'])
+                if off<=GATE_TOL: continue
+                key=(ref,p['num'],q['num'],s['net'],s['layer'],T(x))
+                if key in seen_gate: continue      # polyline vertex ON the gate line
+                seen_gate.add(key)
+                F.append(('pin-gate-offset', T(x),
+                          f"net {s['net']}, {s['layer']}, threads {ref} pins "
+                          f"{p['num']}/{q['num']} {off*1000:.0f} um off the midline "
+                          f"(centre is {(p['c'][0]+q['c'][0])/2:.3f},{(p['c'][1]+q['c'][1])/2:.3f})"))
 
     if swallowed:
         F.append(('track-runt-in-pad', None, f"{swallowed} runt(s) lie wholly inside their own "
@@ -502,7 +550,8 @@ def main():
     by=defaultdict(list)
     for rule,loc,det in F: by[rule].append((loc,det))
     order=['track-overlap','inductor-trace-off-top','inductor-trace-via',
-           'via-mid-diagonal','via-off-any-grid','track-runt-spill','pad-entry-offset','track-runt','segment-off-45',
+           'via-mid-diagonal','via-off-any-grid','track-runt-spill','pad-entry-offset',
+           'pin-gate-offset','track-runt','segment-off-45',
            'acute-corner','via-off-anchor-grid','track-runt-in-pad','grid-noise']
     # Anything not in `order` still prints, at the end. Without this a new rule is counted in
     # the summary and gated against the baseline but NEVER DISPLAYED - it took a deliberate

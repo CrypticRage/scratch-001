@@ -12,7 +12,7 @@ Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the
 
 <!-- BEGIN GENERATED: index -- tools/gen_history_index.py, do not hand-edit -->
 
-**89 entries.** Newest last — this log is append-only. Regenerate this index with `python3 tools/gen_history_index.py --write` after appending.
+**92 entries.** Newest last — this log is append-only. Regenerate this index with `python3 tools/gen_history_index.py --write` after appending.
 
 
 **2026-07-01**
@@ -147,6 +147,9 @@ Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the
 
 **2026-08-17**
 - [33 Ω / 150 Ω network re-derived at 40 MHz / 1.8 V: both values stand](#2026-08-17-33-150-network-re-derived-at-40-mhz-18-v-both-values-stand)
+- [J6 re-pinout landed: the board is FRDM-IMX93-wired](#2026-08-17-j6-re-pinout-landed-the-board-is-frdm-imx93-wired)
+- [J6→U4 corridor tidied: belt at even pitch, vias rowed](#2026-08-17-cont-j6u4-corridor-tidied-belt-at-even-pitch-vias-rowed) *(cont.)*
+- [pin-gate centring: new `check_layout` rule + 11 J6 threads fixed](#2026-08-17-cont-pin-gate-centring-new-checklayout-rule-11-j6-threads-fixed) *(cont.)*
 
 <!-- END GENERATED: index -->
 
@@ -5318,3 +5321,90 @@ check out across it, so the open item closes with no BOM or layout change. Recor
 "sized at ~18–19 MHz" warnings in `PANEL_AND_PMIC.md` §5 and `SIGNAL_CONDITIONING.md` stop
 propagating; the residual — `XCL`↔data skew at 40 MHz through `U4` + 33 Ω — moves to the
 bring-up measurement list.
+
+## 2026-08-17 — J6 re-pinout landed: the board is FRDM-IMX93-wired
+
+Rewired by hand in the GUI from the `HOST_HEADER.md` §2b worklist (deleted with this entry —
+§2 is regenerated and is again the single wiring table) and verified from board pad nets:
+**all 40 pins match `inkwell_hat_host_interface.md` §3.2** — the byte on `DISP_DATA00..07`,
+`XCL` on `DISP_CLK` (Pi 27, regaining the adjacent `GND` at Pi 25 that the 2026-08-01
+routing pass lost), the six controls on data bits 14/16/18–21, `PMIC-PWR-GOOD` on Pi 36.
+
+`PMIC-VCOM-CTRL` and `PMIC-PWRUP` left the header for PMIC-sheet straps: **`R46`** (new)
+0R0 `+3V3` → `VCOM_CTRL`, so VCOM follows the sequencer, and **`R44`** 0R0 `PWRUP` → `GND`,
+power-up commanded by the `ACTIVE`/`STANDBY` I²C bits. ⚠ `R44` is a **changed identity**,
+not a new part — it was a 100K0 pull; `R45` (its 100K0 partner) was deleted outright. BOM
+rows, `REFERENCE.md` designator notes and `SIGNAL_CONDITIONING.md` follow in this commit.
+
+Verified after the re-route: DRC clean · ERC 0 errors (the one documented `2A7` exclusion) ·
+all 29 netclass patterns still match · `U1` pin 22 and every EPAD via still net `/PMIC/VN` ·
+thin-copper backlog unchanged (same two nets, `Net-(U1-VDDH_DIS)` and `VNEG`). One **new**
+`check_layout` finding, a 6 µm track-runt kink on `PMIC-SCL` (F.Cu) — left OUT of the
+baseline deliberately so the pre-commit hook forces the fix; the five findings accepted at
+checkpoint `be28224` remain open in `STATUS.md`.
+
+**Why:** executes the 2026-08-14 host decision end to end. Recorded here because the strap
+designators changed meaning (`R44`) and because `gen_j6_table.py` still emits the retired
+Waveshare host columns — §2's last three columns are host-history until the generator
+learns the FRDM P11 map (`STATUS.md` open item).
+
+## 2026-08-17 (cont.) — J6→U4 corridor tidied: belt at even pitch, vias rowed
+
+Scripted edit under `board_guard.py` (post-re-pinout tidy, user-requested). Two changes:
+
+**The J4/J8–J6 belt runs at a uniform 0.55 mm pitch** — `D5`/`D6`/`XOE`/`SPV`/`D0` on
+F.Cu at y 80.80/81.35/81.90/82.45/83.00, `CKV`'s B.Cu run joining at 80.80 (was
+80.30–82.45 at gaps of 0.65/0.50/0.45/0.55, with `D5` 0.26 mm inside `J6`'s courtyard —
+now clear of it). The U4-side 45° diagonals are invariant under a belt-Y shift (each bend
+slides along its own diagonal), so the fan spacing into `U4` is untouched by construction.
+
+**Five of the seven corridor vias now sit in one row at y = 88.50** — `D0` 159.70,
+`CKV` 161.25, `MODE1` 162.10, `D7` 163.55, `XCL` 171.25. The two strays are load-bearing,
+not sloppiness: **`D2`'s via must stay north (82.75)** because `XCL`'s B.Cu diagonal
+crosses `D2`'s column at y = 84.0, and **`D0`'s second via stays south (90.10)** because
+its B.Cu bypass has to clear the row vias it runs past. `MODE1`'s B.Cu approach flipped to
+enter its via from the north; the rebuild also removed `D0`'s 50 µm B.Cu stub.
+
+⚠ **Lesson, cheap this time:** the first pass placed `MODE1`'s via from clearance numbers
+computed with a 0.5 mm via diameter — these vias are **0.6 mm** (the survey output said so,
+one line above the number that got used). Five DRC clearance errors at exactly the
+predicted-wrong gaps; caught by the immediate post-edit DRC, fixed by re-deriving at
+r = 0.3. Verify with the numbers the board reports, not the ones remembered.
+
+Verified after: DRC 0/0, `check_layout` no new findings, patterns 29/29, widths backlog
+unchanged, `U1` EPAD still `/PMIC/VN`, courtyard-padding count unchanged. Zones refilled
+both saves (`kicad-cli pcb drc --refill-zones --save-board`).
+
+## 2026-08-17 (cont.) — pin-gate centring: new `check_layout` rule + 11 J6 threads fixed
+
+**New gated rule `pin-gate-offset`** (user-requested): on any footprint with ≥2 plated
+through-hole pads whose minimum pad spacing is the 2.54 mm pitch — that is what "a 0.1-in
+connector" means structurally, so there is no refdes list to rot — every track crossing the
+gate between two adjacent pad centres must cross within 5 µm of the midpoint. Crossings
+inside either pad's copper are pad entries, exempt. Rationale: the free gap between header
+pins is ~0.84 mm, so a 0.2 mm trace fits with margin either way and DRC stays silent until
+the netclass floor is hit — but every micron off the midline is clearance donated from one
+pin to the other for nothing.
+
+First run found **11 threads, all on `J6`, 9–61 µm off** — `WAKEUP`, `~{INT}`, `PWR_GOOD`,
+`XSTL`, `D3`, `D4`, `MODE1`, `CKV`, `SPV`. All nine nets re-centred: each escape now bends
+at (midline, 77.5) — dead centre between both pin columns *and* the two pin rows — with the
+downstream 45° bend absorbing the shift on its own line. Rule now reports zero; the gate is
+live for every future commit via the pre-commit hook's baseline check.
+
+Two implementation notes worth keeping:
+
+- **The pcbnew delete-and-recreate path segfaulted** on this batch (it had worked for the
+  corridor respace earlier the same day). Fallback that worked: match the 27 segments in the
+  s-expr by endpoint proximity and rewrite only their `start`/`end` spans — uuids, nets,
+  widths untouched. ⚠ A crashing script piped through `grep -v` exits with grep's status —
+  the failure was invisible to `&&` and the un-edited board sailed on to the refill step.
+  Check `$?` of the *script*, not the pipeline, before trusting a board edit happened.
+- **`J6`'s land pattern sits 0.2 µm off the metric grid** (pad columns at x.xx12 — the
+  footprint placement carries +0.0002 mm). Midlines computed from rounded pad positions
+  produced bends at 77.5002, which `grid-noise` correctly flagged as sub-micron residue.
+  The fix derives midlines from exact pad centres out of the file, not from display-rounded
+  dumps. The rule self-adjusts if the footprint is ever re-placed cleanly.
+
+Verified after: DRC 0/0 · `check_layout` no new findings (`pin-gate-offset` 0) · patterns
+29/29 · BOM clean · `U1` EPAD still `/PMIC/VN` · zones refilled at every save.

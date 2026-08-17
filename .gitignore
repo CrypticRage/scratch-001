@@ -36,3 +36,6 @@ __pycache__/
 
 # scratchmark generator output - regenerable, see lib/SCRATCHMARK.md section 7
 lib/out/
+
+# jlcpcb
+jlcpcb

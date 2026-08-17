@@ -36,7 +36,11 @@ letter you remember**. Current, read off the schematic:
 ⚠ **Gone, and their letters mean something else now:** `J3` (deleted), the old `J4`
 `Conn_01x16` ECP5 bench input (deleted 2026-07-30), the old `J6` panel-SPI break-out
 (deleted 2026-07-29), `U3` (the single-supply buffer, replaced 2026-08-07), `D5` and `D8`
-(charge-pump diode rework). There is no `C28`, `R10`, `R46`–`R48` either.
+(charge-pump diode rework), `R45` (the old 100K0 PMIC pull, deleted in the 2026-08-17 `J6`
+re-pinout). There is no `C28`, `R10`, `R47`, `R48` either.
+⚠ **`R44` changed identity in the same re-pinout:** 100K0 pull → **0R0 strap,
+`PMIC-PWRUP` to `GND`**. Its new partner `R46` (0R0, `+3V3` to `PMIC-VCOM-CTRL`) straps
+VCOM to follow the sequencer. Both PMIC control functions are now I²C-driven, off `J6`.
 
 
 ## Rail naming
