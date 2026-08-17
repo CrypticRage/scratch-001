@@ -173,11 +173,25 @@
 #
 # ⚠ insideArea() IS AN INTERSECTS TEST, NOT CONTAINMENT - the manual: "returns true if any part
 # of the object is inside the named rule area". A segment that merely clips the ring is therefore
-# exempt over its WHOLE length. Verified acceptable on 2026-08-11: all 12 segments this silences
-# belong to nets that terminate on a U1 pad (VBUS, VNEG, VPOS, VCOM, +3V3, +3V3_EPD, /PMIC/VB,
-# /PMIC/VN, Net-(D3-A), Net-(D6-A), Net-(D9-A)), i.e. every one is a real escape and not a trace
-# routing past U1. The longest is 2.58 mm. ⚠ RE-CHECK THAT if the ring is ever enlarged - it is
-# the whole basis for scoping by area instead of by refdes.
+# exempt over its WHOLE length. ⚠ RE-CHECK THAT whenever the ring moves OR THE BOARD IS
+# RE-ROUTED - it is the whole basis for scoping by area instead of by refdes, and re-routing
+# invalidates it just as surely as resizing does.
+#
+# Re-derived 2026-08-14 against the restored ring (8.5 mm square, 131.65..140.15 x
+# 100.65..109.15 = U1's 6.5 mm courtyard + 1.0 mm). The 2026-08-11 figures this replaces - "all
+# 12 segments, every one terminating on a U1 pad, longest 2.58 mm" - no longer hold, and had
+# already stopped holding BEFORE the ring was restored: the 2026-08-10 layout pass ran long B.Cu
+# signal runs straight past U1. The area now clips 125 sub-0.3 mm segments, 77 of which do NOT
+# terminate on a U1 pad.
+#
+# THAT 77 IS MOSTLY NOISE, and reading it as the finding is the trap. This rule can only silence
+# a net that HAS a 0.3 mm floor to silence - one in HV / Power / VCOM. The three worst strays,
+# PMIC-VCOM-CTRL at 28.2 mm, PMIC-SDA at 26.0 mm and PMIC-SCL at 24.7 mm, are all Default at a
+# 0.2 mm floor, so exempting them changes nothing; all three are clipped even by a
+# courtyard-sized area, so shrinking the ring would not shed them either. The exemptions that
+# actually bite are 14 nets, longest /PMIC/VN at 5.20 mm over 3 segments, then VBUS at 5.05 mm.
+# Short escape-fan copper, so the scoping argument survives - but on 14 nets and 5.20 mm now,
+# not 12 segments and 2.58 mm. Re-derive with a courtyard/ring sweep, not by eye.
 #
 # ⚠ AREA-SCOPED, so it fails the same silent way the refdes-scoped rules do: delete or rename
 # the 'u1_escape' rule area and this stops matching with no error. 'board_query.py patterns'

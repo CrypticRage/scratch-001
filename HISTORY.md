@@ -12,7 +12,7 @@ Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the
 
 <!-- BEGIN GENERATED: index -- tools/gen_history_index.py, do not hand-edit -->
 
-**83 entries.** Newest last — this log is append-only. Regenerate this index with `python3 tools/gen_history_index.py --write` after appending.
+**89 entries.** Newest last — this log is append-only. Regenerate this index with `python3 tools/gen_history_index.py --write` after appending.
 
 
 **2026-07-01**
@@ -137,6 +137,16 @@ Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the
 - [via-grid and mid-diagonal-via checks switched off in `check_layout.py`](#2026-08-11-via-grid-and-mid-diagonal-via-checks-switched-off-in-checklayoutpy)
 - [Nine missing datasheets fetched; five remain, and one of those matters](#2026-08-11-cont-nine-missing-datasheets-fetched-five-remain-and-one-of-those-matters) *(cont.)*
 - [BOM drift closed; the diode rows now match the board](#2026-08-11-cont-bom-drift-closed-the-diode-rows-now-match-the-board) *(cont.)*
+- [the rest of `check_layout`: seven mechanical findings cleared, two acute corners accepted](#2026-08-11-the-rest-of-checklayout-seven-mechanical-findings-cleared-two-acute-corners-accepted)
+- [courtyard padding relaxed to 0.1 mm, and `crtyd_pad.py` was double-counting](#2026-08-11-courtyard-padding-relaxed-to-01-mm-and-crtydpadpy-was-double-counting)
+- [`crtyd_pad.py` given a `check_layout`-shaped CLI and a `--worklist` mode](#2026-08-11-crtydpadpy-given-a-checklayout-shaped-cli-and-a---worklist-mode)
+
+**2026-08-14**
+- [U1 closed out: a netless VN pour, a stray keepout, and the escape area restored](#2026-08-14-u1-closed-out-a-netless-vn-pour-a-stray-keepout-and-the-escape-area-restored)
+- [Host interface settled for the first Inkwell HAT board: FRDM-IMX93, 8-bit KC1 bus, 60 Hz](#2026-08-14-host-interface-settled-for-the-first-inkwell-hat-board-frdm-imx93-8-bit-kc1-bus-60-hz)
+
+**2026-08-17**
+- [33 Ω / 150 Ω network re-derived at 40 MHz / 1.8 V: both values stand](#2026-08-17-33-150-network-re-derived-at-40-mhz-18-v-both-values-stand)
 
 <!-- END GENERATED: index -->
 
@@ -5018,3 +5028,293 @@ release gate (2026-08-06) passes for the first time since the diode rework.
 appear to need a `BAT54S` datasheet, which is a part the board does not have. **A stale BOM
 row generates phantom work in every check that reads the BOM** — worth remembering, since the
 BOM is the source of truth for part numbers.
+
+## 2026-08-11 — the rest of `check_layout`: seven mechanical findings cleared, two acute corners accepted
+
+`check_layout.py` **9 → 2 findings across 4 → 1 rule**, board unchanged at **0 errors /
+0 warnings / 0 unconnected**. All four gates exit 0.
+
+**Deleted (3) — copper carrying nothing.** Two GND stubs (28 µm and 7 µm) tying a run's end to
+a stitching via, and a 35 µm `VCOM` spur. The `VCOM` one is the interesting case: nothing sits
+at its far end — no via, no pad, and `VCOM` has no zone — so it should read as dangling, and
+DRC never flagged it. The reason is that at 0.20 mm wide the parent diagonal's **end cap
+extends 100 µm past its own endpoint** and swallows the entire 35 µm spur. Buried copper is
+connected copper as far as DRC is concerned.
+
+⚠ **Deleting a stub that reached a via is not enough on its own, and the first attempt proved
+it.** Dropping the two GND stubs left their runs ending 28/7 µm short of the via centres, and
+DRC immediately raised two `track_not_centered_on_via` errors — **a clean check_layout traded
+for a dirty DRC**. The via has to come to the run: both were stitching vias with no other
+segment attached, so they moved onto the run ends and both checkers went quiet. Any "remove the
+runt" fix must ask what the runt was reaching.
+
+**Moved (4).** `PMIC-SCL`'s vertical went x 134.8701 → 134.9000, deleting the 42 µm 45° jog
+that existed only to reach a via 30 µm to its right; the run now lands dead-centre on **both**
+pad `R11.2` and the via. `EPD-XLE` and `BUFF-XLE` each had a diagonal spanning dx 2.20 against
+dy 2.25 — off true 45° by 0.64°, **the same 0.05 mm error twice**, left over from the XLE
+re-route; moving only the elbow fixed the angle and left both far ends untouched. `Net-(D6-A)`'s
+0.30 mm vertical spanned x 142.875..143.175 against pad `D6.2` ending at 143.150, a 25 µm
+overhang; 50 µm left clears it, with the elbow moving the same 50 µm in both axes so the entry
+into the pad centre stays exactly 45°.
+
+**Accepted, not fixed: the two `acute-corner` findings** — `GND` at the via (170.25, 94.05) and
+`+3V3_EPD` at pad `U5.4`. Both are 45° included angles, and both vertices sit **on a via or a
+pad**, which is the benign case. Two 0.30 mm tracks leaving a common vertex 45° apart have
+their inner edges cross at **0.392 mm** from that vertex, so the copper is *solid* out to there
+and only then does a V open — and the GND via's own 0.300 mm radius, and `U5.4`'s land, sit
+inside that solid region. There is no sharp enclosed apex for etchant to stagnate in; the void
+opens monotonically outward at 45°. Chamfering either corner remains available, but it would be
+a routing change made for a checker rather than for the board. They stay in the baseline, so
+they do not gate.
+
+## 2026-08-11 — courtyard padding relaxed to 0.1 mm, and `crtyd_pad.py` was double-counting
+
+Requirement dropped from **0.2 mm to 0.1 mm** between track copper and any foreign courtyard,
+at the user's call. `tools/crtyd_pad.py`'s default follows, so `board_status.py` — which calls
+it with no threshold — reports against the live requirement. A threshold can still be passed as
+`argv[2]`.
+
+⚠ **The scan was comparing tracks against courtyards on the OTHER SIDE of the board.** The loop
+built one list of courtyards from both `F.CrtYd` and `B.CrtYd` and then measured every track
+against all of them, never checking the track's own layer. A `B.Cu` track was therefore scored
+against a top-side courtyard it cannot physically approach — they are separated by the whole
+board thickness.
+
+**It roughly doubled every figure: 146 → 54 at 0.1 mm, 223 → 112 at 0.2 mm.** The standing
+"223 courtyard violations" carried in `STATUS.md` was never real.
+
+⚠ **This is the second time the same bug appeared today**, in two independently written
+checkers — the first was an ad-hoc `H3`/`H4` vs `J6` check that reported violations which
+turned out to be `F.CrtYd` against `B.CrtYd`. Anything comparing copper to courtyards must
+filter by side *first*; it is the easiest thing in this codebase to get wrong, because the
+result looks plausible and simply reports too much.
+
+**Reading the output.** A negative distance is **overlap**, not proximity: the track's copper
+lies inside the courtyard box by that amount. −0.150 is a 0.30 mm track whose centreline is
+inside; −0.250 a 0.50 mm one. Routing under a passive is ordinary practice, so these are a
+worklist ordering, not a defect list. Current shape at 0.1 mm: **20 actual overlaps, 24 between
+0.00 and 0.05 mm, 10 between 0.05 and 0.10 mm.**
+
+⚠ Distances are measured to the courtyard **bounding box**, not the courtyard polygon, so a
+non-rectangular courtyard over-reports. Conservative in the safe direction, and left as-is.
+
+## 2026-08-11 — `crtyd_pad.py` given a `check_layout`-shaped CLI and a `--worklist` mode
+
+The scan produced a number but not a plan. It now produces a plan, and its CLI matches
+`check_layout.py` so the two are driven the same way: optional positional board (defaults to
+the first `.kicad_pcb` in the directory), `--quiet`, `--baseline=PATH`, `--update-baseline`.
+The threshold is `--pad=MM`, with the old bare positional still honoured so existing
+invocations and `STATUS.md`'s wording keep working.
+
+`--worklist` groups by footprint, worst footprint first, and each row carries what you need to
+act: **how far the track must move**, its width and layer, and **which face of the footprint it
+is crowding** (`left` / `below` / `right/above` / `inside`). Ordering is by worst offence per
+group, so the list reads top-to-bottom as the order you would actually work it.
+
+The default output keeps a severity split — overlaps / 0 to half-pad / half-pad to pad — so
+"54" is never read as 54 equal problems. Current shape: **20 overlaps, 24 under 0.05 mm,
+10 between 0.05 and 0.10 mm.**
+
+⚠ **The summary line must stay first and must contain the word "courtyard".**
+`board_status.py`'s `tool()` helper takes the *first* line matching its `want=` string and
+quotes it verbatim into `STATUS.md`. Print anything else containing "courtyard" ahead of it and
+the generated status silently reports the wrong figure.
+
+**Exit codes:** 1 on any finding without a baseline; with `--baseline`, 1 only on findings not
+in it. ⚠ **No baseline was written.** Creating one accepts all 54 standing findings and makes
+the checker report "clean" from then on — that is a deliberate act of accepting a backlog, and
+it belongs to the user, not to the tool that happens to be able to do it. Verified working
+both ways: writing one gave "clean against baseline" / exit 0, and re-running at `--pad=0.2`
+against it surfaced 58 new findings / exit 1. Then the baseline was deleted.
+
+## 2026-08-14 — U1 closed out: a netless VN pour, a stray keepout, and the escape area restored
+
+Three separate defects around `U1`, none of which DRC named as such until each was pulled apart.
+
+**The B.Cu thermal pour was not connected because it had no net.** `u1_vn_pad` carried no
+`(net ...)` at all, and a netless pour keeps clearance from *everything* — it had fragmented
+into **21 islands totalling 5.6 mm²** threading between the very vias it exists to land on.
+Assigning `/PMIC/VN` collapses it to **one solid 17.625 mm² polygon**, the full 4.2 × 4.2 mm
+exposed pad, landing all 16 thermal vias. ⚠ Those vias are not vias: they are `thru_hole`
+instances of **`U1` pad 49**, so anything scanning `(via ...)` for `/PMIC/VN` finds nothing and
+concludes the vias are missing. The zone outline was never wrong — a non-greedy regex over the
+point list truncates it to three points and invents a triangle that is not in the file.
+
+**A stray hard keepout was blocking the escape fan.** There were *two* `U1` rule areas:
+`u1_escape` and `u1_escape_1`, the latter F.Cu-only with `tracks/vias/pads not_allowed` — a real
+keepout, not a DRU carve-out. It was the sole source of all **23 `items_not_allowed` errors**,
+including every pad-49 via and six `/PMIC/VN` escape segments. The `_1` is KiCad's duplicate-name
+suffix; it was an accident of re-creating the area. Deleted.
+
+**Both escape rule areas had been dead since 2026-08-10.** `git` places their deletion in
+`fd1276e` ("third layout pass, right side unfinished"), which silently killed the four DRU rules
+scoped to `u1_escape` / `j2_escape` by name — the same failure mode the file's own comments warn
+about for refdes scoping, and the reason `board_query.py patterns` exists. ⚠ **It does not cover
+rule areas**, only netclass patterns, so nothing on this board would have caught it.
+
+**Escape sizing was settled by measurement, not by the documented number.** The concern was that
+enlarging the area would sweep vias into a 0.15 mm carve-out and relax HV clearances by accident.
+Sweeping four candidate sizes and measuring every pair the carve-out would silence: the worst
+silenced gap is **0.2019 mm at every size tested**. Going from a courtyard-sized area to
+courtyard + 1.0 mm captures 10 more vias but adds only pairs at **0.25 mm and above** (worst:
+VBUS against VNEG at 0.250 mm, 20 V). So the enlargement does not deepen the exposure, it only
+covers more of the fan, and the ring was restored to the documented **courtyard + 1.0 mm**
+(8.5 mm square, 131.65..140.15 × 100.65..109.15). The `U1` corner pads are unaffected either way
+— their 0.0768 mm pairs are pad-to-pad within `U1` and belong to the `RSL0048G corner pads` rule.
+
+Net effect: DRC **84 errors → 0**, unjustified thin copper 3.3 mm → 0.9 mm, `check_layout` clean
+against its baseline, all 29 netclass patterns still matching.
+
+### ⚠ An unbalanced `.kicad_pcb` silently deletes every zone after the damage
+
+The first attempt at the resize rewrote the polygon with a non-greedy regex,
+`(?s)(\(polygon\s*\(pts\s*)(.*?)(\s*\)\s*\))`. Against `... (xy A B)\n)\n)` the `.*?` stops at the
+first `)` whitespace `)` it can find, so the trailing group swallows **both** the closer of the
+last `(xy ...)` and the closer of `(pts ...)`, and `(polygon` is never closed. The file went one
+`)` short.
+
+**KiCad does not reject that file.** It loads it, drops everything structurally orphaned by the
+damage, and `kicad-cli pcb drc --save-board` then writes the truncation back to disk. Both
+`GND_plane` and `GND_plane_In2` — and `u1_vn_pad`, all three of which follow `u1_escape` in the
+file — were gone. **1073411 bytes → 674934.**
+
+⚠ **The DRC error count moved in the reassuring direction.** Errors went 84 → 1, because deleting
+both ground planes deletes the clearance violations against them. Read alone it looked like a
+clean sweep. The only signals were **`0 → 60 unconnected items`** and **56 `via_dangling`
+warnings** naming GND vias all over the board, far from `U1` — the tell that a plane, not
+anything local, had vanished.
+
+**`board_guard.py` cannot catch this and is not meant to.** Its mtime tripwire guards against
+*KiCad* writing between a read and a write; here the corruption was self-inflicted and the stamp
+verified correctly right up to the bad write. The guard's scope is co-editing, not correctness.
+
+Recovered from a byte-exact pre-edit copy taken before the first write (md5-verified against the
+guard stamp's size). **Take that copy before any scripted board edit** — `git` is not a fallback
+here, the working tree had a rework in it and `HEAD` was hours stale.
+
+Rules adopted for scripted `.kicad_pcb` edits, and the reason each exists:
+
+- **Slice s-exprs with a paren-balanced reader, never a regex.** Non-greedy matching across
+  nested parens is off by one closer in exactly the common case.
+- **Assert `count('(') == count(')')` before writing**, and re-assert after every individual
+  edit, not once at the end — it localises which edit did it.
+- **Assert the zone inventory** (names present, before and after) — the count is what actually
+  catches a silent structural drop.
+- **Dry-run on an isolated copy and round-trip it through `kicad-cli --save-board` first**, with
+  `.kicad_dru` and `.kicad_pro` copied alongside under the same basename, then re-read the zone
+  list out of the *saved* file. KiCad's own re-save is the only real proof the structure parsed
+  the way it was meant to.
+- **Check unconnected items, not just the error count.** A falling error count can mean copper
+  was destroyed.
+
+### Ring exemption figures corrected in `scratch-001.kicad_dru`
+
+The `track width: U1 escape ring` comment claimed "all 12 segments this silences terminate on a
+`U1` pad, longest 2.58 mm", with a ⚠ to re-check if the ring were ever enlarged. Re-derived:
+the area clips **125** sub-0.3 mm segments, **77** not terminating on a `U1` pad.
+
+⚠ **That 77 is mostly noise, and reading it as the finding is the trap.** The rule can only
+silence a net that has a 0.3 mm floor to silence — one in HV / Power / VCOM. The three worst
+strays (`PMIC-VCOM-CTRL` 28.2 mm, `PMIC-SDA` 26.0 mm, `PMIC-SCL` 24.7 mm) are all Default at a
+0.2 mm floor, so exempting them is a no-op, and all three are clipped even by a courtyard-sized
+area — shrinking the ring would not shed them. Real exemptions: **14 nets, longest `/PMIC/VN` at
+5.20 mm**, then VBUS at 5.05 mm. Short escape-fan copper, so the scoping argument survives on its
+merits; only its numbers were stale.
+
+⚠ The stale figures had gone stale **before** the ring was restored — the 2026-08-10 pass routed
+long B.Cu signal runs straight past `U1`. The comment's re-check trigger has been widened from
+"if the ring is ever enlarged" to **"whenever the ring moves or the board is re-routed"**.
+
+## 2026-08-14 — Host interface settled for the first Inkwell HAT board: FRDM-IMX93, 8-bit KC1 bus, 60 Hz
+
+Decision, superseding the two-host plan of `inkwell_hat_host_interface.md` rev 2–3 (that
+file, now rev 6, holds the full analysis; its §3.2 is the wiring of record for the `J6`
+re-pinout):
+
+- **Host: FRDM-IMX93 only.** Waveshare ESP32-P4 support dropped, and with it the four
+  host-variant 0 Ω selector pairs and the ⛔ ESP32-C6 conflict fix in `STATUS.md`
+  (move `CONN-XCL`/`CONN-D6` to Pi 36/38) — that fix solved a Waveshare-only problem and
+  must not be executed.
+- **Bus: 8-bit on the Pi header, PMIC signals kept on the header.** The rev-3 PMIC
+  austerity (strap everything, poll, test pads) was Waveshare pin scarcity; on the FRDM,
+  `WAKEUP`/`~{PMIC-INT}` stay on their as-built pins 8/10, `PWR_GOOD` gets pin 36, and only
+  `VCOM_CTRL`/`PWRUP` remain straps — by control-scheme choice, not scarcity.
+- **Panel: ED060KC1. Phase rate: 60 Hz** (panel documented max 85 Hz). At 60 Hz the
+  panel-nominal 40 MHz mode-3 XCL closes with ~42 % of every row idle — rev 3's
+  "start timing work at 45 MHz" pressure is gone. Compositor budget relaxes to
+  18.3 A55 cycles/pixel on one core (12.9 at 85 Hz).
+
+**Why:** LCDIF on the FRDM is the lowest-risk continuous-drive engine (existing DRM path,
+one AXI consumer, no M33 firmware required for board 1), and single-host wiring deletes
+the selector complexity and the C6 conflicts wholesale rather than routing around them.
+60 Hz trades phase rate for compositor headroom on what is now the binding budget.
+
+Evaluated and deferred (recorded in `inkwell_hat_host_interface.md` §7):
+
+- **16-bit bus, generally.** Foreclosed for the KC1 by its 8-line FFC and on FlexIO by the
+  missing `FLEXIO[12]/[19]/[21]/[26]` muxes — but **not** by P11 pin count: the FRDM header
+  carries the complete 24-bit LCDIF bus (`GPIO_IO00..27`), a premise correction worth
+  keeping (`SPF-94611_B2.pdf` sheet 20 + IOMUX table).
+- **ED103TC2** (10.3", 1872×1404, 16-bit, 40-pin `196033-40041`, `VDD` 3.3 V). A 16-bit
+  LCDIF map fits P11 (22 of 24 data lines, one frame-rate control on an LED-loaded pin);
+  output timing comfortable at 33.33 MHz mode-3 SDCK; but it is LCDIF-only (no FlexIO
+  fallback), the 60 Hz compositor budget of 10.8 A55 cycles/pixel is *tighter* than the
+  KC1 at 85 Hz, and the TPS651851's CP2 (`VEE`) 15 mA rating against the panel's IGL max
+  of 28.78 mA is unresolved. Future-board option, not board 1.
+
+Also answered along the way: **`MODE1` is not a static strap** — in KC1 mode-3 timing it is
+the gate-driver OE envelope (GDOE), pulsed per frame, and the LCDIF plan drives it as a
+framebuffer bit. The `STATUS.md` question closes with no pin reclaimed (moot under
+FRDM-only pin abundance anyway).
+
+## 2026-08-17 — 33 Ω / 150 Ω network re-derived at 40 MHz / 1.8 V: both values stand
+
+Closes the oldest open electrical question on the board (`PANEL_AND_PMIC.md` §5): the series
+network was sized at ~18–19 MHz for the ED060XC3 and had never been re-derived at the KC1's
+40 MHz, nor at 1.8 V drive. Prompted by the question "are the series resistors dialed in for
+an XCL rate that hits 60–85 Hz phase rate?" — answer: yes, with no value changes.
+
+**The XCL ↔ phase-rate map** (KC1 mode-3 timing table, `ref/epd/ED060KC1-V2.pdf`): one line
+is LSL 14 + LBL 8 + LDL 362 + LEL 51 = **435 XCL clocks**; one frame is FSL 2 + FBL 4 +
+FDL 1072 + FEL 4 = **1082 lines**. With datasheet-default blanking:
+
+    phase rate = f_XCL / (435 × 1082) = f_XCL / 470 670
+
+60 Hz → 28.2 MHz · 84.99 Hz → 40.0 MHz (the table's own FR row, confirming the formula) ·
+45 MHz ceiling → 95.6 Hz. CKV never binds: 92 kHz line rate at 40 MHz against `fckv` max
+200 kHz. The whole check therefore reduces to the 40 MHz / 25 ns-period corner; everything
+below it only relaxes.
+
+**33 Ω series termination — correct at 1.8 V.** The `SN74AVC16T245` B port at VCC 1.65 V
+specs VOH ≥ 1.2 V at −8 mA and VOL ≤ 0.45 V at 8 mA — both ≈56 Ω worst-case output
+impedance, ~25–30 Ω typical. R + Z_out spans ≈58–89 Ω against the ~55–65 Ω of an
+uncontrolled 0.2 mm trace over ground: the typical case is source-matched almost exactly,
+the worst case overdamped — the safe direction (monotonic, no overshoot toward the panel's
+2.1 V `VDD` ceiling). Worst-case edge: 89 Ω into ~15 pF (panel pin + FPC + ~3 cm trace +
+tap stub — the KC1 specs no input capacitance, so the load is an estimate) → τ ≈ 1.3 ns,
+10–90 % ≈ 3 ns, against a 12.5 ns half-period: ~9 ns of flat top on `XCL`. The lines stay
+electrically short (~0.3 ns propagation vs 2–3 ns edges), so reflections settle inside the
+edge and the exact value is second-order — the 2026-08-07 "left alone" argument, now with
+numbers behind it. Dropping to 22 Ω to offset the higher 1.8 V Z_out would vanish inside
+the Z_out / Z0 tolerance spread.
+
+**150 Ω tap isolation — survives the re-check.** With `J5` DNP it is invisible (a ~3 mm
+stub behind 150 Ω). With an analyzer attached (~10–13 pF input) the tap-node pole sits
+≈90–100 MHz — edges arrive smeared but a 40 MHz clock still crosses threshold — and the
+branch reflects ≈360 Ω onto the live bus at 40 MHz against the 58–89 Ω source, costing
+≈0.3–0.5 ns of edge. Lower would sharpen the tap view by ringing the bus; higher would
+starve the tap. 150 Ω remains the right compromise.
+
+**What the resistors cannot close: channel skew at 85 Hz.** At 40 MHz the panel's 11 ns
+data setup + 11 ns hold consume 22 of 25 ns, leaving **3 ns** — and the '16T245 specs tpd
+0.5–4.4 ns (VCCA 3.3 V → VCCB 1.8 V; 0.5–4.8 ns at 1.8 V/1.8 V) with no `tsk(o)`. Same-die,
+same-conditions skew is far tighter than the process min–max, and all 15 lines carry
+identical networks so slew tracks, but on paper 85 Hz closure remains the bench measurement
+2026-08-07 already called for. At 60 Hz (`tcy` 35.4 ns) the slack is 13.4 ns and timing
+closes trivially — the board-1 operating point (2026-08-14) is guaranteed by the numbers.
+
+**Why:** the 60–85 Hz window maps one-to-one onto XCL 28.2–40 MHz, and both resistor values
+check out across it, so the open item closes with no BOM or layout change. Recorded so the
+"sized at ~18–19 MHz" warnings in `PANEL_AND_PMIC.md` §5 and `SIGNAL_CONDITIONING.md` stop
+propagating; the residual — `XCL`↔data skew at 40 MHz through `U4` + 33 Ω — moves to the
+bring-up measurement list.

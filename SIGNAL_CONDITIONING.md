@@ -30,13 +30,11 @@ the datasheet was in hand. On the ED060XC3 (758×1024, exactly half the pixels) 
 No controlled-impedance stackup, so stub + termination discipline carries the signal integrity
 instead — and at 40 MHz that discipline is load-bearing rather than precautionary.
 
-> **Two open re-checks this file does not yet reflect** — see `PANEL_AND_PMIC.md` §5:
-> - The **33 Ω / 150 Ω network was sized at ~18–19 MHz** and needs re-checking at 40 MHz.
-> - The bus may stop being a **3.3 V** bus. Panel `VDD` is **1.8 V (2.1 max)**, so the buffer
->   VCC is moving to a selectable 1.8 V / 3.3 V rail. At 1.8 V the AVC static drive falls
->   **12 mA → 4 mA**, which lands directly on the 33 Ω series network and the 40 MHz `XCL`
->   edge. Re-derive the termination for whichever rail is selected; do not assume the 3.3 V
->   numbers carry over.
+> **Both former open re-checks closed 2026-08-17** (`HISTORY.md`): the 33 Ω / 150 Ω network
+> was re-derived at the KC1's 40 MHz and at 1.8 V drive — **both values stand**. R + Z_out
+> (≈56 Ω worst-case at 1.8 V) brackets the trace Z0, and the 150 Ω tap pole sits ≈100 MHz.
+> Residual: the 85 Hz `XCL`↔data skew bench check (`PANEL_AND_PMIC.md` §5 bring-up list).
+> The 18–19 MHz sizing warnings that remain in the historical sections below are superseded.
 
 ## Diagram
 

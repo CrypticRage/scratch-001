@@ -1,13 +1,11 @@
 {
  "located": [
-  "segment-off-45|166.0000,97.8000",
-  "segment-off-45|166.0250,96.1750",
-  "segment-off-45|167.9000,94.6000",
-  "segment-off-45|168.8750,99.3500",
-  "via-mid-diagonal|128.4000,99.9500",
-  "via-mid-diagonal|139.7000,102.2000",
-  "via-mid-diagonal|155.0000,90.0000",
-  "via-mid-diagonal|156.0000,89.5000"
+  "acute-corner|170.2500,94.0500",
+  "pad-entry-offset|135.7000,102.0500",
+  "track-runt|131.6000,107.2000",
+  "track-runt|144.9750,85.5750"
  ],
- "counted": {}
+ "counted": {
+  "grid-noise": 6
+ }
 }

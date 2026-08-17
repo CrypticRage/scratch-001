@@ -2,6 +2,8 @@
 PartNumber	Display	Touch	Audio	Device Support
 Resolu-tion	Display Port	Display Panel	View Angle	Touch Type	Touch Port	Toughened Glass Panel	Optical Bonding	Spe-
 aker	Signal Output	Pi	JETSON NANO	PC
+
+
 SPI DISPLAYS
 PROS: low price.
 CONS: low refresh rate & resolution, supports Raspberry Pi only, requires Raspberry Pi 40PIN GPIO (the SPI bus), poor compatibility with Raspberry Pi system.
@@ -21,6 +23,8 @@ CONS: supports Raspberry Pi only, requires Raspberry Pi 40PIN GPIO.
 4inch DPI LCD (C)	720×720	DPI	IPS	170°	Capacitive	I2C	√	√	×	×	√	×	×
 5inch DPI LCD	800×480	DPI	IPS	160°	–	–	×	×	×	×	√	×	×
 7inch DPI LCD	1024×600	DPI	IPS	170°	–	–	×	×	×	×	√	×	×
+
+
 DSI DISPLAYS
 PROS: moderate price, high refresh rate, leaves the Raspberry Pi 40PIN GPIO free, better compatibility with Raspberry Pi system.
 CONS: supports Raspberry Pi only.
@@ -73,6 +77,8 @@ CONS: supports Raspberry Pi only.
 11.9inch DSI LCD	320×1480	DSI	IPS	170°	Capacitive	I2C	√	×	×	×	√	×	×
 12.3-DSI-TOUCH-A	720×1920	DSI	IPS	178°	Capacitive	I2C	√	√	×	×	√	×	×
 13.3inch DSI LCD	1920×1080	DSI	IPS	178°	Capacitive	I2C	√	×	×	×	√	×	×
+
+
 HDMI / TYPE-C DISPLAYS
 PROS: high refresh rate, multiple resolution support, multiple devices support, leaves the Raspberry Pi 40PIN GPIO free, better compatibility with Raspberry Pi system.
 CONS: somewhat costly.

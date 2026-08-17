@@ -107,7 +107,7 @@ Run `--help` on any of them. All are read-only unless noted.
 | `board_query.py` | resolved board questions: `patterns`, `widths`, `nets`, `pads`, `refs`, `bom` | `patterns`/`widths`/`bom` exit 1 |
 | `drc.py` | full DRC, all three severities **plus which checks are disabled outright** | exit 1 on error |
 | `check_layout.py` | what DRC cannot express: track runts, segments off 45°, acute (acid-trap) corners, pad-entry offsets. ⚠ Via-grid and mid-diagonal-via rules are in its `DROPPED` set — off by choice, not missing | exit 1 on new findings |
-| `crtyd_pad.py` | track-to-foreign-courtyard padding, which DRC never checks | reports |
+| `crtyd_pad.py` | track-to-foreign-courtyard padding, which DRC never checks. `--worklist` groups it worst-first with the move each track needs | exit 1; `--baseline` for new-only |
 | `board_guard.py` | is it safe to write this file right now | exit 1 |
 | `board_status.py` | regenerates `STATUS.md`'s live block | `--check` |
 | `gen_j6_table.py` | regenerates `HOST_HEADER.md` §2 from `J6` pad nets | `--check` |

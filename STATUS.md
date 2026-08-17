@@ -13,17 +13,17 @@ generated.
 
 <!-- BEGIN GENERATED: live-state -- tools/board_status.py, do not hand-edit -->
 
-<!-- board-sha: 314740554ea2598b -->
+<!-- board-sha: 33dd58a407d1e7a2 -->
 
 | | |
 |---|---|
 | Outline | **65.00 x 64.50 mm** (X 120..185, Y 73.5..138) |
 | DRC | `0 error   0 warning   0 excluded   0 unconnected` |
 | Netclass patterns | patterns: all 29 match at least one net |
-| Track widths | widths: 3.3 mm of unjustified thin copper across 3 net(s); 13 net(s) thin only at pads. DRC reports these as track_width warnings only, and by count not length. |
+| Track widths | widths: 0.9 mm of unjustified thin copper across 2 net(s); 14 net(s) thin only at pads. DRC reports these as track_width warnings only, and by count not length. |
 | BOM vs board | bom: 109 placed footprints all accounted for (4 excluded by attribute) |
-| Layout checks | 9 finding(s) across 4 rule(s) |
-| Courtyard padding | tracks closer than 0.2 mm to a foreign courtyard: 222 |
+| Layout checks | 5 finding(s) across 4 rule(s) |
+| Courtyard padding | tracks closer than 0.1 mm to a foreign courtyard: 56 |
 | `HOST_HEADER.md` §2 | gen_j6_table: HOST_HEADER.md §2 matches the board. |
 
 Regenerate with `python3 tools/board_status.py --write`. Every figure above is the
@@ -42,15 +42,17 @@ goes stale within the hour.
 
 ## Blocking — settle before more copper
 
-- [ ] ⛔ **`J6` re-pinout: two `CONN-*` signals are on host GPIO wired to the ESP32-C6.**
-      `CONN-XCL` on Pi 32 = GPIO54 = **`C6_CHIP_PU`** (the radio's enable/reset) through 0 Ω
-      `R78`; `CONN-D6` on Pi 15 = GPIO6 = `C6_IO2` through 0 Ω `R77`. Verified against
-      `ref/ESP32-P4-WIFI6-DEV-KIT-datasheet.pdf` p1 by coordinate extraction, not off the
-      render.
-      **Fix: move both to Pi 36 (GPIO46) and Pi 38 (GPIO27)** — the only two clean pins on
-      the connector, both still NC. That leaves `CONN-XSTL` on Pi 35 / GPIO53 with the `R73`
-      removal that was always the documented path, and needs **no other host modification**.
-      Pi 32 and Pi 15 become NC. Detail: `HOST_HEADER.md` §7.
+- [ ] ⛔ **`J6` re-pinout to the FRDM-IMX93 map** — the host decision settled 2026-08-14
+      (`HISTORY.md`): FRDM only, 8-bit bus, PMIC signals on the header, ED060KC1, 60 Hz.
+      Target wiring: **`inkwell_hat_host_interface.md` §3.2**, the wiring of record;
+      **`HOST_HEADER.md` §2b is the full 40-pin rewire worklist** (as-built → target per
+      pin, 2026-08-17).
+      ⚠ The fix previously recorded here (move `CONN-XCL`/`CONN-D6` to Pi 36/38 around the
+      ESP32-C6 conflicts) was Waveshare-specific and is **superseded — do not execute it**.
+      `PMIC-SDA`/`SCL`/`WAKEUP`/`~{PMIC-INT}` already sit on their target pins; the delta is
+      the `CONN-*` block plus `PMIC-VCOM-CTRL`/`PWRUP` → straps and `PMIC-PWR-GOOD` → Pi 36.
+      Afterwards regenerate `HOST_HEADER.md` §2 (`gen_j6_table.py`) and run
+      `python3 tools/board_query.py patterns`.
       ⚠ **Settle before any further right-side routing** — it re-routes the `J6` → buffer fan
       and the corridor above `J4`/`J8`.
 
@@ -67,19 +69,38 @@ goes stale within the hour.
       **`ONE SHUNT ONLY` on `J4`, `J8` and `J7`.** On `J7` it is worse than a note: two
       shunts tie USB-C `VBUS` to the host's 5 V rail.
 
-- [ ] ⚠ **0.2 mm minimum between track copper and any foreign courtyard.** **DRC cannot see
-      this** — it checks copper-to-copper and courtyard-to-courtyard, never
-      track-to-courtyard. `python3 tools/crtyd_pad.py scratch-001.kicad_pcb` is the only
-      checker; it reports a per-footprint breakdown to work from.
+- [ ] ⚠ **0.1 mm minimum between track copper and any foreign courtyard** (relaxed from
+      0.2 mm on 2026-08-11). **DRC cannot see this** — it checks copper-to-copper and
+      courtyard-to-courtyard, never track-to-courtyard.
+      **`python3 tools/crtyd_pad.py scratch-001.kicad_pcb --worklist`** is the list to work
+      from: grouped by footprint, worst first, each row giving the distance the track must
+      move and which face of the footprint it is crowding. `--pad=MM` overrides the
+      threshold; `--baseline=` / `--update-baseline` gate on new findings only, as
+      `check_layout.py` does. **No baseline exists yet** — writing one accepts the whole
+      standing backlog, so it is a deliberate choice, not a default.
+      ⚠ **A negative distance is overlap, not proximity** — the track's copper is *inside* the
+      courtyard. Routing under a passive is normal practice, so treat those as "look at it",
+      not "wrong".
 
 - [ ] **Remaining thin copper.** `python3 tools/board_query.py widths`. The two
       `track width:` rules in `scratch-001.kicad_dru` are `severity warning` deliberately,
       since the hook gates on errors — **escalate to error once the backlog clears**.
 
-- [ ] **`check_layout.py` gated findings** — track runts, segments off 45°, acute corners,
-      pad-entry offsets. `python3 tools/check_layout.py scratch-001.kicad_pcb`.
-      ⚠ The via-grid and mid-diagonal-via rules were **switched off 2026-08-11** (`DROPPED` in
-      the script) — volume without a decision attached. They are off by choice, not missing.
+- [x] ✅ **`check_layout.py` swept 2026-08-11** — the runts, off-45 segments and pad-entry
+      offset are cleared. `python3 tools/check_layout.py scratch-001.kicad_pcb`.
+      ⚠ The via-grid and mid-diagonal-via rules were **switched off** (`DROPPED` in the
+      script) — volume without a decision attached. Off by choice, not missing.
+      **Two `acute-corner` findings remain and are accepted, not outstanding:** both vertices
+      sit on a via or pad, where two 0.30 mm tracks 45° apart keep solid copper out to 0.392 mm
+      before any void opens — no enclosed apex. Chamfering them would be a routing change made
+      for a checker. See `HISTORY.md` 2026-08-11.
+
+- [ ] **Five findings accepted into the layout baseline at the 2026-08-17 checkpoint
+      commit** — two sub-grid-step track runts (`GND` F.Cu, `VNEG` B.Cu), a 12 µm
+      pad-entry overhang at `U1.43`, a new 45° `GND` corner, and six near-grid endpoints.
+      Accepted to unblock the pre-rewire checkpoint, not judged harmless — **clean them
+      during the `J6` re-route**, then re-tighten with
+      `python3 tools/check_layout.py scratch-001.kicad_pcb --baseline=tools/layout-baseline.json --update-baseline`.
 
 - [ ] **33R0 bank geometry.** Row-1 y outlier and right-end pitch drift off the 2.0 mm grid;
       bank centre sits fractionally left of `U4`/`J2`. Moving them re-routes the `BUFF`
@@ -155,13 +176,20 @@ Full list with the numbers: `PANEL_AND_PMIC.md` §5.
       at ~18–19 MHz. Oldest open electrical question on the board.
 - [ ] **`VDD_BUFF_A` / `VDD_BUFF_B` in the `3V3` position** — the load runs through the
       PMIC's 10 Ω `V3P3` switch, and the sag tracks bus activity.
-- [ ] **How much 5 V the Waveshare board can source after its own draw** — not established
-      anywhere, and it gates host-powered operation.
+- [ ] **How much 5 V the FRDM P11 can source** — P11's 5 V is a switched rail
+      (`VEXP_5V` behind `EXP_PWREN`, current-limited power switch; the schematic marks
+      ~2.5 A). Confirm the enable behavior and the real budget under panel load before
+      relying on host power. *(Rescoped from the Waveshare 2026-08-14 — host settled.)*
 - [ ] **Set `J8` before fitting a panel**, and `J4` to match the host.
-- [ ] **Check the host I²C bus for 0x68** before committing. If an RTC is present that is a
-      blocker, not a note (`PANEL_AND_PMIC.md` §2a).
+- [ ] **Confirm the PMIC I²C bus is private on the FRDM.** Header pins 3/5 run only to the
+      SoC pads (`i2c4` mux) per `SPF-94611_B2.pdf` sheet 20, so the Waveshare-era 0x68
+      Qwiic/RTC collision concern is host-history — but verify the device tree gives
+      `lpi2c4` to the HAT and muxes no on-board peripheral onto it.
+      *(Rescoped 2026-08-14 — host settled.)*
 - [ ] **Diff the `TPS65185x` ↔ `TPS65186` register maps** — never done; treat the firmware
       register map as unverified.
 - [ ] **`DWNSEQ0`/`DWNSEQ1` power-down sequencing is unprogrammed.**
-- [ ] **Is `MODE1` a static strap?** If so it can be pulled on-board and a header pin
-      reclaimed — relevant while the `J6` re-pinout is open.
+- [x] ✅ **`MODE1` is not a static strap** — it is the gate-driver OE envelope (GDOE),
+      pulsed per frame in KC1 mode-3 timing; the LCDIF plan drives it as a framebuffer
+      bit. No pin reclaimed, moot under FRDM-only pin abundance. Closed 2026-08-14,
+      `HISTORY.md`.

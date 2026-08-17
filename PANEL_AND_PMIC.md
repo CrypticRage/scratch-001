@@ -318,13 +318,11 @@ checked mirror E Ink's tables verbatim, but that is not a guarantee about a non-
 
 These are the only things from the three merged documents that were not finished.
 
-- [ ] **The 33 Ω / 150 Ω network was sized at ~18–19 MHz and has never been re-derived at
-      40 MHz, nor at 1.8 V drive.** The KC1 doubles the pixel count, and at `VDD_BUFF` 1.8 V
-      the AVC static drive falls **12 mA → 4 mA**, which lands directly on the series network
-      and the `XCL` edge. `< 2 ns` propagation is specified at 2.5 V and 3.3 V only. This is
-      the oldest open electrical question on the board.
-      *(The buffer swap to `SN74AVC16T245` does not affect it — see `HISTORY.md`
-      2026-08-07.)*
+- [x] **The 33 Ω / 150 Ω network re-derived at 40 MHz and at 1.8 V drive — both values
+      stand.** `HISTORY.md` 2026-08-17: the 60–85 Hz phase-rate window maps to XCL
+      28.2–40 MHz (phase rate = f_XCL / 470 670, mode-3 blanking); R + Z_out brackets the
+      trace Z0, worst-case edges ~3 ns against a 12.5 ns half-period, tap pole ≈100 MHz.
+      Residual: the 85 Hz skew bench check, added to the list below.
 
 - [ ] **The `TPS65185x` ↔ `TPS65186` register maps have never been diffed.** They are similar
       but were not compared, and the `TPS651851` adds discharge control the '186 has no
@@ -346,6 +344,9 @@ These are the only things from the three merged documents that were not finished
 - [ ] **`IEE` against CP2.** Was exactly at the '186's 12 mA limit with zero margin; the
       '651851 gives 15 mA. Confirm.
 - [ ] **`L1` current under the DCDC1 limit.**
+- [ ] **`XCL`↔data skew at 40 MHz through `U4` + 33 Ω.** The '16T245 specs no `tsk(o)` and
+      tpd 0.5–4.4 ns; the 85 Hz budget is 3 ns (setup 11 + hold 11 in a 25 ns `tcy`). 60 Hz
+      has 13.4 ns of slack and closes on paper. `HISTORY.md` 2026-08-17.
 - [ ] **`VDD_BUFF_A` and `VDD_BUFF_B` under worst-case bus pattern.** In the `3V3` position
       the load runs through the PMIC's 10 Ω `V3P3` switch — ~30–50 mA drops 300–500 mV and
       **the sag tracks bus activity**. See `CLAUDE.md`.
