@@ -1545,9 +1545,8 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R4"
-			(at 0 0 90)
+			(at -0.725 -2.025 180)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "ea01a972-fb39-4463-a8f6-7b0a3fd437e2")
 			(effects
 				(font
@@ -2165,10 +2164,9 @@
 		(descr "SOD-323F http://www.nxp.com/documents/outline_drawing/SOD323F.pdf")
 		(tags "SOD-323F")
 		(property "Reference" "D9"
-			(at 0 -1.85 0)
+			(at 0.0251 -0.05 0)
 			(layer "F.SilkS")
-			(hide yes)
-			(uuid "cebe8383-7791-41f2-850b-3644889581d4")
+			(uuid "2ab1c19c-44b3-47a4-884d-d51e99304370")
 			(effects
 				(font
 					(size 1 1)
@@ -2179,7 +2177,7 @@
 		(property "Value" "PMEG4010CEJ"
 			(at 0.1 1.9 0)
 			(layer "F.Fab")
-			(uuid "3b439bfd-0fd1-43ae-9bf4-5ac411f81dbc")
+			(uuid "5b21695f-f9d7-4488-aa91-e368ed561008")
 			(effects
 				(font
 					(size 1 1)
@@ -2192,7 +2190,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "0226f3ad-4073-4494-bb03-8b2cd98db7f7")
+			(uuid "c6a09f3d-d85e-412c-9623-7883c0671465")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2205,7 +2203,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f63896f9-50db-44f2-95a1-175c1bfe00c3")
+			(uuid "2f279ffd-26c0-4ed7-995d-5fb8b8f94c6c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4217,7 +4215,6 @@
 		(property "Reference" "R7"
 			(at 2.6 0 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "f4eced48-0303-4ece-8643-fe5e05fa04f6")
 			(effects
 				(font
@@ -4611,9 +4608,8 @@
 		(descr "Fuse SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "fuse")
 		(property "Reference" "F1"
-			(at 0 -1.83 0)
+			(at -3.12 -0.705 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "44cf1f0e-c642-4a7e-bd3d-cfa2bb287a8e")
 			(effects
 				(font
@@ -4783,9 +4779,8 @@
 		(descr "D_SOD-123F")
 		(tags "D_SOD-123F")
 		(property "Reference" "D3"
-			(at -0.127 -1.905 90)
+			(at 3.1 0.4099 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "6d5cbac1-773e-4f9c-8217-0d9944025907")
 			(effects
 				(font
@@ -5694,9 +5689,8 @@
 		(descr "SOD-323F http://www.nxp.com/documents/outline_drawing/SOD323F.pdf")
 		(tags "SOD-323F")
 		(property "Reference" "D1"
-			(at 0 -1.85 0)
+			(at -0.03 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "a6d9a35a-2bed-4c00-887b-edee73a7d104")
 			(effects
 				(font
@@ -6174,9 +6168,8 @@
 		(descr "USB 2.0 Type C Receptacle, https://gct.co/Files/Drawings/USB4085.pdf")
 		(tags "USB Type-C Receptacle Through-hole Right angle")
 		(property "Reference" "J1"
-			(at 9.275 4.924943 0)
+			(at 9.275 2.425 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "e9ece13c-cc43-47cc-b119-1bb0342983e0")
 			(effects
 				(font
@@ -7129,9 +7122,8 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C14"
-			(at 0 -1.68 0)
+			(at -3.325 0.2 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "3eb89702-c437-4d9a-9266-8f5a826853ff")
 			(effects
 				(font
@@ -8435,9 +8427,8 @@
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "Q5"
-			(at 0 -2.4 90)
+			(at 0.6625 -2.7 180)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "9608a180-2b2c-4cb8-9580-05da332d162b")
 			(effects
 				(font
@@ -10957,9 +10948,8 @@
 		(descr "SOD-323F http://www.nxp.com/documents/outline_drawing/SOD323F.pdf")
 		(tags "SOD-323F")
 		(property "Reference" "D7"
-			(at 0 -1.85 0)
+			(at -0.01 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "752e6262-a710-4218-ba21-9519c963bbc4")
 			(effects
 				(font
@@ -11841,14 +11831,14 @@
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "7a3ae80b-978a-42dd-8a9a-4184eb320e0a")
-		(at 132.5 112.49 90)
+		(at 132.5 111.99 90)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C18"
 			(at 0 -1.68 90)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "9820f410-05a8-4a8a-90de-abad2b907bee")
+			(uuid "d97c4133-f333-4fab-b117-0ed5537deea5")
 			(effects
 				(font
 					(size 1 1)
@@ -11859,7 +11849,7 @@
 		(property "Value" "4u7"
 			(at 0 1.68 90)
 			(layer "F.Fab")
-			(uuid "3227be7c-f41c-4b7e-a05c-f9c8100e9e26")
+			(uuid "4b627265-2ede-45ed-adc2-c9a72f3ad39a")
 			(effects
 				(font
 					(size 1 1)
@@ -11871,7 +11861,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a9d5ae6f-3f83-431e-b87e-3a3e4c468102")
+			(uuid "faa13c4f-22ca-4e76-b87d-eb5b375c6d9f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11882,7 +11872,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "62c09ae8-8104-432e-98b4-de0c5daa4406")
+			(uuid "342c9207-44c6-4e85-9583-31cffbcbfa82")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12583,9 +12573,8 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "TH1"
-			(at 0 0 90)
+			(at 2.275 0.1 180)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "c6a60a2d-658a-4d88-922f-db09ddf6e84b")
 			(effects
 				(font
@@ -12953,9 +12942,8 @@
 		(descr "Murata LQH44PN series wire-wound power inductor, 4.0x4.0x1.8mm. Land per Murata JELF243A recommended pattern: pads 1.45x3.3mm, 1.50mm gap, 2.95mm pitch, 4.40mm overall.")
 		(tags "inductor wirewound power LQH44PN 4x4")
 		(property "Reference" "L2"
-			(at 0 -2.95 0)
+			(at -3.65 -2.075 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "78e6c66d-aec8-4b70-948e-b6ded318fdaf")
 			(effects
 				(font
@@ -13671,9 +13659,8 @@
 		(descr "Samtec TSM-116-01-L-DV-A, 2x16 2.54mm SMT vertical double-row square-post header, 0.64mm posts, 5.84mm post height (lead style -01), with -A alignment pins (2x NPTH 1.73mm). Land pattern per Samtec TSM-1XX-XX-X-DV footprint print rev F (datasheets/Samtec-TSM-DV-footprint.pdf): 1.27x3.68mm pads, 1.27mm gap between the rows (4.95mm pad row centres), alignment holes on the centreline at (No. of positions - 2) x 2.54 = 35.56mm apart. The four pad columns flanking the holes carry the print's 45deg x 0.51mm corner chamfers. Stencil apertures 1:1 with the pads (print Fig 2), recommended stencil 0.15mm. Odd pins = row 01, even = row 02, pin 1 at -X. NOTE: the alignment pins are symmetric about both axes, so they do NOT key orientation - a 180deg rotation still mounts. Body 40.64 x 5.08mm, 3.81mm tall plus 5.84mm of post.")
 		(tags "connector pin header SMD vertical 2.54mm Samtec TSM alignment-pin")
 		(property "Reference" "J5"
-			(at 0 -6 0)
+			(at -22.54 0.488 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "6c70f3d8-9956-4506-81ac-c04d8eb10222")
 			(effects
 				(font
@@ -14219,10 +14206,9 @@
 		(descr "TSSOP, 48 Pin (JEDEC MO-153 Var ED https://www.jedec.org/document_search?search_api_views_fulltext=MO-153)")
 		(tags "TSSOP SO")
 		(property "Reference" "U4"
-			(at 0 -7.2 90)
+			(at 5.1 8.3 180)
 			(layer "F.SilkS")
-			(hide yes)
-			(uuid "7924d7c9-df12-4b40-8a2d-570d1e38b8e2")
+			(uuid "59efade7-90df-4c49-910c-769981685d34")
 			(effects
 				(font
 					(size 1 1)
@@ -14233,7 +14219,7 @@
 		(property "Value" "SN74AVC16T245"
 			(at 0 7.2 90)
 			(layer "F.Fab")
-			(uuid "4db5fd52-ba16-4b26-8ed2-7f7431a2a74a")
+			(uuid "86f271ed-3fad-4f27-9f85-75cdfa1e212b")
 			(effects
 				(font
 					(size 1 1)
@@ -14245,7 +14231,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "0a68bc6f-07b0-4ec5-9016-e1d48c099f67")
+			(uuid "e1f5a378-594b-410c-88fa-7409bf5cb58c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14256,7 +14242,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f3b99e3f-7c4d-4e39-a8f5-5609a65eec38")
+			(uuid "34d28990-c337-4318-b348-a2262a0e8495")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15022,9 +15008,8 @@
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
 		(property "Reference" "J7"
-			(at 0.85 -3.12 0)
+			(at -2.05 3.500057 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "ed7e0e3b-782b-4718-99d6-71f18f3054a7")
 			(effects
 				(font
@@ -15462,7 +15447,6 @@
 		(property "Reference" "R8"
 			(at 2.6 0 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "25e63cf8-8fdf-4fb7-8ab2-bcc6c457f41e")
 			(effects
 				(font
@@ -15830,10 +15814,9 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R46"
-			(at 0 -0.045 90)
+			(at -1.95 -2.275 180)
 			(layer "F.SilkS")
-			(hide yes)
-			(uuid "458864bf-2010-4a84-a373-8a47174a62d2")
+			(uuid "94255638-d353-43ee-a060-9beb8c2f9686")
 			(effects
 				(font
 					(size 1 1)
@@ -15844,7 +15827,7 @@
 		(property "Value" "0R0"
 			(at 0 1.43 90)
 			(layer "F.Fab")
-			(uuid "671e6410-7a9e-47c1-b095-25f20b21473c")
+			(uuid "983b3b17-12ee-40a9-933b-7eda415a73be")
 			(effects
 				(font
 					(size 1 1)
@@ -15856,7 +15839,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a18f7290-c860-4270-94ec-9558b1a7219f")
+			(uuid "d3edc68f-bced-43f1-8ee0-0628cd291e56")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15867,7 +15850,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "6d71bb3f-12e3-438b-927f-d8f79cb7c466")
+			(uuid "d236e1e7-8a90-41dd-839c-e68d9973a415")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16384,10 +16367,9 @@
 		(at 130.6 121.2)
 		(tags "TPS7A2601DRVR ")
 		(property "Reference" "U2"
-			(at 0 0 0)
+			(at -2.9 -2.4 0)
 			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "4d186486-3332-4abc-a941-6944746c1074")
 			(effects
 				(font
@@ -17079,7 +17061,6 @@
 			(at -0.02 -4.2 0)
 			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "1b485eed-6783-401d-964b-1c3609a5f001")
 			(effects
 				(font
@@ -18280,9 +18261,8 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R44"
-			(at 0 -1.43 90)
+			(at 2.3 -1.13 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "448e64e7-bbd8-4509-837e-f085c3c100f6")
 			(effects
 				(font
@@ -18768,9 +18748,8 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D2"
-			(at 0 1.4 90)
+			(at 1.8475 -0.02 180)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "df007d55-dad2-4ee8-a3c1-ca0f8d55d651")
 			(effects
 				(font
@@ -18813,7 +18792,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 1.8975 -0.02 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "e5437132-497c-49de-88b3-575e4270eba7")
@@ -19004,9 +18983,8 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R3"
-			(at 0 -1.43 0)
+			(at 0.8349 -1.24 180)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "8e28dd70-c804-4c67-b066-43267062fb29")
 			(effects
 				(font
@@ -19049,7 +19027,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at -0.1002 1.24 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "3d884b8d-980c-4f43-b49f-c86b1a977bc3")
@@ -19202,9 +19180,8 @@
 		(descr "D_SOD-123F")
 		(tags "D_SOD-123F")
 		(property "Reference" "D6"
-			(at -0.127 -1.905 0)
+			(at 0.03 0.065 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "a05d0bc2-6832-4714-b083-8f173baf2a8d")
 			(effects
 				(font
@@ -19704,9 +19681,8 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C15"
-			(at 0 -1.68 0)
+			(at 2.675 -0.375 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "60d719e6-504b-4a7c-9a48-2af2173e9fe7")
 			(effects
 				(font
@@ -20707,9 +20683,8 @@
 		(descr "Taiyo Yuden NR4012 series wire-wound semi-shielded power inductor, 4.0x4.0x1.2mm. Land per NR40xx recommended pattern (pads 1.1x3.7mm, 3.0mm pitch).")
 		(tags "inductor wirewound power NR4012 4x4")
 		(property "Reference" "L1"
-			(at 0 -2.95 90)
+			(at -3.29 -1.0649 180)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "370d3a06-93b4-48b1-928c-d66300c0d9de")
 			(effects
 				(font
@@ -20869,9 +20844,8 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R6"
-			(at 0 -1.43 0)
+			(at -1.8399 -1.39 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "cdc8558c-2263-4d0a-9278-73c13a3b2372")
 			(effects
 				(font
@@ -22587,10 +22561,9 @@
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
 		(property "Reference" "J8"
-			(at 0 -2.38 0)
+			(at 2.84 5.79 0)
 			(layer "F.SilkS")
-			(hide yes)
-			(uuid "b192042a-be31-4d9c-88df-8d31f550e64c")
+			(uuid "a75fef02-55a2-4412-9844-805c8f322add")
 			(effects
 				(font
 					(size 1 1)
@@ -22601,7 +22574,7 @@
 		(property "Value" "Conn_01x03_Pin"
 			(at 0 7.46 0)
 			(layer "F.Fab")
-			(uuid "a43b1385-3034-4472-a712-adcb6a1e2cae")
+			(uuid "848f2837-5e6c-48d5-82d7-326f94ccf147")
 			(effects
 				(font
 					(size 1 1)
@@ -22613,7 +22586,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "24b835d2-a5eb-49f8-9d37-05f1acfdb403")
+			(uuid "e9c752f0-4f5e-4c77-b64e-17a1c80c7cd8")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22624,7 +22597,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "1f449bc1-1f9b-471f-9bb3-6e5442d51190")
+			(uuid "8f122a3d-b23a-4215-8067-99bf8b5dad57")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23237,10 +23210,9 @@
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
 		(property "Reference" "J4"
-			(at 0 -2.38 0)
+			(at -2.88 5.79 0)
 			(layer "F.SilkS")
-			(hide yes)
-			(uuid "ecadb326-619b-4ee4-9945-c47289e1610f")
+			(uuid "2acecb60-0345-478c-9df3-8114000f52f6")
 			(effects
 				(font
 					(size 1 1)
@@ -23251,7 +23223,7 @@
 		(property "Value" "Conn_01x03_Pin"
 			(at 0 7.46 0)
 			(layer "F.Fab")
-			(uuid "2c3da1bb-1840-48c5-9b42-6e405741d49c")
+			(uuid "8010138a-6a78-43e8-967b-19798836ff08")
 			(effects
 				(font
 					(size 1 1)
@@ -23263,7 +23235,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "1d2c19ae-9a38-4983-ab59-849fe9014858")
+			(uuid "691d2cf6-c4e1-4be5-87e7-fd4a98f90b15")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23274,7 +23246,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d67f92dd-a18d-46e2-adec-caf496f50573")
+			(uuid "2b497d88-bb1d-44ed-ad92-acf06b68769f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23490,9 +23462,8 @@
 		(descr "SOD-323F http://www.nxp.com/documents/outline_drawing/SOD323F.pdf")
 		(tags "SOD-323F")
 		(property "Reference" "D4"
-			(at 0 -1.85 0)
+			(at 2.5101 1.2 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "116caec0-a8f1-4292-8663-e9b6167a895a")
 			(effects
 				(font
@@ -24153,10 +24124,9 @@
 		(at 142.125 87.25)
 		(tags "TPS7A2601DRVR ")
 		(property "Reference" "U5"
-			(at 0 0 0)
+			(at -2.725 3.05 0)
 			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "fec3e6e3-a1af-473c-ac55-63ac6b1a4a67")
 			(effects
 				(font
@@ -24662,7 +24632,6 @@
 		(property "Reference" "J2"
 			(at -11.030057 -1.23 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "54f2959b-e506-456c-a0ac-0c47e965d363")
 			(effects
 				(font
@@ -25109,7 +25078,6 @@
 		(property "Reference" "J6"
 			(at 2.43 -50.628857 180)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "46e6e587-b837-42c4-8116-4eb43589ce19")
 			(effects
 				(font
@@ -25924,6 +25892,54 @@
 		(layer "Edge.Cuts")
 		(uuid "318761ba-444d-4812-9d96-dc6b94f3484f")
 	)
+	(gr_text "1V8"
+		(at 150.76 83.29 0)
+		(layer "F.SilkS")
+		(uuid "56742b09-ff3b-42aa-831d-5e5bd24b5070")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "3V3"
+		(at 150.76 93.96 0)
+		(layer "F.SilkS")
+		(uuid "718756f3-9b36-4f95-8338-42b90eb31f3d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "HOST"
+		(at 125.97 84.73 90)
+		(layer "F.SilkS")
+		(uuid "5ff72997-f9af-4625-b360-ffc51a77bde4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "USB"
+		(at 136.08 84.325238 90)
+		(layer "F.SilkS")
+		(uuid "7019b05a-8de5-47d2-993a-6e3b5d2301bb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
 	(segment
 		(start 170.25 99.71)
 		(end 170.25 97.95)
@@ -26003,6 +26019,14 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "13810dc4-e276-41e6-a672-c39e44f09c5b")
+	)
+	(segment
+		(start 131.66 112.94)
+		(end 130.725 113.875)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "168509d4-645a-41f3-82c2-ffec00258657")
 	)
 	(segment
 		(start 130.725 113.875)
@@ -26211,14 +26235,6 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "5026733f-13e7-4f8a-ba77-36b31d6d02f0")
-	)
-	(segment
-		(start 132.5 113.44)
-		(end 131.16 113.44)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "506c3e50-99e8-4ce8-8f5b-c74980336522")
 	)
 	(segment
 		(start 171.52 133.4875)
@@ -26821,6 +26837,14 @@
 		(uuid "e96ab948-96dd-4546-b616-8427af5c76bf")
 	)
 	(segment
+		(start 132.5 112.94)
+		(end 131.66 112.94)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "ecb411f1-8500-4b29-988c-70a4975da6f1")
+	)
+	(segment
 		(start 126.6 108)
 		(end 127.3 108)
 		(width 0.3)
@@ -26883,14 +26907,6 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "f8c33c08-5ad8-4278-8ef1-053306fc8588")
-	)
-	(segment
-		(start 130.725 113.875)
-		(end 131.16 113.44)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "f9685c28-1d40-41b1-9607-b0a8ca41a058")
 	)
 	(segment
 		(start 134.525 93.88)
@@ -29741,6 +29757,14 @@
 		(uuid "b868e2f4-3962-4938-8e22-023f2a3a4487")
 	)
 	(segment
+		(start 135.7 102.3)
+		(end 136.1 102.3)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "/PMIC/VB")
+		(uuid "d8e651ec-50d9-46f1-8692-f7ad574d857a")
+	)
+	(segment
 		(start 135.4 97.7)
 		(end 135.4 95.2)
 		(width 0.3)
@@ -29861,28 +29885,28 @@
 		(uuid "cce9f566-67ae-4075-9c83-fb0097a07b19")
 	)
 	(segment
-		(start 137.7437 83.0625)
-		(end 133.4512 78.77)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "PMIC-SCL")
-		(uuid "16f85dfe-65b0-4adb-af31-9eeeab3b942f")
-	)
-	(segment
-		(start 137.75 83.0625)
-		(end 137.75 87.9125)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "PMIC-SCL")
-		(uuid "20e08f45-676a-4a60-b532-3f90c885ebb6")
-	)
-	(segment
 		(start 135.3 109.6)
 		(end 134.9 110)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "PMIC-SCL")
 		(uuid "6bb2f67d-81c7-4bc8-bc9e-06de087e372e")
+	)
+	(segment
+		(start 137.5 82.9)
+		(end 137.5 88.15)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "PMIC-SCL")
+		(uuid "b0809f11-f8b2-49ca-917b-f7a325617ac1")
+	)
+	(segment
+		(start 133.4512 78.8512)
+		(end 137.5 82.9)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "PMIC-SCL")
+		(uuid "b225a2f9-18be-400e-93f1-a0f0aad3d2ed")
 	)
 	(segment
 		(start 134.9 111.9)
@@ -29901,7 +29925,7 @@
 		(uuid "dba7455f-fb9f-491c-8cc7-36246044bb8e")
 	)
 	(via
-		(at 137.75 87.9125)
+		(at 137.5 88.15)
 		(size 0.5)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -29917,60 +29941,60 @@
 		(uuid "ef1156c3-d6b6-4c54-bc4b-8d167fdf8c9f")
 	)
 	(segment
-		(start 136.675 108.225)
-		(end 134.9 110)
+		(start 138.1 101.6)
+		(end 138.1 88.75)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-SCL")
-		(uuid "362047fb-2028-4170-9065-d01082bf7c5a")
+		(uuid "209c9c19-e72a-4c72-8704-d14870517129")
+	)
+	(segment
+		(start 138.1 88.75)
+		(end 137.5 88.15)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "PMIC-SCL")
+		(uuid "20ec8a4a-9609-47d1-870e-f4f9d26db980")
 	)
 	(segment
 		(start 139.125 102.625)
-		(end 139.125 107.275)
+		(end 138.1 101.6)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-SCL")
-		(uuid "646e1a10-ff1c-48ff-9cc9-bcad289ea8e7")
+		(uuid "30ecd8a4-89d6-475d-a517-1b988a6fdf98")
 	)
 	(segment
-		(start 138.175 108.225)
+		(start 134.9 110)
 		(end 136.675 108.225)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-SCL")
-		(uuid "78ceb95b-e390-45db-bc7a-8982a0f41c19")
+		(uuid "76005123-6629-4e8c-96af-5f89d7801a13")
 	)
 	(segment
-		(start 139.125 107.275)
+		(start 138.175 108.225)
+		(end 139.125 107.275)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "PMIC-SCL")
+		(uuid "9bf080af-b3ea-4836-8b92-74900eaa20ad")
+	)
+	(segment
+		(start 136.675 108.225)
 		(end 138.175 108.225)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-SCL")
-		(uuid "81dfaaa0-8721-4a4e-a56f-e9b81ce7894f")
+		(uuid "b316e7fc-aca1-47e6-8abd-a55b7c3ef237")
 	)
 	(segment
-		(start 138.2 101.7)
+		(start 139.125 107.275)
 		(end 139.125 102.625)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-SCL")
-		(uuid "c19315c7-21a4-4a23-8f27-722f1ba1059c")
-	)
-	(segment
-		(start 138.2 88.3625)
-		(end 138.2 101.7)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "PMIC-SCL")
-		(uuid "cba10acb-e661-4b41-ae68-0457d6207f4b")
-	)
-	(segment
-		(start 137.75 87.9125)
-		(end 138.2 88.3625)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "PMIC-SCL")
-		(uuid "e40f4885-c093-48a0-b1b9-2219f608c44a")
+		(uuid "e6e39e28-c91d-4950-bbfe-d0e19c951149")
 	)
 	(segment
 		(start 141.15 86.6)
@@ -30077,44 +30101,20 @@
 		(uuid "14669d25-a8d5-45dc-8a7f-ef197da8a396")
 	)
 	(segment
-		(start 171.5512 76.23)
-		(end 169.9212 74.6)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "PMIC-PWR-GOOD")
-		(uuid "151a2479-8a22-4594-9c76-4a9e5de46005")
-	)
-	(segment
-		(start 145.45 109.5)
-		(end 148 106.95)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "PMIC-PWR-GOOD")
-		(uuid "25f7f05c-63af-4dd6-8d66-5e1064cb111a")
-	)
-	(segment
 		(start 148.2 74.6)
 		(end 147.4212 75.3788)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-PWR-GOOD")
-		(uuid "356093c5-69aa-42ef-9845-190e0c6e4cab")
+		(uuid "3711aab3-a7c8-4387-b7f3-765d8aab7799")
 	)
 	(segment
-		(start 147.4212 75.3788)
-		(end 147.4212 80.8712)
+		(start 145.45 109.5)
+		(end 147.4212 107.5288)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-PWR-GOOD")
-		(uuid "900040db-85da-4ed2-86a1-7728307638e8")
-	)
-	(segment
-		(start 147.4212 80.8712)
-		(end 148 81.45)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "PMIC-PWR-GOOD")
-		(uuid "cca81a86-a5fa-4997-89a1-c462ab259869")
+		(uuid "ab1bb2cd-8a14-4643-a21c-46b60bca9861")
 	)
 	(segment
 		(start 169.9212 74.6)
@@ -30122,7 +30122,23 @@
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-PWR-GOOD")
-		(uuid "e4d4fbbd-6890-4d46-b022-95bcfe174265")
+		(uuid "b212881f-8bac-4009-8880-980f09875997")
+	)
+	(segment
+		(start 171.5512 76.23)
+		(end 169.9212 74.6)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "PMIC-PWR-GOOD")
+		(uuid "cec2967e-53ec-4929-85c3-535aeaf31be9")
+	)
+	(segment
+		(start 147.4212 75.3788)
+		(end 147.4212 107.5288)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "PMIC-PWR-GOOD")
+		(uuid "e3ef44cb-afd6-4f25-bfca-e0271d120196")
 	)
 	(segment
 		(start 138.5 109.5)
@@ -30131,14 +30147,6 @@
 		(layer "B.Cu")
 		(net "PMIC-PWR-GOOD")
 		(uuid "f8416bba-e766-427b-ba8b-f8d8d14c2c6b")
-	)
-	(segment
-		(start 148 106.95)
-		(end 148 81.45)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "PMIC-PWR-GOOD")
-		(uuid "fe3ee6c2-959b-4c6f-a004-e98ed7db827a")
 	)
 	(segment
 		(start 123 92.5)
@@ -31397,12 +31405,12 @@
 		(uuid "c59d924a-16e3-4095-98db-3942365fdead")
 	)
 	(segment
-		(start 132.5 111.54)
-		(end 132.5 109.8)
+		(start 132.5 109.8)
+		(end 132.5 111.04)
 		(width 0.3)
 		(layer "F.Cu")
 		(net "VCOM")
-		(uuid "d1885eb1-b10b-4a7f-b93b-37aadfaaf929")
+		(uuid "ef63a3ca-3f1e-4407-a30a-28e12239c5eb")
 	)
 	(segment
 		(start 134.5 108.45)
@@ -32581,36 +32589,20 @@
 		(uuid "06f1a9fe-af45-4888-8837-e6732d1c905d")
 	)
 	(segment
-		(start 133.0412 80.9)
-		(end 133.9 80.9)
+		(start 134.525 80.9)
+		(end 136.6 82.975)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "PMIC-SDA")
-		(uuid "7fe06679-c819-45c2-bc36-ab7cafa9ac2f")
+		(uuid "4f3c5d4d-1ec0-475a-96b8-e0283f244d82")
 	)
 	(segment
 		(start 133.0412 80.9)
-		(end 130.9112 78.77)
+		(end 134.525 80.9)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "PMIC-SDA")
-		(uuid "8406f898-6be3-402d-9c9a-de5967b69f8d")
-	)
-	(segment
-		(start 133.9 80.9)
-		(end 136.875 83.875)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "PMIC-SDA")
-		(uuid "9453ea5d-9919-4e15-b35e-516185a22555")
-	)
-	(segment
-		(start 136.875 83.875)
-		(end 136.875 87.9)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "PMIC-SDA")
-		(uuid "99b9e2eb-a48b-4e0b-aebf-1ce296e48b08")
+		(uuid "5ffa067f-806a-4ca0-9fd4-91307b132f95")
 	)
 	(segment
 		(start 135.5 110.4)
@@ -32637,6 +32629,22 @@
 		(uuid "cd8846f9-9449-463c-9119-d6627122a30d")
 	)
 	(segment
+		(start 136.6 82.975)
+		(end 136.6 88.15)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "PMIC-SDA")
+		(uuid "d5156bd1-e032-445a-9cd3-4f2e062cca09")
+	)
+	(segment
+		(start 130.9112 78.77)
+		(end 133.0412 80.9)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "PMIC-SDA")
+		(uuid "def682c3-f37d-4cb4-99a2-4cd310859388")
+	)
+	(segment
 		(start 135.8 111.2)
 		(end 135.5 110.9)
 		(width 0.2)
@@ -32653,7 +32661,7 @@
 		(uuid "3b2d2993-6628-45fc-ab19-1df678c4bbda")
 	)
 	(via
-		(at 136.875 87.9)
+		(at 136.6 88.15)
 		(size 0.5)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -32661,28 +32669,12 @@
 		(uuid "b741efca-290f-4175-bbec-337cd3398095")
 	)
 	(segment
-		(start 138 107.775)
-		(end 135.75 107.775)
+		(start 134.775 110.9)
+		(end 135.5 110.9)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-SDA")
-		(uuid "1a4509a3-4fce-485d-b2ff-30df12df66fe")
-	)
-	(segment
-		(start 136.875 87.9)
-		(end 136.6 88.175)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "PMIC-SDA")
-		(uuid "521eba5f-2327-491f-8b3f-c747ce0925d9")
-	)
-	(segment
-		(start 134.05 110.175)
-		(end 134.775 110.9)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "PMIC-SDA")
-		(uuid "5613c797-1322-4935-8e75-34abf32fdfc8")
+		(uuid "0db19d9f-6f38-482e-96cf-980c40cf611f")
 	)
 	(segment
 		(start 138.234314 102.3)
@@ -32690,39 +32682,7 @@
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-SDA")
-		(uuid "5af9f37c-57ce-491e-9802-3fda3fd7c2b8")
-	)
-	(segment
-		(start 134.775 110.9)
-		(end 135.5 110.9)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "PMIC-SDA")
-		(uuid "7f63708a-59ef-4e62-9e0b-08c48bc07630")
-	)
-	(segment
-		(start 136.6 101.7)
-		(end 137.2 102.3)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "PMIC-SDA")
-		(uuid "80cbbcac-fa1c-4552-abf9-3a38727a96b9")
-	)
-	(segment
-		(start 134.05 109.475)
-		(end 134.05 110.175)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "PMIC-SDA")
-		(uuid "83b78d6e-4d5a-49eb-92a7-4e3f25a3f969")
-	)
-	(segment
-		(start 138.725 107.05)
-		(end 138 107.775)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "PMIC-SDA")
-		(uuid "b0a451db-7396-4aef-be16-278c7ffee159")
+		(uuid "12ac1931-aacd-40c9-bf29-cee59baaab16")
 	)
 	(segment
 		(start 138.725 102.790686)
@@ -32730,7 +32690,23 @@
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-SDA")
-		(uuid "b24ab85c-52da-48c1-bab9-bbb1001fd40f")
+		(uuid "252e955d-4f04-4f72-86c3-f435f59b9795")
+	)
+	(segment
+		(start 136.6 88.15)
+		(end 136.6 101.7)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "PMIC-SDA")
+		(uuid "30f42b4e-e98a-4823-9c84-bac3243c29f5")
+	)
+	(segment
+		(start 138.725 107.05)
+		(end 138 107.775)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "PMIC-SDA")
+		(uuid "931f604c-8933-4b58-bf24-0c497f927f56")
 	)
 	(segment
 		(start 135.75 107.775)
@@ -32738,15 +32714,23 @@
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-SDA")
-		(uuid "b282e4d0-bb1e-4ec2-8ac6-77b11f680b99")
+		(uuid "99683d06-2f19-4a3f-8694-909e455ac47d")
 	)
 	(segment
-		(start 136.6 88.175)
-		(end 136.6 101.7)
+		(start 134.05 109.475)
+		(end 134.05 110.175)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-SDA")
-		(uuid "bb2f7650-ed5f-4f3f-9ef0-f80d12321bc9")
+		(uuid "a7c56d80-28db-4fc1-8b61-3fb606c508d2")
+	)
+	(segment
+		(start 134.05 110.175)
+		(end 134.775 110.9)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "PMIC-SDA")
+		(uuid "c16da5fe-6308-4be5-8290-f7a6f4b6a32d")
 	)
 	(segment
 		(start 137.2 102.3)
@@ -32754,7 +32738,23 @@
 		(width 0.2)
 		(layer "B.Cu")
 		(net "PMIC-SDA")
-		(uuid "d378bd55-cfa1-4aaa-982a-a1cea32c758d")
+		(uuid "c73cbc71-29c6-497c-b666-2441732e6b01")
+	)
+	(segment
+		(start 138 107.775)
+		(end 135.75 107.775)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "PMIC-SDA")
+		(uuid "ed7b8422-dc3c-443c-be08-29775f4f1bc6")
+	)
+	(segment
+		(start 136.6 101.7)
+		(end 137.2 102.3)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "PMIC-SDA")
+		(uuid "f169d30f-c5be-47a6-9dc9-083780bf27e8")
 	)
 	(segment
 		(start 141.6 102.2)
@@ -34625,29 +34625,29 @@
 				(xy 125.655448 88.113291) (xy 125.711709 88.169552) (xy 125.785218 88.2) (xy 125.864782 88.2) (xy 125.938291 88.169552)
 				(xy 125.994552 88.113291) (xy 126.025 88.039782) (xy 126.025 87.999999) (xy 126.178553 87.999999)
 				(xy 126.178553 88) (xy 126.579114 88.400561) (xy 126.642334 88.247936) (xy 126.642336 88.247928)
-				(xy 126.674999 88.083722) (xy 126.675 88.08372) (xy 126.675 87.916279) (xy 126.674999 87.916277)
-				(xy 126.660541 87.843589) (xy 126.657346 87.827525) (xy 136.3245 87.827525) (xy 136.3245 87.972475)
-				(xy 136.354309 88.083722) (xy 136.362017 88.112488) (xy 136.434488 88.238011) (xy 136.43449 88.238013)
-				(xy 136.434491 88.238015) (xy 136.536985 88.340509) (xy 136.536986 88.34051) (xy 136.536988 88.340511)
-				(xy 136.662511 88.412982) (xy 136.662512 88.412982) (xy 136.662515 88.412984) (xy 136.802525 88.4505)
-				(xy 136.802528 88.4505) (xy 136.947472 88.4505) (xy 136.947475 88.4505) (xy 137.087485 88.412984)
-				(xy 137.213015 88.340509) (xy 137.218565 88.334959) (xy 137.279887 88.301471) (xy 137.349578 88.306452)
-				(xy 137.393931 88.334955) (xy 137.411985 88.353009) (xy 137.411986 88.35301) (xy 137.411988 88.353011)
-				(xy 137.537511 88.425482) (xy 137.537512 88.425482) (xy 137.537515 88.425484) (xy 137.677525 88.463)
-				(xy 137.677528 88.463) (xy 137.822472 88.463) (xy 137.822475 88.463) (xy 137.962485 88.425484) (xy 138.088015 88.353009)
-				(xy 138.190509 88.250515) (xy 138.262984 88.124985) (xy 138.3005 87.984975) (xy 138.3005 87.840025)
-				(xy 138.262984 87.700015) (xy 138.233191 87.648413) (xy 138.190511 87.574488) (xy 138.190506 87.574482)
-				(xy 138.088017 87.471993) (xy 138.088011 87.471988) (xy 137.962488 87.399517) (xy 137.962489 87.399517)
-				(xy 137.951006 87.39644) (xy 137.822475 87.362) (xy 137.677525 87.362) (xy 137.537515 87.399516)
-				(xy 137.411985 87.471991) (xy 137.411983 87.471992) (xy 137.411979 87.471995) (xy 137.406422 87.477552)
-				(xy 137.345096 87.511032) (xy 137.275405 87.506041) (xy 137.231068 87.477544) (xy 137.213017 87.459493)
-				(xy 137.213011 87.459488) (xy 137.087488 87.387017) (xy 137.087489 87.387017) (xy 137.076006 87.38394)
-				(xy 136.947475 87.3495) (xy 136.802525 87.3495) (xy 136.673993 87.38394) (xy 136.662511 87.387017)
-				(xy 136.536988 87.459488) (xy 136.536982 87.459493) (xy 136.434493 87.561982) (xy 136.434488 87.561988)
-				(xy 136.362017 87.687511) (xy 136.362016 87.687515) (xy 136.3245 87.827525) (xy 126.657346 87.827525)
-				(xy 126.642336 87.752071) (xy 126.642334 87.752063) (xy 126.579114 87.599437) (xy 126.178553 87.999999)
-				(xy 126.025 87.999999) (xy 126.025 87.960218) (xy 125.994552 87.886709) (xy 125.938291 87.830448)
-				(xy 125.864782 87.8) (xy 125.785218 87.8) (xy 125.711709 87.830448) (xy 125.655448 87.886709) (xy 125.625 87.960218)
+				(xy 126.674999 88.083722) (xy 126.675 88.08372) (xy 126.675 88.077525) (xy 136.0495 88.077525) (xy 136.0495 88.222475)
+				(xy 136.07602 88.321446) (xy 136.087017 88.362488) (xy 136.159488 88.488011) (xy 136.15949 88.488013)
+				(xy 136.159491 88.488015) (xy 136.261985 88.590509) (xy 136.261986 88.59051) (xy 136.261988 88.590511)
+				(xy 136.387511 88.662982) (xy 136.387512 88.662982) (xy 136.387515 88.662984) (xy 136.527525 88.7005)
+				(xy 136.527528 88.7005) (xy 136.672472 88.7005) (xy 136.672475 88.7005) (xy 136.812485 88.662984)
+				(xy 136.938015 88.590509) (xy 136.962319 88.566205) (xy 137.023642 88.53272) (xy 137.093334 88.537704)
+				(xy 137.137681 88.566205) (xy 137.161985 88.590509) (xy 137.161986 88.59051) (xy 137.161988 88.590511)
+				(xy 137.287511 88.662982) (xy 137.287512 88.662982) (xy 137.287515 88.662984) (xy 137.427525 88.7005)
+				(xy 137.427528 88.7005) (xy 137.572472 88.7005) (xy 137.572475 88.7005) (xy 137.712485 88.662984)
+				(xy 137.838015 88.590509) (xy 137.940509 88.488015) (xy 138.012984 88.362485) (xy 138.0505 88.222475)
+				(xy 138.0505 88.077525) (xy 138.012984 87.937515) (xy 138.000723 87.916279) (xy 137.940511 87.811988)
+				(xy 137.940506 87.811982) (xy 137.838017 87.709493) (xy 137.838011 87.709488) (xy 137.712488 87.637017)
+				(xy 137.712489 87.637017) (xy 137.701006 87.63394) (xy 137.572475 87.5995) (xy 137.427525 87.5995)
+				(xy 137.298993 87.63394) (xy 137.287511 87.637017) (xy 137.161988 87.709488) (xy 137.13768 87.733796)
+				(xy 137.076356 87.76728) (xy 137.006665 87.762294) (xy 136.96232 87.733796) (xy 136.938015 87.709491)
+				(xy 136.938012 87.709489) (xy 136.938011 87.709488) (xy 136.812488 87.637017) (xy 136.812489 87.637017)
+				(xy 136.801006 87.63394) (xy 136.672475 87.5995) (xy 136.527525 87.5995) (xy 136.398993 87.63394)
+				(xy 136.387511 87.637017) (xy 136.261988 87.709488) (xy 136.261982 87.709493) (xy 136.159493 87.811982)
+				(xy 136.159488 87.811988) (xy 136.087017 87.937511) (xy 136.087016 87.937515) (xy 136.0495 88.077525)
+				(xy 126.675 88.077525) (xy 126.675 87.916279) (xy 126.674999 87.916277) (xy 126.642336 87.752071)
+				(xy 126.642334 87.752063) (xy 126.579114 87.599437) (xy 126.178553 87.999999) (xy 126.025 87.999999)
+				(xy 126.025 87.960218) (xy 125.994552 87.886709) (xy 125.938291 87.830448) (xy 125.864782 87.8)
+				(xy 125.785218 87.8) (xy 125.711709 87.830448) (xy 125.655448 87.886709) (xy 125.625 87.960218)
 				(xy 125.431665 87.960218) (xy 125.150001 87.678553) (xy 125.15 87.678553) (xy 124.828553 88) (xy 124.675 88)
 				(xy 124.675 87.960218) (xy 124.644552 87.886709) (xy 124.588291 87.830448) (xy 124.514782 87.8)
 				(xy 124.435218 87.8) (xy 124.361709 87.830448) (xy 124.305448 87.886709) (xy 124.275 87.960218)
@@ -34682,7 +34682,7 @@
 				(xy 149.597002 86.976006) (xy 149.450505 87.082441) (xy 149.4505 87.082445) (xy 149.322445 87.2105)
 				(xy 149.322441 87.210505) (xy 149.216006 87.357002) (xy 149.133788 87.51836) (xy 149.133787 87.518363)
 				(xy 149.077829 87.690589) (xy 149.0495 87.869448) (xy 149.0495 88.050551) (xy 149.077829 88.22941)
-				(xy 149.133787 88.401636) (xy 149.133788 88.401639) (xy 149.189664 88.5113) (xy 149.211912 88.554964)
+				(xy 149.133787 88.401636) (xy 149.133788 88.401639) (xy 149.169424 88.471576) (xy 149.211912 88.554964)
 				(xy 149.216006 88.562997) (xy 149.322441 88.709494) (xy 149.322445 88.709499) (xy 149.4505 88.837554)
 				(xy 149.450505 88.837558) (xy 149.578287 88.930396) (xy 149.597006 88.943996) (xy 149.668696 88.980524)
 				(xy 149.75836 89.026211) (xy 149.758363 89.026212) (xy 149.844476 89.054191) (xy 149.930591 89.082171)
@@ -34702,8 +34702,8 @@
 				(xy 150.33773 89.103027) (xy 150.361014 89.099338) (xy 150.469409 89.082171) (xy 150.641639 89.026211)
 				(xy 150.802994 88.943996) (xy 150.949501 88.837553) (xy 151.077553 88.709501) (xy 151.183996 88.562994)
 				(xy 151.266211 88.401639) (xy 151.322171 88.229409) (xy 151.336765 88.137259) (xy 151.3505 88.050551)
-				(xy 151.3505 87.869448) (xy 151.331907 87.752063) (xy 151.322171 87.690591) (xy 151.292554 87.599437)
-				(xy 151.266212 87.518363) (xy 151.266211 87.51836) (xy 151.236215 87.459491) (xy 151.183996 87.357006)
+				(xy 151.3505 87.869448) (xy 151.331907 87.752063) (xy 151.322171 87.690591) (xy 151.280875 87.563493)
+				(xy 151.266212 87.518363) (xy 151.266211 87.51836) (xy 151.23774 87.462484) (xy 151.183996 87.357006)
 				(xy 151.110313 87.255589) (xy 151.077558 87.210505) (xy 151.077554 87.2105) (xy 150.949499 87.082445)
 				(xy 150.949494 87.082441) (xy 150.802997 86.976006) (xy 150.802996 86.976005) (xy 150.802994 86.976004)
 				(xy 150.7513 86.949664) (xy 150.641639 86.893788) (xy 150.641636 86.893787) (xy 150.46941 86.837829)
@@ -34721,7 +34721,7 @@
 				(xy 153.75836 86.893788) (xy 153.597002 86.976006) (xy 153.450505 87.082441) (xy 153.4505 87.082445)
 				(xy 153.322445 87.2105) (xy 153.322441 87.210505) (xy 153.216006 87.357002) (xy 153.133788 87.51836)
 				(xy 153.133787 87.518363) (xy 153.077829 87.690589) (xy 153.0495 87.869448) (xy 153.0495 88.050551)
-				(xy 153.077829 88.22941) (xy 153.133787 88.401636) (xy 153.133788 88.401639) (xy 153.189664 88.5113)
+				(xy 153.077829 88.22941) (xy 153.133787 88.401636) (xy 153.133788 88.401639) (xy 153.169424 88.471576)
 				(xy 153.211912 88.554964) (xy 153.216006 88.562997) (xy 153.322441 88.709494) (xy 153.322445 88.709499)
 				(xy 153.4505 88.837554) (xy 153.450505 88.837558) (xy 153.578287 88.930396) (xy 153.597006 88.943996)
 				(xy 153.668696 88.980524) (xy 153.75836 89.026211) (xy 153.758363 89.026212) (xy 153.844476 89.054191)
@@ -34777,17 +34777,17 @@
 				(xy 171.018216 89.059577) (xy 171.170943 89.1005) (xy 171.170945 89.1005) (xy 171.329055 89.1005)
 				(xy 171.329057 89.1005) (xy 171.481784 89.059577) (xy 171.618716 88.98052) (xy 171.73052 88.868716)
 				(xy 171.809577 88.731784) (xy 171.8505 88.579057) (xy 171.8505 88.420943) (xy 171.809577 88.268216)
-				(xy 171.799359 88.250517) (xy 171.730524 88.13129) (xy 171.730518 88.131282) (xy 171.618717 88.019481)
+				(xy 171.809573 88.268209) (xy 171.730524 88.13129) (xy 171.730518 88.131282) (xy 171.618717 88.019481)
 				(xy 171.618709 88.019475) (xy 171.48179 87.940426) (xy 171.481786 87.940424) (xy 171.481784 87.940423)
 				(xy 171.329057 87.8995) (xy 171.170943 87.8995) (xy 171.018216 87.940423) (xy 171.018209 87.940426)
 				(xy 170.88129 88.019475) (xy 170.881282 88.019481) (xy 170.769481 88.131282) (xy 170.769475 88.13129)
 				(xy 170.690426 88.268209) (xy 170.690423 88.268216) (xy 170.6495 88.420943) (xy 164.1505 88.420943)
-				(xy 164.109577 88.268216) (xy 164.099359 88.250517) (xy 164.030524 88.13129) (xy 164.030518 88.131282)
+				(xy 164.109577 88.268216) (xy 164.109573 88.268209) (xy 164.030524 88.13129) (xy 164.030518 88.131282)
 				(xy 163.918717 88.019481) (xy 163.918709 88.019475) (xy 163.78179 87.940426) (xy 163.781786 87.940424)
 				(xy 163.781784 87.940423) (xy 163.629057 87.8995) (xy 163.470943 87.8995) (xy 163.318216 87.940423)
 				(xy 163.318209 87.940426) (xy 163.18129 88.019475) (xy 163.181282 88.019481) (xy 163.069481 88.131282)
 				(xy 163.069475 88.13129) (xy 162.990426 88.268209) (xy 162.990423 88.268216) (xy 162.9495 88.420943)
-				(xy 162.7005 88.420943) (xy 162.659577 88.268216) (xy 162.649359 88.250517) (xy 162.580524 88.13129)
+				(xy 162.7005 88.420943) (xy 162.659577 88.268216) (xy 162.659573 88.268209) (xy 162.580524 88.13129)
 				(xy 162.580518 88.131282) (xy 162.468717 88.019481) (xy 162.468709 88.019475) (xy 162.33179 87.940426)
 				(xy 162.331786 87.940424) (xy 162.331784 87.940423) (xy 162.179057 87.8995) (xy 162.020943 87.8995)
 				(xy 161.868216 87.940423) (xy 161.868215 87.940423) (xy 161.736999 88.01618) (xy 161.669099 88.032652)
@@ -34795,15 +34795,15 @@
 				(xy 161.170943 87.8995) (xy 161.018216 87.940423) (xy 161.018209 87.940426) (xy 160.88129 88.019475)
 				(xy 160.881282 88.019481) (xy 160.769481 88.131282) (xy 160.769475 88.13129) (xy 160.690426 88.268209)
 				(xy 160.690423 88.268216) (xy 160.6495 88.420943) (xy 160.3005 88.420943) (xy 160.259577 88.268216)
-				(xy 160.249359 88.250517) (xy 160.180524 88.13129) (xy 160.180518 88.131282) (xy 160.068717 88.019481)
+				(xy 160.259573 88.268209) (xy 160.180524 88.13129) (xy 160.180518 88.131282) (xy 160.068717 88.019481)
 				(xy 160.068709 88.019475) (xy 159.93179 87.940426) (xy 159.931786 87.940424) (xy 159.931784 87.940423)
 				(xy 159.779057 87.8995) (xy 159.620943 87.8995) (xy 159.468216 87.940423) (xy 159.468209 87.940426)
 				(xy 159.33129 88.019475) (xy 159.331282 88.019481) (xy 159.219481 88.131282) (xy 159.219475 88.13129)
 				(xy 159.140426 88.268209) (xy 159.140423 88.268216) (xy 159.0995 88.420943) (xy 155.256375 88.420943)
 				(xy 155.266211 88.401639) (xy 155.276654 88.3695) (xy 155.32217 88.229412) (xy 155.322169 88.229412)
 				(xy 155.322171 88.229409) (xy 155.333462 88.15812) (xy 155.3505 88.050551) (xy 155.3505 87.869448)
-				(xy 155.331907 87.752063) (xy 155.322171 87.690591) (xy 155.292554 87.599437) (xy 155.266212 87.518363)
-				(xy 155.266211 87.51836) (xy 155.236215 87.459491) (xy 155.183996 87.357006) (xy 155.110313 87.255589)
+				(xy 155.331907 87.752063) (xy 155.322171 87.690591) (xy 155.280875 87.563493) (xy 155.266212 87.518363)
+				(xy 155.266211 87.51836) (xy 155.23774 87.462484) (xy 155.183996 87.357006) (xy 155.110313 87.255589)
 				(xy 155.077558 87.210505) (xy 155.077554 87.2105) (xy 154.949499 87.082445) (xy 154.949494 87.082441)
 				(xy 154.802997 86.976006) (xy 154.802996 86.976005) (xy 154.802994 86.976004) (xy 154.7513 86.949664)
 				(xy 154.641639 86.893788) (xy 154.641636 86.893787) (xy 154.46941 86.837829) (xy 154.309321 86.812473)
@@ -36505,29 +36505,29 @@
 				(xy 125.655448 88.113291) (xy 125.711709 88.169552) (xy 125.785218 88.2) (xy 125.864782 88.2) (xy 125.938291 88.169552)
 				(xy 125.994552 88.113291) (xy 126.025 88.039782) (xy 126.025 87.999999) (xy 126.178553 87.999999)
 				(xy 126.178553 88) (xy 126.579114 88.400561) (xy 126.642334 88.247936) (xy 126.642336 88.247928)
-				(xy 126.674999 88.083722) (xy 126.675 88.08372) (xy 126.675 87.916279) (xy 126.674999 87.916277)
-				(xy 126.660541 87.843589) (xy 126.657346 87.827525) (xy 136.3245 87.827525) (xy 136.3245 87.972475)
-				(xy 136.354309 88.083722) (xy 136.362017 88.112488) (xy 136.434488 88.238011) (xy 136.43449 88.238013)
-				(xy 136.434491 88.238015) (xy 136.536985 88.340509) (xy 136.536986 88.34051) (xy 136.536988 88.340511)
-				(xy 136.662511 88.412982) (xy 136.662512 88.412982) (xy 136.662515 88.412984) (xy 136.802525 88.4505)
-				(xy 136.802528 88.4505) (xy 136.947472 88.4505) (xy 136.947475 88.4505) (xy 137.087485 88.412984)
-				(xy 137.213015 88.340509) (xy 137.218565 88.334959) (xy 137.279887 88.301471) (xy 137.349578 88.306452)
-				(xy 137.393931 88.334955) (xy 137.411985 88.353009) (xy 137.411986 88.35301) (xy 137.411988 88.353011)
-				(xy 137.537511 88.425482) (xy 137.537512 88.425482) (xy 137.537515 88.425484) (xy 137.677525 88.463)
-				(xy 137.677528 88.463) (xy 137.822472 88.463) (xy 137.822475 88.463) (xy 137.962485 88.425484) (xy 138.088015 88.353009)
-				(xy 138.190509 88.250515) (xy 138.262984 88.124985) (xy 138.3005 87.984975) (xy 138.3005 87.840025)
-				(xy 138.262984 87.700015) (xy 138.233191 87.648413) (xy 138.190511 87.574488) (xy 138.190506 87.574482)
-				(xy 138.088017 87.471993) (xy 138.088011 87.471988) (xy 137.962488 87.399517) (xy 137.962489 87.399517)
-				(xy 137.951006 87.39644) (xy 137.822475 87.362) (xy 137.677525 87.362) (xy 137.537515 87.399516)
-				(xy 137.411985 87.471991) (xy 137.411983 87.471992) (xy 137.411979 87.471995) (xy 137.406422 87.477552)
-				(xy 137.345096 87.511032) (xy 137.275405 87.506041) (xy 137.231068 87.477544) (xy 137.213017 87.459493)
-				(xy 137.213011 87.459488) (xy 137.087488 87.387017) (xy 137.087489 87.387017) (xy 137.076006 87.38394)
-				(xy 136.947475 87.3495) (xy 136.802525 87.3495) (xy 136.673993 87.38394) (xy 136.662511 87.387017)
-				(xy 136.536988 87.459488) (xy 136.536982 87.459493) (xy 136.434493 87.561982) (xy 136.434488 87.561988)
-				(xy 136.362017 87.687511) (xy 136.362016 87.687515) (xy 136.3245 87.827525) (xy 126.657346 87.827525)
-				(xy 126.642336 87.752071) (xy 126.642334 87.752063) (xy 126.579114 87.599437) (xy 126.178553 87.999999)
-				(xy 126.025 87.999999) (xy 126.025 87.960218) (xy 125.994552 87.886709) (xy 125.938291 87.830448)
-				(xy 125.864782 87.8) (xy 125.785218 87.8) (xy 125.711709 87.830448) (xy 125.655448 87.886709) (xy 125.625 87.960218)
+				(xy 126.674999 88.083722) (xy 126.675 88.08372) (xy 126.675 88.077525) (xy 136.0495 88.077525) (xy 136.0495 88.222475)
+				(xy 136.07602 88.321446) (xy 136.087017 88.362488) (xy 136.159488 88.488011) (xy 136.15949 88.488013)
+				(xy 136.159491 88.488015) (xy 136.261985 88.590509) (xy 136.261986 88.59051) (xy 136.261988 88.590511)
+				(xy 136.387511 88.662982) (xy 136.387512 88.662982) (xy 136.387515 88.662984) (xy 136.527525 88.7005)
+				(xy 136.527528 88.7005) (xy 136.672472 88.7005) (xy 136.672475 88.7005) (xy 136.812485 88.662984)
+				(xy 136.938015 88.590509) (xy 136.962319 88.566205) (xy 137.023642 88.53272) (xy 137.093334 88.537704)
+				(xy 137.137681 88.566205) (xy 137.161985 88.590509) (xy 137.161986 88.59051) (xy 137.161988 88.590511)
+				(xy 137.287511 88.662982) (xy 137.287512 88.662982) (xy 137.287515 88.662984) (xy 137.427525 88.7005)
+				(xy 137.427528 88.7005) (xy 137.572472 88.7005) (xy 137.572475 88.7005) (xy 137.712485 88.662984)
+				(xy 137.838015 88.590509) (xy 137.940509 88.488015) (xy 138.012984 88.362485) (xy 138.0505 88.222475)
+				(xy 138.0505 88.077525) (xy 138.012984 87.937515) (xy 138.000723 87.916279) (xy 137.940511 87.811988)
+				(xy 137.940506 87.811982) (xy 137.838017 87.709493) (xy 137.838011 87.709488) (xy 137.712488 87.637017)
+				(xy 137.712489 87.637017) (xy 137.701006 87.63394) (xy 137.572475 87.5995) (xy 137.427525 87.5995)
+				(xy 137.298993 87.63394) (xy 137.287511 87.637017) (xy 137.161988 87.709488) (xy 137.13768 87.733796)
+				(xy 137.076356 87.76728) (xy 137.006665 87.762294) (xy 136.96232 87.733796) (xy 136.938015 87.709491)
+				(xy 136.938012 87.709489) (xy 136.938011 87.709488) (xy 136.812488 87.637017) (xy 136.812489 87.637017)
+				(xy 136.801006 87.63394) (xy 136.672475 87.5995) (xy 136.527525 87.5995) (xy 136.398993 87.63394)
+				(xy 136.387511 87.637017) (xy 136.261988 87.709488) (xy 136.261982 87.709493) (xy 136.159493 87.811982)
+				(xy 136.159488 87.811988) (xy 136.087017 87.937511) (xy 136.087016 87.937515) (xy 136.0495 88.077525)
+				(xy 126.675 88.077525) (xy 126.675 87.916279) (xy 126.674999 87.916277) (xy 126.642336 87.752071)
+				(xy 126.642334 87.752063) (xy 126.579114 87.599437) (xy 126.178553 87.999999) (xy 126.025 87.999999)
+				(xy 126.025 87.960218) (xy 125.994552 87.886709) (xy 125.938291 87.830448) (xy 125.864782 87.8)
+				(xy 125.785218 87.8) (xy 125.711709 87.830448) (xy 125.655448 87.886709) (xy 125.625 87.960218)
 				(xy 125.431665 87.960218) (xy 125.150001 87.678553) (xy 125.15 87.678553) (xy 124.828553 88) (xy 124.675 88)
 				(xy 124.675 87.960218) (xy 124.644552 87.886709) (xy 124.588291 87.830448) (xy 124.514782 87.8)
 				(xy 124.435218 87.8) (xy 124.361709 87.830448) (xy 124.305448 87.886709) (xy 124.275 87.960218)
@@ -36562,7 +36562,7 @@
 				(xy 149.597002 86.976006) (xy 149.450505 87.082441) (xy 149.4505 87.082445) (xy 149.322445 87.2105)
 				(xy 149.322441 87.210505) (xy 149.216006 87.357002) (xy 149.133788 87.51836) (xy 149.133787 87.518363)
 				(xy 149.077829 87.690589) (xy 149.0495 87.869448) (xy 149.0495 88.050551) (xy 149.077829 88.22941)
-				(xy 149.133787 88.401636) (xy 149.133788 88.401639) (xy 149.189664 88.5113) (xy 149.211912 88.554964)
+				(xy 149.133787 88.401636) (xy 149.133788 88.401639) (xy 149.169424 88.471576) (xy 149.211912 88.554964)
 				(xy 149.216006 88.562997) (xy 149.322441 88.709494) (xy 149.322445 88.709499) (xy 149.4505 88.837554)
 				(xy 149.450505 88.837558) (xy 149.578287 88.930396) (xy 149.597006 88.943996) (xy 149.668696 88.980524)
 				(xy 149.75836 89.026211) (xy 149.758363 89.026212) (xy 149.844476 89.054191) (xy 149.930591 89.082171)
@@ -36582,8 +36582,8 @@
 				(xy 150.33773 89.103027) (xy 150.361014 89.099338) (xy 150.469409 89.082171) (xy 150.641639 89.026211)
 				(xy 150.802994 88.943996) (xy 150.949501 88.837553) (xy 151.077553 88.709501) (xy 151.183996 88.562994)
 				(xy 151.266211 88.401639) (xy 151.322171 88.229409) (xy 151.336765 88.137259) (xy 151.3505 88.050551)
-				(xy 151.3505 87.869448) (xy 151.331907 87.752063) (xy 151.322171 87.690591) (xy 151.292554 87.599437)
-				(xy 151.266212 87.518363) (xy 151.266211 87.51836) (xy 151.236215 87.459491) (xy 151.183996 87.357006)
+				(xy 151.3505 87.869448) (xy 151.331907 87.752063) (xy 151.322171 87.690591) (xy 151.280875 87.563493)
+				(xy 151.266212 87.518363) (xy 151.266211 87.51836) (xy 151.23774 87.462484) (xy 151.183996 87.357006)
 				(xy 151.110313 87.255589) (xy 151.077558 87.210505) (xy 151.077554 87.2105) (xy 150.949499 87.082445)
 				(xy 150.949494 87.082441) (xy 150.802997 86.976006) (xy 150.802996 86.976005) (xy 150.802994 86.976004)
 				(xy 150.7513 86.949664) (xy 150.641639 86.893788) (xy 150.641636 86.893787) (xy 150.46941 86.837829)
@@ -36601,7 +36601,7 @@
 				(xy 153.75836 86.893788) (xy 153.597002 86.976006) (xy 153.450505 87.082441) (xy 153.4505 87.082445)
 				(xy 153.322445 87.2105) (xy 153.322441 87.210505) (xy 153.216006 87.357002) (xy 153.133788 87.51836)
 				(xy 153.133787 87.518363) (xy 153.077829 87.690589) (xy 153.0495 87.869448) (xy 153.0495 88.050551)
-				(xy 153.077829 88.22941) (xy 153.133787 88.401636) (xy 153.133788 88.401639) (xy 153.189664 88.5113)
+				(xy 153.077829 88.22941) (xy 153.133787 88.401636) (xy 153.133788 88.401639) (xy 153.169424 88.471576)
 				(xy 153.211912 88.554964) (xy 153.216006 88.562997) (xy 153.322441 88.709494) (xy 153.322445 88.709499)
 				(xy 153.4505 88.837554) (xy 153.450505 88.837558) (xy 153.578287 88.930396) (xy 153.597006 88.943996)
 				(xy 153.668696 88.980524) (xy 153.75836 89.026211) (xy 153.758363 89.026212) (xy 153.844476 89.054191)
@@ -36657,17 +36657,17 @@
 				(xy 171.018216 89.059577) (xy 171.170943 89.1005) (xy 171.170945 89.1005) (xy 171.329055 89.1005)
 				(xy 171.329057 89.1005) (xy 171.481784 89.059577) (xy 171.618716 88.98052) (xy 171.73052 88.868716)
 				(xy 171.809577 88.731784) (xy 171.8505 88.579057) (xy 171.8505 88.420943) (xy 171.809577 88.268216)
-				(xy 171.799359 88.250517) (xy 171.730524 88.13129) (xy 171.730518 88.131282) (xy 171.618717 88.019481)
+				(xy 171.809573 88.268209) (xy 171.730524 88.13129) (xy 171.730518 88.131282) (xy 171.618717 88.019481)
 				(xy 171.618709 88.019475) (xy 171.48179 87.940426) (xy 171.481786 87.940424) (xy 171.481784 87.940423)
 				(xy 171.329057 87.8995) (xy 171.170943 87.8995) (xy 171.018216 87.940423) (xy 171.018209 87.940426)
 				(xy 170.88129 88.019475) (xy 170.881282 88.019481) (xy 170.769481 88.131282) (xy 170.769475 88.13129)
 				(xy 170.690426 88.268209) (xy 170.690423 88.268216) (xy 170.6495 88.420943) (xy 164.1505 88.420943)
-				(xy 164.109577 88.268216) (xy 164.099359 88.250517) (xy 164.030524 88.13129) (xy 164.030518 88.131282)
+				(xy 164.109577 88.268216) (xy 164.109573 88.268209) (xy 164.030524 88.13129) (xy 164.030518 88.131282)
 				(xy 163.918717 88.019481) (xy 163.918709 88.019475) (xy 163.78179 87.940426) (xy 163.781786 87.940424)
 				(xy 163.781784 87.940423) (xy 163.629057 87.8995) (xy 163.470943 87.8995) (xy 163.318216 87.940423)
 				(xy 163.318209 87.940426) (xy 163.18129 88.019475) (xy 163.181282 88.019481) (xy 163.069481 88.131282)
 				(xy 163.069475 88.13129) (xy 162.990426 88.268209) (xy 162.990423 88.268216) (xy 162.9495 88.420943)
-				(xy 162.7005 88.420943) (xy 162.659577 88.268216) (xy 162.649359 88.250517) (xy 162.580524 88.13129)
+				(xy 162.7005 88.420943) (xy 162.659577 88.268216) (xy 162.659573 88.268209) (xy 162.580524 88.13129)
 				(xy 162.580518 88.131282) (xy 162.468717 88.019481) (xy 162.468709 88.019475) (xy 162.33179 87.940426)
 				(xy 162.331786 87.940424) (xy 162.331784 87.940423) (xy 162.179057 87.8995) (xy 162.020943 87.8995)
 				(xy 161.868216 87.940423) (xy 161.868215 87.940423) (xy 161.736999 88.01618) (xy 161.669099 88.032652)
@@ -36675,15 +36675,15 @@
 				(xy 161.170943 87.8995) (xy 161.018216 87.940423) (xy 161.018209 87.940426) (xy 160.88129 88.019475)
 				(xy 160.881282 88.019481) (xy 160.769481 88.131282) (xy 160.769475 88.13129) (xy 160.690426 88.268209)
 				(xy 160.690423 88.268216) (xy 160.6495 88.420943) (xy 160.3005 88.420943) (xy 160.259577 88.268216)
-				(xy 160.249359 88.250517) (xy 160.180524 88.13129) (xy 160.180518 88.131282) (xy 160.068717 88.019481)
+				(xy 160.259573 88.268209) (xy 160.180524 88.13129) (xy 160.180518 88.131282) (xy 160.068717 88.019481)
 				(xy 160.068709 88.019475) (xy 159.93179 87.940426) (xy 159.931786 87.940424) (xy 159.931784 87.940423)
 				(xy 159.779057 87.8995) (xy 159.620943 87.8995) (xy 159.468216 87.940423) (xy 159.468209 87.940426)
 				(xy 159.33129 88.019475) (xy 159.331282 88.019481) (xy 159.219481 88.131282) (xy 159.219475 88.13129)
 				(xy 159.140426 88.268209) (xy 159.140423 88.268216) (xy 159.0995 88.420943) (xy 155.256375 88.420943)
 				(xy 155.266211 88.401639) (xy 155.276654 88.3695) (xy 155.32217 88.229412) (xy 155.322169 88.229412)
 				(xy 155.322171 88.229409) (xy 155.333462 88.15812) (xy 155.3505 88.050551) (xy 155.3505 87.869448)
-				(xy 155.331907 87.752063) (xy 155.322171 87.690591) (xy 155.292554 87.599437) (xy 155.266212 87.518363)
-				(xy 155.266211 87.51836) (xy 155.236215 87.459491) (xy 155.183996 87.357006) (xy 155.110313 87.255589)
+				(xy 155.331907 87.752063) (xy 155.322171 87.690591) (xy 155.280875 87.563493) (xy 155.266212 87.518363)
+				(xy 155.266211 87.51836) (xy 155.23774 87.462484) (xy 155.183996 87.357006) (xy 155.110313 87.255589)
 				(xy 155.077558 87.210505) (xy 155.077554 87.2105) (xy 154.949499 87.082445) (xy 154.949494 87.082441)
 				(xy 154.802997 86.976006) (xy 154.802996 86.976005) (xy 154.802994 86.976004) (xy 154.7513 86.949664)
 				(xy 154.641639 86.893788) (xy 154.641636 86.893787) (xy 154.46941 86.837829) (xy 154.309321 86.812473)

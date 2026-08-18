@@ -319,8 +319,11 @@ generated from *this* table. `PRB-XCL` (the 40 MHz clock — the channel you alw
 **pin 31**, the far end from pin 1, which is worth weighing before the silk is drawn since
 analyzer probe sets are usually ordered from pin 1.
 
-⚠ **Pins 29 and 30 both being `GND`** is why `review.txt` asks for a custom-shaped connection
-between them that follows the alignment-hole outline.
+**Pins 29 and 30 both being `GND`** are joined by a 0.7 mm F.Cu strap running west of the
+Ø1.73 mm alignment hole. A review had asked for a custom-shaped connection following the
+hole outline instead; checked 2026-08-17 and declined — the hole's y-extent blocks the east
+half of the pad gap almost exactly, so the contour would add only slivers over the strap
+(`HISTORY.md` 2026-08-17).
 
 ## 3. Bank ordering on the board
 

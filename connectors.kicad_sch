@@ -7473,7 +7473,7 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 142.24) (xy 212.09 142.24)
+			(xy 54.61 36.83) (xy 92.71 36.83)
 		)
 		(stroke
 			(width 0)
@@ -10591,7 +10591,7 @@
 	)
 	(symbol
 		(lib_id "Inkwell Power:VBUS_HOST")
-		(at 212.09 142.24 270)
+		(at 92.71 36.83 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10602,7 +10602,7 @@
 		(fields_autoplaced yes)
 		(uuid "5961e21f-a8dc-42fa-be7e-06c16ce329a4")
 		(property "Reference" "#PWR047"
-			(at 208.28 142.24 0)
+			(at 88.9 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10613,7 +10613,7 @@
 			)
 		)
 		(property "Value" "VBUS_HOST"
-			(at 214.63 142.2399 90)
+			(at 95.25 36.8299 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10624,7 +10624,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 212.09 142.24 0)
+			(at 92.71 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10635,7 +10635,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 212.09 142.24 0)
+			(at 92.71 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10646,7 +10646,7 @@
 			)
 		)
 		(property "Description" "Power symbol - VBUS_HOST (5V input)"
-			(at 212.09 142.24 0)
+			(at 92.71 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12075,7 +12075,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 173.99 142.24 90)
+		(at 54.61 36.83 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12085,7 +12085,7 @@
 		(dnp no)
 		(uuid "88a5c914-b117-4e69-9430-460b2979fe2b")
 		(property "Reference" "#FLG020"
-			(at 172.085 142.24 0)
+			(at 52.705 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12096,7 +12096,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 170.18 142.24 90)
+			(at 50.8 36.83 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12107,7 +12107,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 173.99 142.24 0)
+			(at 54.61 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12118,7 +12118,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 173.99 142.24 0)
+			(at 54.61 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12129,7 +12129,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 173.99 142.24 0)
+			(at 54.61 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

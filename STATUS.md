@@ -13,7 +13,7 @@ generated.
 
 <!-- BEGIN GENERATED: live-state -- tools/board_status.py, do not hand-edit -->
 
-<!-- board-sha: c7eacabd27edc486 -->
+<!-- board-sha: fbfa4367dee973c5 -->
 
 | | |
 |---|---|
@@ -44,13 +44,9 @@ goes stale within the hour.
 
 - [x] ✅ **`J6` re-pinout to the FRDM-IMX93 map — LANDED 2026-08-17** (`HISTORY.md`).
       Verified 40/40 against `inkwell_hat_host_interface.md` §3.2 from board pad nets;
-      straps `R44`/`R46` in place; §2 regenerated; §2b worklist deleted. Residuals below:
-      the `PMIC-SCL` runt (blocks the next commit) and the `gen_j6_table.py` host columns.
-
-- [ ] ⛔ **New `check_layout` runt from the re-route — fix before committing.** A 6 µm
-      kink on `PMIC-SCL`, F.Cu; deliberately NOT baselined, so the pre-commit hook blocks
-      until it is deleted (or consciously accepted). `python3 tools/check_layout.py
-      scratch-001.kicad_pcb --baseline=tools/layout-baseline.json` shows it.
+      straps `R44`/`R46` in place; §2 regenerated; §2b worklist deleted. The re-route's
+      `PMIC-SCL` runt was fixed before the landing commit; the one open residual is the
+      `gen_j6_table.py` host-columns item below.
 
 - [ ] **`gen_j6_table.py` still emits the retired Waveshare host columns** — `HOST_HEADER.md`
       §2's `Waveshare P6` / `Host GPIO` / load columns are host-history and their ⛔/⚠ marks
@@ -61,16 +57,15 @@ goes stale within the hour.
 
 ## Layout
 
-- [ ] ⚠ **All 113 refdes are hidden on the silkscreen** — done deliberately for layout work
-      and **must be restored before fab**. Nothing else on the board will remind you: DRC has
-      no opinion, and the silk-overlap warnings that would normally flag crowding are
-      suppressed while they are hidden.
+- [x] ✅ **Refdes restored selectively 2026-08-17** (`HISTORY.md`): 30 visible (interaction,
+      actives, polarity/lookalike traps, probe points), positioned by hand, DRC back to
+      0/0. The remaining bank/bypass passives stay hidden by choice — CPL covers assembly.
 
-- [ ] **Silkscreen legends.** ⚠ **`J8` — not `J4` — gets `1V8 = KC1 · 3V3 = XC3`.** `J8.2`
-      feeds `VDD_BUFF_B` and therefore `J2.6`; the KC1's `VDD` abs max is 2.1 V, so `J8` is
-      the header that kills a panel. `J4` only sets host-side `VCCA`.
-      **`ONE SHUNT ONLY` on `J4`, `J8` and `J7`.** On `J7` it is worse than a note: two
-      shunts tie USB-C `VBUS` to the host's 5 V rail.
+- [x] ✅ **Silkscreen legends placed 2026-08-17.** `1V8`/`3V3` mark the shared `J8`+`J4`
+      column ends — verified against pad nets, and the two headers share one orientation so
+      one label pair serves both. **`ONE SHUNT ONLY` was declined by decision** — the `J7`
+      double-shunt hazard (USB-C `VBUS` tied to the host 5 V rail) remains documented here
+      and in `HOST_HEADER.md`, not on the silk; `HOST`/`USB` flanking `J7` cover normal use.
 
 - [ ] ⚠ **0.1 mm minimum between track copper and any foreign courtyard** (relaxed from
       0.2 mm on 2026-08-11). **DRC cannot see this** — it checks copper-to-copper and
@@ -101,8 +96,9 @@ goes stale within the hour.
 - [ ] **Five findings accepted into the layout baseline at the 2026-08-17 checkpoint
       commit** — two sub-grid-step track runts (`GND` F.Cu, `VNEG` B.Cu), a 12 µm
       pad-entry overhang at `U1.43`, a new 45° `GND` corner, and six near-grid endpoints.
-      Accepted to unblock the pre-rewire checkpoint, not judged harmless — **clean them
-      during the `J6` re-route**, then re-tighten with
+      Accepted to unblock the pre-rewire checkpoint, not judged harmless. The re-route came
+      and went without touching their copper — **clean them in a dedicated pass**, then
+      re-tighten with
       `python3 tools/check_layout.py scratch-001.kicad_pcb --baseline=tools/layout-baseline.json --update-baseline`.
 
 - [ ] **33R0 bank geometry.** Row-1 y outlier and right-end pitch drift off the 2.0 mm grid;
@@ -114,12 +110,9 @@ goes stale within the hour.
 
 ## Housekeeping
 
-- [ ] **Untracked files that are load-bearing.** `git status --short` — several matter:
-      `REFERENCE.md`, `PANEL_AND_PMIC.md`, `tools/board_status.py`, `tools/doc_lint.py`,
-      `tools/gen_j6_table.py`, `tools/crtyd_pad.py`, the `J5` footprint
-      (`lib/footprints.pretty/TSM-116-01-L-DV-A_*.kicad_mod` — `J5` will not resolve from a
-      fresh clone without it) and `ref/ESP32-P4-WIFI6-DEV-KIT-datasheet.pdf`, which had never
-      been committed despite two docs citing it.
+- [x] ✅ **Untracked load-bearing files all committed** — verified via `git ls-files`
+      2026-08-17: the doc generators, `crtyd_pad.py`, both reference docs, the `J5`
+      footprint and the ESP32-P4 datasheet are tracked.
 
 - [ ] **5 `DatasheetCritical` BOM rows still have no datasheet on disk** (was 13; nine were
       fetched 2026-08-11). All five are passives behind vendor sites that block scripted
@@ -156,12 +149,13 @@ goes stale within the hour.
       unavailable, do **not** silently drop to ±1 %.
       ⚠ Catalogue stock is JLC *assembly* stock, a different pool from LCSC retail.
 
-- [ ] **`C14`/`C15` value and dielectric against the PMIC datasheet.** They bypass `VREF` and
-      `INT_LDO` and are TI-specified, not a free choice. Open since 2026-07-30; the
-      2026-08-05 grade upgrade changed only the voltage rating, which is the safe axis.
+- [x] ✅ **`C14`/`C15` verified against the PMIC datasheet 2026-08-17** (`HISTORY.md`).
+      Both pins require 4.7 µF ±10 %, X5R or better; fitted 4u7 50 V X7R ±10 % meets all
+      axes, pad nets confirmed pin-to-`GND`. Open since 2026-07-30, now closed.
 
-- [ ] **`review.txt` calls the probe header `J3`** and heads a section "PMIC (U4)" — the PMIC
-      is `U1`, `U4` is the buffer, `J3` does not exist.
+- [x] ✅ **`review.txt` deleted** (2026-08-17). Its naming errors (`J3`, "PMIC (U4)") die with
+      it; its one live request — the custom-shaped `J5.29/30` connection — was checked and
+      declined in favour of the existing strap (`HISTORY.md` 2026-08-17).
 
 - [ ] **`SIGNAL_CONDITIONING.md` is ~2/3 superseded content** — the same ratio that retired
       `KC1_REWORK.md`. Its ASCII diagram still shows `J4` as an FPGA input header and `U3` as

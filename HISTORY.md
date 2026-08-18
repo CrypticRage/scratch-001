@@ -12,7 +12,7 @@ Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the
 
 <!-- BEGIN GENERATED: index -- tools/gen_history_index.py, do not hand-edit -->
 
-**92 entries.** Newest last — this log is append-only. Regenerate this index with `python3 tools/gen_history_index.py --write` after appending.
+**95 entries.** Newest last — this log is append-only. Regenerate this index with `python3 tools/gen_history_index.py --write` after appending.
 
 
 **2026-07-01**
@@ -150,6 +150,9 @@ Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the
 - [J6 re-pinout landed: the board is FRDM-IMX93-wired](#2026-08-17-j6-re-pinout-landed-the-board-is-frdm-imx93-wired)
 - [J6→U4 corridor tidied: belt at even pitch, vias rowed](#2026-08-17-cont-j6u4-corridor-tidied-belt-at-even-pitch-vias-rowed) *(cont.)*
 - [pin-gate centring: new `check_layout` rule + 11 J6 threads fixed](#2026-08-17-cont-pin-gate-centring-new-checklayout-rule-11-j6-threads-fixed) *(cont.)*
+- [same-net pad-pair audit: one bridge added, J5 strap confirmed](#2026-08-17-cont-same-net-pad-pair-audit-one-bridge-added-j5-strap-confirmed) *(cont.)*
+- [C14/C15 verified against the TPS65185 datasheet; item closed](#2026-08-17-cont-c14c15-verified-against-the-tps65185-datasheet-item-closed) *(cont.)*
+- [silkscreen refdes restored selectively; jumper labels; ONE SHUNT ONLY declined](#2026-08-17-cont-silkscreen-refdes-restored-selectively-jumper-labels-one-shunt-only-declined) *(cont.)*
 
 <!-- END GENERATED: index -->
 
@@ -5408,3 +5411,67 @@ Two implementation notes worth keeping:
 
 Verified after: DRC 0/0 · `check_layout` no new findings (`pin-gate-offset` 0) · patterns
 29/29 · BOM clean · `U1` EPAD still `/PMIC/VN` · zones refilled at every save.
+
+## 2026-08-17 (cont.) — same-net pad-pair audit: one bridge added, J5 strap confirmed
+
+Three same-net pad pairs checked for missing fills between the pads:
+
+- **`U1` 26/27 (`/PMIC/VN`)** — already bridged pad-centre to pad-centre with 0.2 mm F.Cu,
+  which at 0.20 mm-wide pads is full pad width. Nothing to add.
+- **`U1` 42/43 (`/PMIC/VB`)** — was commoned 0.35 mm above the pads where pad 43's 45° link
+  merges into pad 42's escape; electrically sound, but a **direct 0.2 mm bridge between the
+  pad centres was added** to match the 26/27 pattern and close the small loop at the pads.
+  Clears the flanking pads (41 `GND`, 44 `VPOS`) at 0.2 mm inside the escape carve-out.
+- **`J5` 29/30 (`GND`)** — already joined by a **0.7 mm F.Cu strap** west of the Ø1.73 mm
+  alignment hole (0.33 mm hole-edge clearance). The old `review.txt` request for a
+  custom-shaped connection following the hole outline is **declined with numbers**: the
+  hole's y-extent (130.15–131.88) covers the pad gap (130.38–131.65) almost exactly, so
+  copper east of the hole is impossible in the band that matters and the contour would add
+  only slivers; the honest ceiling is widening the strap 0.70 → ~0.78 mm at 0.25 mm hole
+  clearance, not worth churn on a DNP header whose pads also reach the inner GND planes.
+
+`review.txt` itself was deleted the same day (its `J3`/"PMIC (U4)" naming errors die with
+it); this entry is the record of its one live item. Verified after the bridge: DRC 0/0,
+`check_layout` no new findings, `U1` EPAD still `/PMIC/VN`, zones refilled.
+
+## 2026-08-17 (cont.) — C14/C15 verified against the TPS65185 datasheet; item closed
+
+Open since 2026-07-30: `C14` (`VREF` bypass) and `C15` (`INT_LDO` bypass) are TI-specified,
+and the 2026-08-05 grade upgrade had only touched the voltage rating. Verified today against
+`datasheets/tps65185.pdf` (SLVSAQ8G):
+
+- **Pin functions** (VREF pin 1, INT_LDO pin 7): "Connect a 4.7-µF capacitor from this pin
+  to ground." Board pad nets confirm `C14.2 → Net-(U1-VREF)`, `C15.2 → Net-(U1-INT_LDO)`,
+  pad 1 `GND` on both.
+- **Electrical characteristics**: `CREF` and `CINT_LDO` nominal 4.7 µF, tolerance ±10 %.
+  Rails are 2.25 V (`VREF`) and 2.7 V (`INT_LDO`).
+- **§9.2.2 / Table 21**: X5R or better; TI's own 0805 example is 25 V X6S.
+
+Fitted `HGC0805R7475K500NSLJ` (4u7, 50 V, X7R, ±10 %, 0805) meets every axis. At 2.7 V bias
+on a 50 V-rated X7R 0805 the DC-bias derating is negligible, so effective capacitance stays
+inside the ±10 % the EC table asks for. No change needed; `STATUS.md` item ticked.
+
+## 2026-08-17 (cont.) — silkscreen refdes restored selectively; jumper labels; ONE SHUNT ONLY declined
+
+All 113 refdes had been hidden for layout work. Restored **selectively, not wholesale** —
+the board does not have room for 113 labels, and assembly runs off the CPL, so silk refdes
+earn their place only where a person probes, straps or reworks:
+
+- **Scripted unhide of 32** (s-expr edit under `board_guard`, KiCad manager running but
+  board closed): connectors/jumpers `J1 J2 J4 J5 J6 J7 J8`, actives `U1 U2 U4 U5`, diodes
+  `D1 D3 D4 D6 D7 D9` + LED `D2`, `Q5 F1 L1 L2 TH1`, straps/probe points
+  `R3 R4 R6 R7 R8 R44 R46`, `C14 C15`. `J2`/`J6` refs on B.SilkS with their footprints.
+- **Positioning done by hand in the GUI.** The unhide resurfaced 55 suppressed silk
+  warnings (35 clipped-by-mask); the hand pass cleared all of them — DRC 0 error 0 warning.
+- **`D2` and `R3` re-hidden during the pass** (LED self-identifies; `R4` locates the VDDH
+  divider). Net 30 visible.
+- **`1V8`/`3V3` labels** placed at the ends of the shared `J8`+`J4` column. Verified against
+  pad nets: both headers sit at y 90.5 rot 180 with pin 1 `+3V3_BUFF` low, pin 3 `+1V8_BUFF`
+  high, so one label pair serves both and they cannot disagree. This supersedes the
+  `1V8 = KC1 · 3V3 = XC3` wording planned in `STATUS.md`.
+- **`ONE SHUNT ONLY` declined** (user decision): the `J7` double-shunt hazard — two shunts
+  tie USB-C `VBUS` to the host 5 V rail — stays in `HOST_HEADER.md`/`STATUS.md` rather than
+  on the silk. `HOST`/`USB` labels flanking `J7` cover normal single-shunt use.
+
+Verified after: DRC 0/0, `check_layout` no new findings vs baseline. No copper touched
+(text-only edits), so no zone refill was required.
