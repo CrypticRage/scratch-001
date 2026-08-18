@@ -50,9 +50,13 @@ _p.add_argument("--sheet", default=None, metavar="PATH",
                 help="also write a PNG contact sheet of what was rendered")
 _p.add_argument("--no-kicad", action="store_true",
                 help="skip the .kicad_mod export")
+_p.add_argument("--rev", default="A", metavar="LETTER",
+                help="revision letter for the stub_mini rev cuts (default A)")
 ARGS = _p.parse_args()
 
 NUM = ARGS.number
+REV = ARGS.rev.upper()
+REV_KEY = REV.lower()
 # Overall mark width in mm. Scales everything proportionally, strokes
 # included, at output time.
 TARGET_W = ARGS.width
@@ -469,6 +473,97 @@ def stub_dash(name="stub_dash", prop=None, cap=None, dash=1.05, gap=0.6, dw=0.32
     _stub_base(name, dash_col(17.6, 1.4, 12 - 1.4, dw, dash, gap), prop, cap)
 
 
+# Stub optically sized for a 3 mm-tall render (pinned to 6.0 in KICAD_EXPORT),
+# following mini_geom's playbook rather than scaling _stub_base — every weight
+# is picked against the 0.1524 mm silk floor at quarter scale, where the floor
+# is 0.61 in this nominal 24 x 12 space:
+#   - dashed rule kept (the stub_dash cut) but 0.32 -> 0.85 nominal wide and
+#     only ~3 dashes, so the tear line still reads as one at 3 mm
+#   - border band 0.45 -> 0.85, the mini's weight
+#   - chamfer legs stay 1.8: at 2.4 the band's corner diagonal reaches in
+#     far enough to pinch the first zero's top-left corner to 26% of floor —
+#     the near approach at the corners is diagonal, not horizontal
+#   - digits are the mini's recipe verbatim: 3270 wide cut, dilation tracked
+#     against the fit shrink, mitre joins (see mini_geom for why each matters)
+#   - punched hole grows a touch; in pos it prints as a solid ~0.66 mm dot
+def stub_mini(name="stub_mini", cap=6.0, embolden=0.18, band=0.85,
+              dw=0.85, dash=2.3, gap=1.3, cut_leg=1.8, hole_r=1.32,
+              perf_x=17.6, hole_x=20.9, clear=0.8, rev=None,
+              rev_embolden=0.10, rev_cap=None, rev_shift=0.0,
+              pad_x=0.0, pad_y=0.0, rev_invert=False, mid_pad=1.4):
+    w, h = 24, 12
+    # pad_x/pad_y grow the BODY outward around unchanged content: the border
+    # moves away from the glyphs instead of the glyphs shrinking toward the
+    # floor. The mark prints proportionally larger (the export scale is
+    # pinned/24 regardless of body size), which is the honest trade - padding
+    # bought with ink area, not with feature margin.
+    r = box(-pad_x, -pad_y, w + pad_x, h + pad_y)
+    for x, y, dx, dy in [(-pad_x, -pad_y, 1, 1), (w + pad_x, -pad_y, -1, 1),
+                         (-pad_x, h + pad_y, 1, -1), (w + pad_x, h + pad_y, -1, -1)]:
+        r = r.difference(Polygon([(x, y), (x + dx * cut_leg * 2, y),
+                                  (x, y + dy * cut_leg * 2)]))
+    # rev_invert drops the perf rule and instead fills the stub field solid,
+    # knocking the letter out of it - the fill boundary sits where the rule
+    # was, so the tear line survives as a tone change. mid_pad is the digits'
+    # and letter's clearance to that boundary (the facing walls), replacing
+    # the rule-hugging clear on those two sides.
+    perf = (None if rev_invert else
+            dash_col(perf_x, band - pad_y + 0.75, h + pad_y - band - 0.75,
+                     dw, dash, gap))
+    prop = FontProperties(fname=MINI_CUTS["wide"] or FONTS["ibm3270"][1])
+    if rev is None:
+        mark = Point(hole_x, h / 2).buffer(hole_r, quad_segs=QS)
+    else:
+        # revision letter in the stub field instead of the punched hole. Same
+        # fit-then-dilate discipline as the digits, mitre allowance included;
+        # the letter takes whatever cap the field width allows, so pulling
+        # perf_x left is how a variant buys it height.
+        left_r = perf_x + (mid_pad if rev_invert else dw / 2 + clear)
+        right_r = w - band - clear
+        # the letter gets its own, lighter dilation: the A's enclosed counter
+        # is the binding feature, and every unit of stroke boldness comes
+        # straight out of it. 0.18 closes the counter to 98% of floor;
+        # 0.10 with the wider field holds both sides above 120%.
+        # rev_cap exists because width alone must not set the letter's size:
+        # a width-fitted letter grows until its top-right corner trips the
+        # band's chamfer diagonal - the corner approach is diagonal, so it
+        # binds before either the side wall or the top does.
+        max_w_r = (right_r - left_r) - 2 * rev_embolden * 3
+        mark = text_poly(rev, rev_cap or cap,
+                         (left_r + right_r) / 2 - rev_shift, h / 2,
+                         prop=prop, max_w=max_w_r)
+        if rev_embolden:
+            eff = (mark.bounds[3] - mark.bounds[1]) / (rev_cap or cap)
+            mark = mark.buffer(rev_embolden * eff, quad_segs=QS,
+                               join_style="mitre", mitre_limit=3)
+    # fit limit: digits sit at mid-height between the left band and the perf
+    # rule; the chamfers live at the corners and never bind. Same derived-not-
+    # guessed logic as mini_geom, with the perf rule as the near wall — but
+    # budgeted for the mitre join too: a mitre_limit-3 dilation can spike a
+    # corner up to 3x the buffer distance past the fitted ink, which at this
+    # scale is most of the clearance. '001' fills the fit width, so without
+    # this the first 0 lands 0.02 mm off the band.
+    left = band + clear
+    right = perf_x - (mid_pad if rev_invert else dw / 2 + clear)
+    max_w = (right - left) - 2 * embolden * 3
+    num = text_poly(NUM, cap, (left + right) / 2, h / 2, prop=prop, max_w=max_w)
+    if embolden:
+        eff = (num.bounds[3] - num.bounds[1]) / cap
+        num = num.buffer(embolden * eff, quad_segs=QS, join_style="mitre",
+                         mitre_limit=3)
+    if rev_invert:
+        blk = r.intersection(box(perf_x, -pad_y - 1, w + pad_x + 1, h + pad_y + 1))
+        pos = ring(r, band).union(num).union(blk.difference(mark))
+        neg = r.difference(pos).buffer(0)
+    else:
+        pos = ring(r, band).union(perf).union(mark).union(num)
+        neg = r.difference(perf).difference(mark).difference(num)
+    if pad_x or pad_y:
+        pos = affinity.translate(pos, pad_x, pad_y)
+        neg = affinity.translate(neg, pad_x, pad_y)
+    add(name, w + 2 * pad_x, h + 2 * pad_y, pos, neg)
+
+
 # 3 — GOLDEN: double border, corner diamonds
 def golden():
     w, h = 24, 12
@@ -691,7 +786,12 @@ tractor_sym("scratchmark_sym_underline", cue="underline")
 tractor_sym("scratchmark_sym_rail", cue="rail")
 tractor_sym("scratchmark_sym_vnotch", cue="vnotch")
 tractor_mini("scratchmark_mini")          # 3 mm-tall edge mark, see mini_geom
-stub(); stub_dash(); golden(); scratch(); coatcheck(); carnival(); scratchoff()
+stub(); stub_dash(); stub_mini()
+stub_mini(name=f"stub_mini_rev{REV_KEY}", rev=REV, perf_x=16.3, rev_cap=5.0,
+          rev_shift=0.45, pad_x=0.8, pad_y=0.5)
+stub_mini(name=f"stub_mini_rev{REV_KEY}_inv", rev=REV, perf_x=16.3, rev_cap=5.0,
+          rev_shift=0.45, pad_x=0.8, pad_y=0.5, rev_invert=True)
+golden(); scratch(); coatcheck(); carnival(); scratchoff()
 
 # --font KEY: re-cut the font-aware templates in one named face, in place.
 if ARGS.font:
@@ -815,6 +915,11 @@ def write_kicad_mod(dirpath, fpname, geom, w, h, scale=None):
 KICAD_EXPORT = [
     ("scratchmark_sym_underline", "scratchmark",      None),
     ("scratchmark_mini",          "scratchmark_mini", 6.0),
+    # experimental 2026-08-18, print-untested; pinned for the same
+    # reason as the mini - its weights only mean anything at 3 mm tall
+    ("stub_mini",                 "stub_mini",        6.0),
+    (f"stub_mini_rev{REV_KEY}",   f"stub_mini_rev{REV_KEY}", 6.0),
+    (f"stub_mini_rev{REV_KEY}_inv", f"stub_mini_rev{REV_KEY}_inv", 6.0),
 ]
 lib = "scratches.pretty"
 

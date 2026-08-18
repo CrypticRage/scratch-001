@@ -21,6 +21,7 @@ library. They are alternatives, not revisions of each other:
 | `scratchmark_sym_underline` | 24 / 12 mm wide | Default. The only one that survives mirroring onto `B.SilkS` (§1) |
 | `scratchmark_mini` | 6 × 3 mm, pinned | Tucked on an edge. Optically sized, not scaled (§2) |
 | `stub` / `stub_dash` | 24 mm wide | Chamfered admit-one look. ⚠ No orientation cue — see §3 |
+| `stub_mini` | 6 × 3 mm, pinned | The stub look at mini scale (added 2026-08-18, §2). Same no-cue caveat as the stub line |
 
 ⚠ **This file is the specification.** The original spec doc
 (`claude/inkwell_scratchmark_spec.md`) never transferred into this repo and does
@@ -109,6 +110,77 @@ Two things in there are load-bearing and easy to undo by accident:
 Measured worst-case feature, verified by reassembling the emitted `fp_poly`
 pieces and re-measuring: **0.201 mm, 132% of floor** for three digits;
 111–115% for four. Every feature and every silk-to-silk gap clears.
+
+### The stub at 3 mm (`stub_mini`, added 2026-08-18)
+
+The stub body given the mini treatment — same playbook, applied to `_stub_base`'s
+geometry rather than scaling it (the scaled stub family bottoms out at 8.13 mm
+for the dot cut, 11.4 mm dashed). Pinned to 6 × 3 mm in `KICAD_EXPORT` for the
+same reason the mini is.
+
+| Change from the 24 mm stub | Why |
+|---|---|
+| Dashed rule kept, 0.32 → 0.85 wide, ~3 dashes | 0.32 scales to 43% of floor; at 0.85 the tear line prints at 139% and still reads as one |
+| Border band 0.45 → 0.85 | The mini's weight, same floor math |
+| Digits: the mini's recipe verbatim | 3270 wide cut, dilation tracked against fit shrink, mitre joins — at cap 6.0 |
+| Punched hole r 1.05 → 1.32 | In pos it prints as a solid ~0.66 mm dot; optical presence at quarter scale |
+
+Two corner cases found by measurement, not by eye, both now encoded:
+
+- **The mitre join eats clearance the fit width doesn't know about.** A
+  mitre-limit-3 dilation can spike a glyph corner up to 3× the buffer distance
+  past the fitted ink; `001` fills the fit width, and the first `0` landed
+  0.02 mm off the band until the fit budgeted the mitre allowance.
+- **Enlarged chamfers bind diagonally.** At legs 2.4 the band's corner diagonal
+  pinched the same `0`'s top-left corner to 26% of floor — the near approach at
+  a chamfered corner is diagonal, not horizontal. Legs stay at the stub's 1.8.
+
+Measured on the emitted footprint (same reassemble-and-measure method):
+**pos worst 0.188 mm, 123% of floor** (stroke 139%, dotted-zero island 123%);
+neg 153%. Slightly tighter than the mini's 132% — and like everything here,
+**print-untested**.
+
+**Rev-letter cut (`stub_mini_reva`, 2026-08-18):** same template with `rev="A"` —
+a revision letter in the stub field instead of the punched hole, cut in the same
+face as the digits. Three fit lessons are baked into its parameters, each found
+by measurement after a plausible-looking default failed:
+
+- the letter gets its **own, lighter dilation** (`rev_embolden` 0.10 vs the
+  digits' 0.18) — the `A`'s enclosed counter is the binding feature and every
+  unit of stroke boldness comes straight out of it (0.18 closed it to 98%);
+- **width alone must not size the letter** (`rev_cap` 5.0) — a width-fitted
+  letter grows until its top-right corner trips the band's chamfer diagonal;
+- even then the corner binds before the side wall, so the letter sits
+  `rev_shift` 0.45 left of the field centre.
+
+`perf_x` moves 17.6 → 16.3 to give the letter its field; the digits shrink
+~10% to pay for it. Measured: **pos worst 123% of floor** (stroke 139%), same
+envelope as the base cut; neg 116% — legal, thinnest of the family, same class
+as the mini's four-digit case. Print-untested.
+
+**Padding (`pad_x`/`pad_y`, 2026-08-18):** the body can grow outward around
+unchanged content — the border moves away from the glyphs instead of the glyphs
+shrinking toward the floor, so every internal margin is preserved and the mark
+prints proportionally larger (export scale is `pinned/24` regardless of body
+size). The reva cut ships with `pad_x` 0.8 / `pad_y` 0.5 → **6.4 × 3.25 mm**,
+content-to-band clearances roughly doubled (first digit 0.29 → 0.49 mm, the
+letter's diagonal 0.19 → 0.43 mm), floors unchanged.
+
+**Inverted cut (`rev_invert` + `mid_pad`, 2026-08-18 — the cut on scratch-001):**
+drops the tear line entirely and fills the stub field solid from where the rule
+sat to the band (they merge), knocking the letter out of the fill — the tear
+line survives as a tone boundary. `mid_pad` (1.4) sets both fields' clearance
+to that boundary, ~0.75 mm of visual separation between number and letter.
+Knocking out beats drawing for the letter: its strokes carry ~150% of floor as
+voids vs 139% as ink. The `neg` polarity is computed as the true geometric
+inverse (digits knocked out of a solid left field, letter as ink). The
+revision letter is a CLI parameter (`--rev`, default `A`); template and
+footprint names follow it (`stub_mini_revd_inv` for `--rev D`).
+Measured, including the worst case `888`/`D` (monospace 888 is the widest
+number, D carries an enclosed counter): worst feature **116–117% of floor**
+(a gap), strokes ≥ 146%, knockout voids ≥ 150%, the D's counter island
+survives. ⚠ Silk bleed *grows* ink, so on an inverted mark it narrows the
+voids — this is the feature class the print test decides.
 
 ---
 
@@ -367,6 +439,10 @@ mirror-survival property `stub` lacks. Two marks, chosen per placement.
   by calculation and by round-trip measurement of the emitted footprint, but
   0.20 mm strokes at 3 mm tall are exactly the case where silk bleed and
   registration decide the outcome. Put it on the same coupon as the print test.
+  `stub_mini` (2026-08-18) is in the same position with less margin — 123%
+  worst-case against the mini's 132% — and one instance is going out on
+  scratch-001 itself; its silk outcome is the first real print data for the
+  whole system.
 - ~~**Font path portability.**~~ Done 2026-08-06 — `FONTS` now resolves through
   `find_font()` across per-platform roots with an `fc-match` fallback.
 - **Back-silk variant.** The mark mirrors safely, but this has not been
@@ -389,7 +465,12 @@ All under `lib/`.
 - `logos.py` — the generator (was `ticket_logos.py`).
 - `scratches.pretty/` — KiCad footprint library. Currently holds board 001 as
   the main mark at 24 mm and 12 mm, `scratchmark_mini_001_{pos,neg}` at
-  6 × 3 mm, and `stub_001_{pos,neg}` at 24 mm; both polarities throughout.
+  6 × 3 mm, `stub_001_{pos,neg}` at 24 mm, and the rev-A `stub_mini` cuts
+  `stub_mini_reva_001_{pos,neg}` and `stub_mini_reva_inv_001_{pos,neg}` at
+  6.4 × 3.25 mm (`_inv` is the cut on scratch-001); both polarities throughout.
+  The base `stub_mini` cut keeps no footprint on disk — it regenerates on any
+  full run, as do the abandoned 20 mm and `stub_dash` 12 mm intermediates
+  deleted 2026-08-18.
 - `out/` — SVG masters for all 42 variant/polarity pairs, plus `manifest.json`.
   **Gitignored as of 2026-08-06**: it is regenerable output, so the repo does not
   carry it. Re-run the generator to rebuild.

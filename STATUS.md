@@ -13,17 +13,17 @@ generated.
 
 <!-- BEGIN GENERATED: live-state -- tools/board_status.py, do not hand-edit -->
 
-<!-- board-sha: fbfa4367dee973c5 -->
+<!-- board-sha: d060a45dc5c3b3a9 -->
 
 | | |
 |---|---|
 | Outline | **65.00 x 64.50 mm** (X 120..185, Y 73.5..138) |
 | DRC | `0 error   0 warning   0 excluded   0 unconnected` |
 | Netclass patterns | patterns: all 29 match at least one net |
-| Track widths | widths: 0.9 mm of unjustified thin copper across 2 net(s); 14 net(s) thin only at pads. DRC reports these as track_width warnings only, and by count not length. |
-| BOM vs board | bom: 109 placed footprints all accounted for (4 excluded by attribute) |
+| Track widths | widths: 16 net(s) thin only where a pad forces it (neck budget 2.0 mm) |
+| BOM vs board | bom: 109 placed footprints all accounted for (5 excluded by attribute) |
 | Layout checks | 5 finding(s) across 4 rule(s) |
-| Courtyard padding | tracks closer than 0.1 mm to a foreign courtyard: 52 |
+| Courtyard padding | tracks closer than 0.1 mm to a foreign courtyard: 53 |
 | `HOST_HEADER.md` §2 | gen_j6_table: HOST_HEADER.md §2 matches the board. |
 
 Regenerate with `python3 tools/board_status.py --write`. Every figure above is the
@@ -80,9 +80,14 @@ goes stale within the hour.
       courtyard. Routing under a passive is normal practice, so treat those as "look at it",
       not "wrong".
 
-- [ ] **Remaining thin copper.** `python3 tools/board_query.py widths`. The two
-      `track width:` rules in `scratch-001.kicad_dru` are `severity warning` deliberately,
-      since the hook gates on errors — **escalate to error once the backlog clears**.
+- [x] ✅ **Thin-copper backlog cleared 2026-08-17** (`HISTORY.md`): user re-route took
+      `Net-(U1-VDDH_DIS)` to all-neck; the last `VNEG` run was a 0.45 mm stub carried at
+      0.2 mm into a 0.6 mm via, widened to 0.3. `board_query.py widths` reports zero run.
+
+- [ ] **Escalate the two `track width:` DRU rules to error** — they were `severity warning`
+      deliberately while the backlog stood, and the backlog is now clear. Check the rules
+      exempt the sanctioned 0.2 mm pad necks at `U1` before flipping, or the hook will
+      block every commit.
 
 - [x] ✅ **`check_layout.py` swept 2026-08-11** — the runts, off-45 segments and pad-entry
       offset are cleared. `python3 tools/check_layout.py scratch-001.kicad_pcb`.
@@ -105,6 +110,19 @@ goes stale within the hour.
       bank centre sits fractionally left of `U4`/`J2`. Moving them re-routes the `BUFF`
       drops, the taps and the EPD B.Cu runs into `J2`, so it goes in with other right-side
       work rather than alone.
+
+- [ ] **Scratchmark: single `stub_mini_reva_inv` (6.4 × 3.25 mm) + JLC slot on the right
+      edge** — the print-test set was cut back by hand to one mark, which then iterated
+      `stub_dash` 12 mm → `stub_mini` → rev-letter `stub_mini_reva` → the adopted
+      **inverted cut**: no tear line, the stub field solid with the `A` knocked out
+      (`SCRATCHMARK.md` §2). User-positioned above the `JLCJLCJLCJLC` text on the same
+      axis; the rev letter is now `logos.py --rev`.
+      ⚠ **This board no longer runs the `SCRATCHMARK.md` §6 print test as designed** — no
+      adopted-mark instance, no back-silk mirror check. What it does carry is the first
+      print data for the system, including the worst case checked at `888`/`D`: worst
+      feature 116 % of the silk floor (a gap), knockout voids ≥ 150 %. Silk bleed narrows
+      voids on an inverted mark, so this is the feature class the fab decides — record the
+      outcome in `SCRATCHMARK.md` §6.
 
 - [ ] **Regenerate `fab/`** once the above lands — `tools/make-fab.sh`.
 

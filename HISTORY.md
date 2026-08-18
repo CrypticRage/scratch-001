@@ -12,7 +12,7 @@ Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the
 
 <!-- BEGIN GENERATED: index -- tools/gen_history_index.py, do not hand-edit -->
 
-**95 entries.** Newest last — this log is append-only. Regenerate this index with `python3 tools/gen_history_index.py --write` after appending.
+**101 entries.** Newest last — this log is append-only. Regenerate this index with `python3 tools/gen_history_index.py --write` after appending.
 
 
 **2026-07-01**
@@ -153,6 +153,14 @@ Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the
 - [same-net pad-pair audit: one bridge added, J5 strap confirmed](#2026-08-17-cont-same-net-pad-pair-audit-one-bridge-added-j5-strap-confirmed) *(cont.)*
 - [C14/C15 verified against the TPS65185 datasheet; item closed](#2026-08-17-cont-c14c15-verified-against-the-tps65185-datasheet-item-closed) *(cont.)*
 - [silkscreen refdes restored selectively; jumper labels; ONE SHUNT ONLY declined](#2026-08-17-cont-silkscreen-refdes-restored-selectively-jumper-labels-one-shunt-only-declined) *(cont.)*
+- [thin-copper backlog cleared; scratchmark print-test set placed](#2026-08-17-cont-thin-copper-backlog-cleared-scratchmark-print-test-set-placed) *(cont.)*
+
+**2026-08-18**
+- [scratchmark set cut back to a single stub_dash by the JLC slot](#2026-08-18-scratchmark-set-cut-back-to-a-single-stubdash-by-the-jlc-slot)
+- [stub_mini: new generator template; replaces stub_dash on the board](#2026-08-18-cont-stubmini-new-generator-template-replaces-stubdash-on-the-board) *(cont.)*
+- [stub_mini_reva: revision letter replaces the punched hole; on board](#2026-08-18-cont-stubminireva-revision-letter-replaces-the-punched-hole-on-board) *(cont.)*
+- [stub_mini padding: body grows outward, glyphs untouched](#2026-08-18-cont-stubmini-padding-body-grows-outward-glyphs-untouched) *(cont.)*
+- [inverted rev cut adopted; --rev CLI; 888/D worst case checked](#2026-08-18-cont-inverted-rev-cut-adopted---rev-cli-888d-worst-case-checked) *(cont.)*
 
 <!-- END GENERATED: index -->
 
@@ -5475,3 +5483,170 @@ earn their place only where a person probes, straps or reworks:
 
 Verified after: DRC 0/0, `check_layout` no new findings vs baseline. No copper touched
 (text-only edits), so no zone refill was required.
+
+## 2026-08-17 (cont.) — thin-copper backlog cleared; scratchmark print-test set placed
+
+**Thin copper.** The user's GUI re-route cleared `Net-(U1-VDDH_DIS)` (0.47 mm run → all
+pad-forced neck). The remaining `VNEG` run was a 0.45 mm stub at 0.2 mm feeding the 0.6 mm
+via at (131.6, 107.2) — the neck carried past the junction for no reason, since the via
+takes full width. Widened that one segment to 0.3 mm by s-expr edit under the guard; zones
+refilled. `board_query.py widths` now reports **zero run board-wide** — the backlog that
+kept the two `track width:` DRU rules at `severity warning` is gone, and escalating them
+to error is now an open `STATUS.md` item (check they exempt the sanctioned `U1` necks first).
+
+**Scratchmark.** Placed the `SCRATCHMARK.md` §6 print-test set — this coupon is exactly the
+"real order" the spec wants before standardizing a size. All positive polarity, per user:
+
+- 12 mm main mark, F.SilkS bottom-left (128, 134)
+- 20 mm main mark (newly generated — the library had only 24/12), B.SilkS (150, 100),
+  which also exercises the §6 back-silk mirror-survival confirmation
+- 6×3 mm mini, F.SilkS right edge (180.5, 96)
+- `JLCJLCJLCJLC` order-number placeholder, B.SilkS (150, 134) mirrored — pins JLC's
+  order-number print to a chosen spot; **`ONE SHUNT ONLY` silk was declined earlier the
+  same day, this is unrelated text**
+
+Placement was scripted via `pcbnew` bindings under the guard (`FootprintLoad` + `Flip` for
+the back mark; the segfault-prone delete-and-recreate path from the pin-gate batch was not
+involved). The footprints saved with bare ids; re-prefixed to `scratches:` by s-expr edit so
+`Update Footprints from Library` stays linked. `scratches.pretty` registered in
+`fp-lib-table` (closes the registration item `SCRATCHMARK.md` §6 tracks here) — **KiCad
+picks that up on next project open**, not live. Marks carry
+`exclude_from_pos_files exclude_from_bom`, and the BOM gate confirms they stay out of
+assembly outputs. Positions are DRC-clean (no mask clipping) but chosen by script, not eye —
+nudging is an open `STATUS.md` item.
+
+Verified after: DRC 0/0 · `check_layout` no new findings · patterns 29/29 · BOM clean ·
+zones refilled at the copper save.
+
+## 2026-08-18 — scratchmark set cut back to a single stub_dash by the JLC slot
+
+The user pared the 2026-08-17 print-test set down by hand to just the mini beside the
+`JLCJLCJLCJLC` text, both rotated 90° on the right edge, then asked for "the latest stub
+version" in its place. Read as **`stub_dash`** — the dashed-rule cut added 2026-08-06,
+newest of the stub family; say so if the dot-rule `stub` was meant, it is a one-line swap.
+
+The stub family cannot exist at the mini's 6 mm — `stub_dash`'s scale floor is 11.4 mm
+(the 0.32-nominal dashes bind) — so the replacement is **12 mm**, generated fresh
+(`logos.py 001 12 -t stub_dash`, default 3270 face, no `--font` overwrite hazard).
+Placed via pcbnew at (181.5, 87.4) rot 90 F.SilkS: x re-centred from the mini's 182.4
+because a 12 mm stub at that x would cross the x=185 board edge, and the JLC text moved
+down (182.4, 93.95) → (182.4, 99.6) to keep the user's logo-above-serial order clear of
+`J6`'s through-hole field above. Footprint id re-prefixed `scratches:` after save, as
+before. DRC 0/0, `check_layout` clean.
+
+Two things this placement gives up, recorded in `STATUS.md`:
+
+- **The §6 print test is off this board** — no adopted-mark instance at any size, no
+  back-silk mirror confirmation (`stub` marks would not survive mirroring anyway).
+- **The dashes run at ~105 % of the 0.1524 mm silk floor** — the thinnest silk on the
+  board, exactly the feature class the print test exists to judge. The fab result decides
+  whether 12 mm `stub_dash` is usable; record it in `SCRATCHMARK.md` §6.
+
+Courtyard-padding count moved 52 → 53 during the user's GUI session (a `D6` proximity;
+the logo footprints carry no courtyard, so it is not from the swap). Standing backlog,
+not a gate.
+
+## 2026-08-18 (cont.) — stub_mini: new generator template; replaces stub_dash on the board
+
+The user asked for the edge mark at 2 mm tall. That is below the silk floor for every
+existing template — the marks scale strokes proportionally, and even the mini only reached
+3 mm by being redrawn, not scaled. On "try stub mini": authored a new **`stub_mini`**
+template in `logos.py` — the stub body given the mini's optical-sizing treatment, pinned
+6 × 3 mm in `KICAD_EXPORT`. Weights: dashes 0.32 → 0.85 nominal (~3 dashes), band 0.45 →
+0.85, chamfer legs kept 1.8, hole r 1.32, digits via the mini's recipe at cap 6.0.
+
+Verification (reassemble emitted `fp_poly`, binary-search erosion/dilation) caught two
+non-obvious pinches before anything touched the board, both fixed in the template and
+documented in `SCRATCHMARK.md` §2:
+
+- **Mitre-join spikes**: dilation with mitre_limit 3 can overshoot a glyph corner 3× the
+  buffer distance past the fitted ink; `001` fills its fit width, so the first `0` landed
+  0.02 mm off the band until the fit budgeted the mitre allowance.
+- **Chamfers bind diagonally**: enlarged legs (2.4) pinched the same `0`'s top-left corner
+  to 26 % of floor via the band's corner diagonal. Legs reverted to 1.8.
+
+Final measured: pos worst **0.188 mm = 123 % of floor** (stroke 139 %), neg 153 %; the mini
+control re-measures at 145 % island clearance by the same method. Print-untested, and
+tighter than the mini — recorded in `SCRATCHMARK.md` §6 as the system's first real print
+data when the coupon comes back.
+
+Board: `stub_dash_001_pos_12mm` removed, `scratches:stub_mini_001_pos` placed at
+(182.4, 90.0) rot 90 F.SilkS — same x as the `JLCJLCJLCJLC` text per the alignment request,
+logo above serial preserved. DRC 0/0, `check_layout` clean, zones untouched (silk only).
+
+## 2026-08-18 (cont.) — stub_mini_reva: revision letter replaces the punched hole; on board
+
+Follow-on request: the stub field should carry a revision letter `A` instead of the punched
+hole. Implemented as a `rev=` parameter on `stub_mini` (plus `rev_embolden`, `rev_cap`,
+`rev_shift`), registered and exported as **`stub_mini_reva`**, pinned 6 × 3 mm.
+
+Getting the `A` legal took three measured iterations, each catching a different pinch —
+none visible by eye, all now parameter defaults documented in `SCRATCHMARK.md` §2:
+
+1. Digits' dilation weight (0.18) closed the `A`'s enclosed counter to **98 %** of floor —
+   the counter loses what the stroke gains, so the letter gets its own 0.10.
+2. Width-fitted, the letter grew until its top-right corner hit the band's **chamfer
+   diagonal at 21 %** — the same diagonal-binding failure the base template hit, now on
+   the letter. `rev_cap` 5.0 sizes it explicitly.
+3. Still 77 %: the corner beats the side wall to the band, so the letter shifts 0.45
+   nominal left of its field centre (computed from the diagonal's inner edge, then
+   confirmed by measurement).
+
+Final: **pos worst 0.188 mm = 123 % of floor** (stroke 139 %) — identical envelope to the
+base `stub_mini`; neg 116 %, legal and the family's thinnest, same class as the mini's
+four-digit case. `perf_x` 17.6 → 16.3 pays for the letter field; the digits shrink ~10 %.
+
+Board: `stub_mini_001_pos` → `scratches:stub_mini_reva_001_pos` at the same (182.4, 90.0)
+rot 90 F.SilkS, still on the serial's axis. DRC 0/0, `check_layout` clean, silk-only edit.
+
+## 2026-08-18 (cont.) — stub_mini padding: body grows outward, glyphs untouched
+
+"Give the letters and numbers more padding": done by growing the **body** outward around
+unchanged content (`pad_x`/`pad_y` on `stub_mini`), not by shrinking content inside a fixed
+body — the glyphs were already sized against the silk floor, and padding bought by shrinking
+them would have spent margin that took three iterations to win. The border moves away from
+the glyphs; every internal floor margin is preserved bit-identically; the mark prints
+proportionally larger because the export scale is `pinned/24` regardless of body size.
+
+One self-caught bug: the first cut of the edit also widened the digit/letter *fit fields*
+into the new padding, which would have grown the glyphs and kept the gaps — the opposite of
+the request. Field walls reverted before anything was measured off it.
+
+`stub_mini_reva` now ships `pad_x` 0.8 / `pad_y` 0.5 → **6.40 × 3.25 mm** printed.
+Content-to-band clearances roughly doubled (first digit 0.29 → 0.49 mm, the `A`'s chamfer
+diagonal 0.19 → 0.43 mm); worst-case floors unchanged at 139 % stroke / 123 % gap pos.
+The perf rule stretches with the taller body at its own 123 % inset.
+
+Board: embedded footprint reloaded at the same (182.4, 90.0) rot 90 — new extents
+y 86.8–93.2 (0.7 mm to the JLC text), x 180.8–184.0 (1.0 mm to the board edge). DRC 0/0,
+`check_layout` clean, silk-only.
+
+## 2026-08-18 (cont.) — inverted rev cut adopted; --rev CLI; 888/D worst case checked
+
+The inverted render won: **`stub_mini_reva_inv`** — no tear line, the stub field filled
+solid from where the rule sat (merging into the band), the `A` knocked out of the fill, and
+`mid_pad` 1.4 giving number and letter ~0.75 mm of separation across the tone boundary.
+Knockout also turns out to be the robust direction for the letter: its strokes measure
+~150 % of floor as voids against 139 % drawn as ink. The `neg` polarity computes as the
+true geometric inverse. The revision letter left the source and became `logos.py --rev`
+(default `A`), with template and footprint names following it — next spin is `--rev B`.
+
+"Will it print well" was answered with the worst case, not the pretty case: `888`/`D`
+(widest monospace number; letter with an enclosed counter) measures stroke 150 %, knockout
+voids 154 %, worst gap 117 % — the auto-shrink absorbs the wide digits, and the `D`'s
+counter island survives. The honest caveat stands in `SCRATCHMARK.md` §2: silk bleed grows
+ink and therefore narrows voids on an inverted mark, and nothing from this generator has
+been printed. This coupon is the print test. The 888 test footprints were measured and
+deleted; the library carries only the 001 cuts.
+
+Board: swapped to `scratches:stub_mini_reva_inv_001_pos` — at **(182.3, 84.8) rot 90**, the
+user's hand position from their pcbnew session (they had nudged mark and JLC text; the swap
+preserved it; the first attempt was correctly BLOCKED by the guard while pcbnew held the
+board, and went through after they closed it). JLC text now at (182.35, 94.4), same axis.
+DRC 0/0, `check_layout` clean, silk-only.
+
+**Final tweaks before the landing commit** (user, in pcbnew): mark and JLC text aligned on
+x 181.5 at (181.5, 84.05)/(181.5, 93.65); a B.Cu `GND` dogleg near (173, 118) redrawn at
+0.3 mm. Zones refilled after the copper edit — the fill came back byte-identical, so the
+tidy did not disturb the pour. DRC 0/0, `check_layout` clean, `U1` EPAD re-confirmed
+`/PMIC/VN` on all thermal vias.
