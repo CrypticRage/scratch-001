@@ -13904,6 +13904,17 @@
 				)
 			)
 		)
+		(property "MPN" "TSM-116-01-L-DV-A"
+			(at 226.06 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "10"
 			(uuid "46c238f1-3e60-4a82-9549-4dfbf122540b")
 		)

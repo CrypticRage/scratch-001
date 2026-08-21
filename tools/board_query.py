@@ -21,7 +21,8 @@ board that is stale relative to what is on screen, so an `_autosave-` file is re
 
 REQUIRES the distro pcbnew bindings (`/usr/lib/python3/dist-packages/pcbnew.py`, shipped by
 the `kicad` package, version-matched to `kicad-cli`). They are PCB-only: there is no
-schematic API, so nothing here can see `.kicad_sch`.
+schematic API, so nothing here can see `.kicad_sch`. Imported via `pcbnew_compat.py`, which
+appends the distro path when a venv without --system-site-packages hides it.
 
 `patterns` is the reason this exists. A netclass pattern matching nothing is NOT an error in
 KiCad -- it is silent. That is how `/PMIC/VN` at -16 V ran at Default 0.2 mm clearance for
@@ -35,18 +36,9 @@ import os
 import re
 import sys
 
-# The C++ side prints an assert about PROPERTY_ENUM choices to fd 2 on import. It is
-# harmless and unfixable from here, but it lands in every caller's stderr, so swallow it
-# at the file-descriptor level -- Python-level redirection cannot see a C++ write.
-_devnull = os.open(os.devnull, os.O_WRONLY)
-_saved = os.dup(2)
-os.dup2(_devnull, 2)
-try:
-    import pcbnew
-finally:
-    os.dup2(_saved, 2)
-    os.close(_saved)
-    os.close(_devnull)
+from pcbnew_compat import import_pcbnew
+
+pcbnew = import_pcbnew()
 
 DEFAULT_BOARD = 'scratch-001.kicad_pcb'
 

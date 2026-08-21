@@ -12,7 +12,7 @@ Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the
 
 <!-- BEGIN GENERATED: index -- tools/gen_history_index.py, do not hand-edit -->
 
-**101 entries.** Newest last — this log is append-only. Regenerate this index with `python3 tools/gen_history_index.py --write` after appending.
+**107 entries.** Newest last — this log is append-only. Regenerate this index with `python3 tools/gen_history_index.py --write` after appending.
 
 
 **2026-07-01**
@@ -161,6 +161,16 @@ Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the
 - [stub_mini_reva: revision letter replaces the punched hole; on board](#2026-08-18-cont-stubminireva-revision-letter-replaces-the-punched-hole-on-board) *(cont.)*
 - [stub_mini padding: body grows outward, glyphs untouched](#2026-08-18-cont-stubmini-padding-body-grows-outward-glyphs-untouched) *(cont.)*
 - [inverted rev cut adopted; --rev CLI; 888/D worst case checked](#2026-08-18-cont-inverted-rev-cut-adopted---rev-cli-888d-worst-case-checked) *(cont.)*
+- [MPN/sourcing close-out: shunts carried outside the BOM, J6 goes distributor](#2026-08-18-cont-mpnsourcing-close-out-shunts-carried-outside-the-bom-j6-goes-distributor) *(cont.)*
+
+**2026-08-19**
+- [approved substitutes get BOM columns; U5 stays LP5912 with the TPS7A2618 as alt](#2026-08-19-approved-substitutes-get-bom-columns-u5-stays-lp5912-with-the-tps7a2618-as-alt)
+- [pcbnew import made venv-proof (`tools/pcbnew_compat.py`)](#2026-08-19-cont-pcbnew-import-made-venv-proof-toolspcbnewcompatpy) *(cont.)*
+- [first JLC order goes top-side-only; J2 moves to the hand-solder list](#2026-08-19-cont-first-jlc-order-goes-top-side-only-j2-moves-to-the-hand-solder-list) *(cont.)*
+
+**2026-08-20**
+- [JLC silk marking: order-number text retired for a 2×10 mm serial square](#2026-08-20-jlc-silk-marking-order-number-text-retired-for-a-210-mm-serial-square)
+- [First JLC order placed; CPL rotations are NOT generator-encodable (supersedes 2026-08-04 §Open)](#2026-08-20-first-jlc-order-placed-cpl-rotations-are-not-generator-encodable-supersedes-2026-08-04-open)
 
 <!-- END GENERATED: index -->
 
@@ -5650,3 +5660,168 @@ x 181.5 at (181.5, 84.05)/(181.5, 93.65); a B.Cu `GND` dogleg near (173, 118) re
 0.3 mm. Zones refilled after the copper edit — the fill came back byte-identical, so the
 tidy did not disturb the pour. DRC 0/0, `check_layout` clean, `U1` EPAD re-confirmed
 `/PMIC/VN` on all thermal vias.
+
+## 2026-08-18 (cont.) — MPN/sourcing close-out: shunts carried outside the BOM, J6 goes distributor
+
+The last two Housekeeping sourcing items closed. Decisions, and the drift they flushed out:
+
+**Shunts for `J4`/`J7`/`J8` are deliberately in no BOM** (BOOMELE 2.54 mm open-top,
+LCSC `C5305`, one per header — recorded in `REFERENCE.md`). A designator-less BOM row was
+considered and rejected: `make_fab_bom.py`'s `placed()` passes any non-DNP row whose refs
+don't intersect `HAND_SOLDER`, and an empty ref set never intersects — the row would leak
+into the JLC assembly BOM. The headers themselves stay the BOM's existing `C49257` generic;
+"not yet chosen" in STATUS was stale — the BOM and `check_bom.py`'s ALLOW pair already
+carried the choice.
+
+**`J6`'s `PPPC202LFBN-RC` stays, sourced from a distributor.** Dry at both JLC assembly and
+LCSC retail on today's check, but active at DigiKey (~32k). It is hand-soldered, so LCSC
+stock is not a constraint worth a part change.
+
+**Why:** both decisions follow the existing hand-solder split — parts JLC never places
+don't need to exist in JLC's pools, and forcing them into the BOM machinery creates leaks
+(the shunt row) or false alarms (`check_bom`'s zero-stock line on `J6`, which stays as a
+non-gating reminder).
+
+**Drift flushed out by the same pass:** `R44`/`R46` still carried their pre-re-pinout MPN
+fields (100K/10K) against BOM 0R0 — `sync_mpn.py --apply` fixed both, Value-gated. `J5`'s
+BOM row listed the stock pin-header footprint instead of the board's
+`Inkwell:TSM-116-01-L-DV-A` and had no MPN; both corrected (still DNP, still legitimately
+without an LCSC code). `J4`/`J7`/`J8`/`J5` got schematic `MPN` fields so `sync_mpn.py`
+finally runs 0/0/0. Live stock snapshot (LCSC retail): `L2` ~2.1k (order-early stands),
+`TH1` D-grade ~1.1k with the F-grade fallback healthy, precision `R3`/`R4`/`R6`
+low-thousands — snapshot in `STATUS.md`, re-check at order time.
+
+## 2026-08-19 — approved substitutes get BOM columns; U5 stays LP5912 with the TPS7A2618 as alt
+
+Alternates were scattered as prose (`TH1`'s F-grade fallback in STATUS, the `J6` CONNFLY
+option in a session log, the retired-part history in REFERENCE). They are now data:
+**`Alt MPN` / `Alt LCSC#` columns in `scratch-001-BOM.csv`**, validated by `check_bom.py`
+against the catalogue exactly like the primary codes, zero-stock warnings included. An alt
+is a verified drop-in ordered only when the primary is unavailable; the schematic keeps
+showing the fitted part. KiCad 10's design variants were considered and passed over — the
+fab pipeline reads the CSV, not `kicad-cli sch export bom`, and these are order fallbacks,
+not an alternative assembly.
+
+**Why the columns and not schematic fields:** the BOM CSV is the declared single source of
+truth, and instance fields on stock symbols are exactly what the `Update Symbols from
+Library` trap deletes (2026-07-31, ~200 fields).
+
+**U5 direction settled:** the user floated refitting the original `TPS7A2618DRVR` and
+demoting the LP5912 to alt. Kept as-is — LP5912 fitted, TPS7A2618 (`C2866169`) as alt —
+because the 2026-08-05 swap was *for* this rail: `+1V8_EPD` feeds panel `VDD` and the
+40 MHz buffer's `VCC`, and the LP5912's 12 µVrms against the TPS7A26 family's 300 µVrms is
+the operative spec. The alt exists because the pinout is verified interchangeable on
+`DRV0006A` (REFERENCE §Library structure), so a sourcing pinch cannot brick the build.
+
+Seeded alts: `TH1` → `NCP18XH103F03RB` (C13564), `J6` → CONNFLY `DS1023-2*20SF11`
+(C132132), `U5` → `TPS7A2618DRVR` (C2866169), and — added on review — `U2` →
+`TPS7A2633DRVR` (C2876256), the pre-swap fitted part. `U2` had no prose fallback because
+its swap traded nothing (same family, 500 mA → 300 mA with 10× margin) and the original
+remains at zero JLC stock; it is recorded anyway because its drop-in status is proven by
+this board's own history, and the alt columns record verified identity, not stock.
+
+## 2026-08-19 (cont.) — pcbnew import made venv-proof (`tools/pcbnew_compat.py`)
+
+`./tools/make-fab.sh` failed its designator gate inside an activated venv:
+`ModuleNotFoundError: No module named 'pcbnew'`, while `kicad-cli` kept working — shell
+PATH is not `sys.path`, and a venv created without `--system-site-packages` hides
+`/usr/lib/python3/dist-packages`, where the distro SWIG bindings live. The three importers
+(`board_query.py`, `crtyd_pad.py`, `gen_j6_table.py`) now share `pcbnew_compat.py`: retry
+with the distro path appended; if the compiled `_pcbnew.so` still cannot load (venv built
+on a non-system interpreter, an ABI mismatch the path cannot fix), exit with a message
+naming the interpreter and the fix instead of a bare traceback. The shim also centralises
+the fd-level stderr swallow of the C++ import assert, which `crtyd_pad.py` and
+`gen_j6_table.py` previously did not have. Verified by running all three tools plus the
+full `make-fab.sh` under a fresh no-site-packages venv: the bare interpreter reproduces
+the failure, the shim passes everything.
+
+## 2026-08-19 (cont.) — first JLC order goes top-side-only; J2 moves to the hand-solder list
+
+JLC declined a two-sided (Standard) PCBA quote on a board-size grounds, so the order is
+placed as PCB + **top-side-only** assembly. `J2` — the FH34SRJ-34S-0.5SH panel FPC
+connector, and the **only** bottom-side placement on the board — therefore moves into
+`make-fab.sh`'s `HAND_SOLDER` list (`J1,J2,J4,J6,J7,J8`) and is fitted by hand. With it
+excluded the CPL is 102 placements, all `Top`; the JLC BOM drops to 33 rows.
+
+**Why:** `J2` is the sole reason the assembly is two-sided at all. Excluding it converts
+the job to a single-sided one without touching a single placement, so the top side is
+still fully machine-placed — nothing else was given up to get the quote. The exclusion is
+encoded in `make-fab.sh` rather than by editing `fab/*.csv`, per the 2026-08-06 incident
+where a hand-applied exclusion was silently erased by the next run of the script.
+
+⚠ `J2`'s reason for being on the list is **not** the reason the other five are there: the
+rest are through-hole parts the SMT line cannot place at all, while `J2` is a perfectly
+placeable SMT part being excluded for which side it sits on. Put it back and the order
+becomes two-sided again. The comment block above `HAND_SOLDER` now says so.
+
+The gerber package was **not** regenerated for this — a fresh export was diffed against
+the already-uploaded `fab/gerber/` set and is identical on all 13 shipped files (only
+`.gbrjob`, which is not in the zip, differs). The PCB half of the order stands as sent.
+
+## 2026-08-20 — JLC silk marking: order-number text retired for a 2×10 mm serial square
+
+The `JLCJLCJLCJLC` text at (181.5, 93.65) `F.SilkS` is **deleted**, replaced by a solid
+filled 2.000 × 10.000 mm rectangle at x 180.5–182.5, y 88.5–98.5 (centre 181.5, 93.5).
+
+**Why:** the text-placeholder convention is retired. The current quote form offers only
+`Remove Mark` and `2D barcode (Serial Number)` — nothing consumes the string, so it would
+have printed literally on all five boards. JLC now specifies position by **reserving space
+with a solid square matching the mark's size** (2 × 10 mm for Number-only). The square sits
+in the slot the text vacated, preserving the logo-above-serial order set on 2026-08-18.
+
+Verified against the board: nearest other silk is the logo at **1.250 mm**; 2.50 mm to the
+board edge at x=185; zero `F.Cu`/`B.Cu` track segments within 0.5 mm; zero drilled holes
+anywhere at x ≥ 176. The board carries **no outer-layer copper pours** (both pours are
+`In1`/`In2`), so the square sits over bare substrate under soldermask — one of the two
+backgrounds JLC names as preferred. DRC 0/0 with `silk_overlap` enabled.
+
+⚠ **A size mismatch fails silently.** JLC's spec: if Specify Position is selected but no
+square of a matching size is found, the mark is simply not printed, and they explicitly
+decline complaints. The 2 × 10 mm figure is for **Number-only** — the 2D-barcode variant
+needs the barcode's own dimension. If the marking option changes, re-check the square.
+
+## 2026-08-20 — First JLC order placed; CPL rotations are NOT generator-encodable (supersedes 2026-08-04 §Open)
+
+The first order is placed: PCB + **top-side-only Economic PCBA**, `J2` hand-fitted.
+`Both Sides` is greyed out under Economic entirely — that, not board area, is what blocked
+two-sided assembly; the Standard line unlocks it but carries a size minimum this board
+misses. Excluding `J2` (the only bottom-side placement) converts the job to single-sided
+without giving up a single machine placement.
+
+**The 2026-08-04 open item "CPL rotation unverified for the five custom footprints" is
+closed, and it was wrong in scope on three counts:**
+
+- `U4` needed correcting and is **stock KiCad** (`Package_SO:TSSOP-48_6.1x12.5mm_P0.5mm`),
+  not one of the five custom footprints.
+- The coils it named are two-terminal and symmetric — rotation cannot affect them.
+- Of 102 placements only **12 are rotation-critical, in 7 package families**. The other 90
+  are resistors, capacitors, coils, `F1` and `TH1`, all rotation-proof.
+
+Measured in JLC's placement preview, corrections applied **in JLC's editor** (they do not
+touch any file here):
+
+| Footprint | Correction | Cross-check |
+|---|---|---|
+| `D_SOD-123F` | **+180** | `D3`, `D6` — both |
+| `SOT-23` | **+180** | `Q5` — single |
+| `TSSOP-48_6.1x12.5mm_P0.5mm` | **+90 CCW** | `U4` — single |
+| `D_SOD-323F` | 0 | `D1`,`D4`,`D7`,`D9` — 4-way |
+| `DRV0006A` | 0 | `U2`, `U5` |
+| `RSL0048G` · `LED_0603_1608Metric` | 0 | `U1` · `D2` — single |
+
+**Why the multi-member families matter:** `D6` was corrected first and `D3` was read as
+already-correct. Same footprint, same LCSC part (`C193342`) — and our footprint places the
+cathode at `rotation + 180°` for *any* rotation, so a constant offset makes both right or
+both wrong. There is no offset producing "one flipped, one not." The contradiction was the
+signal; `D3` was re-checked and did need the flip. **A family with two or more members
+audits itself — a single-member family rests on one reading and nothing else.**
+
+⚠ **The JLC placement preview is a mandatory per-spin gate.** This is the *inverse* of the
+2026-08-06 `HAND_SOLDER` lesson: that correction could be encoded in the generator, so it
+had to be. These cannot be trusted to a table — four of the seven families rest on a single
+observation, and a wrong table entry mis-rotates silently, which is strictly worse than the
+preview catching it. Verify the 7 families above on every spin; the 90 symmetric placements
+need no check at all.
+
+⚠ `SOD-123F` flips and `SOD-323F` does not. Two similar two-pin diode packages, opposite
+conventions — do not generalise from one diode package to another.

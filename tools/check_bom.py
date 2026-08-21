@@ -51,24 +51,29 @@ def main():
 
     bad = unknown = checked = 0
     for r in rows:
-        lcsc = (r.get('LCSC Part#') or '').strip()
-        mpn = (r.get('MPN') or '').strip()
         ref = (r.get('Designator') or '').strip()
-        if not lcsc or lcsc.upper() == 'TBD':
-            continue
-        row = con.execute(
-            'select c3, c11 from parts_content where c0=?', (lcsc,)).fetchone()
-        if row is None:
-            print(f'    ✗ {ref:<12} {lcsc:<11} NOT IN CATALOGUE (delisted?)  bom says {mpn}')
-            unknown += 1
-            continue
-        checked += 1
-        cat, stock = row[0], row[1]
-        if norm(cat) != norm(mpn) and (mpn, cat) not in ALLOW:
-            print(f'    ✗ {ref:<12} {lcsc:<11} catalogue={cat}  but BOM MPN={mpn}')
-            bad += 1
-        elif str(stock).isdigit() and int(stock) == 0:
-            print(f'    ! {ref:<12} {lcsc:<11} {cat} - ZERO STOCK (not a gate failure)')
+        # An 'Alt MPN'/'Alt LCSC#' pair is an approved drop-in substitute (see
+        # REFERENCE.md); it must name a real catalogue part just like the primary.
+        for mpn_col, lcsc_col, tag in (('MPN', 'LCSC Part#', ''),
+                                       ('Alt MPN', 'Alt LCSC#', ' alt')):
+            lcsc = (r.get(lcsc_col) or '').strip()
+            mpn = (r.get(mpn_col) or '').strip()
+            if not lcsc or lcsc.upper() == 'TBD':
+                continue
+            rtag = ref + tag
+            row = con.execute(
+                'select c3, c11 from parts_content where c0=?', (lcsc,)).fetchone()
+            if row is None:
+                print(f'    ✗ {rtag:<12} {lcsc:<11} NOT IN CATALOGUE (delisted?)  bom says {mpn}')
+                unknown += 1
+                continue
+            checked += 1
+            cat, stock = row[0], row[1]
+            if norm(cat) != norm(mpn) and (mpn, cat) not in ALLOW:
+                print(f'    ✗ {rtag:<12} {lcsc:<11} catalogue={cat}  but BOM MPN={mpn}')
+                bad += 1
+            elif str(stock).isdigit() and int(stock) == 0:
+                print(f'    ! {rtag:<12} {lcsc:<11} {cat} - ZERO STOCK (not a gate failure)')
 
     if bad or unknown:
         print(f'    bom check: {bad} mismatched, {unknown} unknown across {checked} checked')

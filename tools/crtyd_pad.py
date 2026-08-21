@@ -32,8 +32,8 @@ Usage:  python3 tools/crtyd_pad.py [board.kicad_pcb] [PAD] [--pad=MM] [--worklis
 """
 import sys, os, math, json
 from collections import defaultdict
-sys.path.insert(0, '/usr/lib/python3/dist-packages')
-import pcbnew
+from pcbnew_compat import import_pcbnew
+pcbnew = import_pcbnew()
 
 
 def seg_rect(x1, y1, x2, y2, L, R, T, B):

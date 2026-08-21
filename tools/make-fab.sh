@@ -6,16 +6,21 @@ PCB="${1:-scratch-001.kicad_pcb}"
 BASE="$(basename "$PCB" .kicad_pcb)"
 OUT="fab"; ZIP="$BASE-gerbers.zip"
 
-# Fitted, but NOT by JLC: through-hole parts their SMT line cannot place. Excluded from
-# both the BOM and the CPL so JLC neither quotes them nor tries to place them; they are
-# bought separately and hand-soldered. This is distinct from DNP (J5), which is filtered
-# below on the BOM's own DNP column.
+# Fitted, but NOT by JLC. Excluded from both the BOM and the CPL so JLC neither quotes
+# them nor tries to place them; they are bought separately and hand-soldered. This is
+# distinct from DNP (J5), which is filtered below on the BOM's own DNP column.
+#
+# Two different reasons land parts here:
+#   * through-hole (J1, J4, J6, J7, J8) -- their SMT line cannot place these.
+#   * J2, the only BOTTOM-side placement on the board. Keeping it out makes the CPL
+#     single-sided, which is what a top-side-only assembly order needs; put it back and
+#     the order becomes a two-sided one again. See HISTORY.md 2026-08-19.
 #
 # ⚠ Encode it HERE, not by editing fab/*.csv. Those files are generated -- hand-applied
 # exclusions were silently erased by the next run of this script on 2026-08-06, which put
 # a zero-stock J6 into a live JLC parts cart. See HISTORY.md 2026-08-05 / 2026-08-06.
 # To have JLC hand-solder them instead (their PTH service, quoted separately), empty this.
-HAND_SOLDER="J1,J4,J6,J7,J8"
+HAND_SOLDER="J1,J2,J4,J6,J7,J8"
 rm -rf "$OUT/gerber"; mkdir -p "$OUT/gerber"
 
 echo "==> DRC gate"

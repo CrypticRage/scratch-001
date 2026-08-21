@@ -221,6 +221,20 @@ The per-part numbers live in `scratch-001-BOM.csv` — every row carries `MPN`, 
 **standing rules** that decided them, kept because they govern any future substitution.
 Per-revision reasoning is `HISTORY.md` 2026-08-05 (grade upgrade), 08-06, 08-09.
 
+**Approved substitutes live in the BOM's `Alt MPN` / `Alt LCSC#` columns** (added 2026-08-19),
+not in prose. An alt is a **verified drop-in** — same land, same pinout, worse or equal on some
+axis the row's notes or `HISTORY.md` records — to be ordered only when the primary is
+unavailable. `check_bom.py` validates alt code↔MPN pairs against the catalogue exactly like
+primaries. The schematic never shows the alt; the fitted part stays the `MPN` column.
+Current alts and what they trade: **`TH1`** F-grade ±1 % (vs ±0.5 % — `TS` accuracy margin);
+**`J6`** CONNFLY `DS1023-2*20SF11` (clone-tier brand, same 8.5 mm gold 2×20);
+**`U5`** `TPS7A2618DRVR` — ⚠ **gives up the 12 µVrms noise spec (300 µVrms)** on the rail
+feeding panel `VDD` and the 40 MHz buffer, which was the reason LP5912 was fitted
+(`HISTORY.md` 2026-08-05). Order-fallback only; pinout-verified on `DRV0006A` above.
+**`U2`** `TPS7A2633DRVR` — the pre-2026-08-05 fitted part, same family, 500 mA vs 300 mA;
+trades nothing but availability (it was dropped *for* zero JLC stock, and its stock history
+is poor — expect the alt itself to need a stock check before use).
+
 - ⚠ **Every 0603 100 nF on this board is specified at ≥50 V, and that is not over-caution.**
   `C2` (10n, `VDDH_DRV`) and `C5` (100n, `VDDH_D`) sit at **+25 V**; `C9` and `C10` at
   **−20 V**. The BOM groups them with ordinary decoupling, so ordered as generic 16 V parts
@@ -279,6 +293,14 @@ Per-revision reasoning is `HISTORY.md` 2026-08-05 (grade upgrade), 08-06, 08-09.
 omits `J1` (through-hole USB-C, hand-soldered), `J4`/`J6`/`J7`/`J8` (through-hole 0.1"
 headers) and `J5` (DNP). Driven by `HAND_SOLDER` in `tools/make-fab.sh`; they are **not**
 missing. See `HISTORY.md` 2026-08-06.
+
+**The three jumper shunts (one each for `J4`/`J7`/`J8`) are in no BOM at all, deliberately.**
+They are loose hardware with no board footprint, and a designator-less BOM row is not the way
+to carry them — `make_fab_bom.py`'s `placed()` would pass it straight into the JLC assembly
+BOM. Chosen part: BOOMELE 2.54 mm open-top shunt, LCSC `C5305`; order alongside the headers.
+⚠ One shunt per header only — see the rail-bridge hazard above.
+`J6`'s `PPPC202LFBN-RC` socket is hand-soldered, so source it from a distributor
+(DigiKey/Mouser); its LCSC listing is habitually dry and that is not a problem.
 
 ## Symbol library status
 

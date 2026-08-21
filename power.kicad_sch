@@ -11358,6 +11358,17 @@
 				)
 			)
 		)
+		(property "MPN" "2.54-1*3PPin"
+			(at 234.95 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "d20d0e85-bab2-43c6-9099-e09f09ff4129")
 		)
@@ -12952,6 +12963,17 @@
 				)
 			)
 		)
+		(property "MPN" "2.54-1*3PPin"
+			(at 234.95 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "2c2ba4c0-ac31-467a-9f60-5451e52ee366")
 		)
@@ -14212,6 +14234,17 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated"
+			(at 107.95 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "2.54-1*3PPin"
 			(at 107.95 80.01 0)
 			(hide yes)
 			(show_name no)

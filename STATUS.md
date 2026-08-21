@@ -13,7 +13,7 @@ generated.
 
 <!-- BEGIN GENERATED: live-state -- tools/board_status.py, do not hand-edit -->
 
-<!-- board-sha: d060a45dc5c3b3a9 -->
+<!-- board-sha: e18e77b7374a2fe4 -->
 
 | | |
 |---|---|
@@ -156,16 +156,25 @@ goes stale within the hour.
       to `/PMIC/VB` and `/PMIC/VN`, which is what the `HV` netclass patterns match — cosmetic
       today, but a sheet rename would silently break the patterns again.
 
-- [ ] **`J4` / `J7` / `J8` MPNs** — 1×3 0.1" headers plus shunts, not yet chosen. The only
-      MPN-less parts left.
+- [x] ✅ **`J4`/`J7`/`J8` MPNs settled 2026-08-18.** Headers stay the BOM's `C49257` 0.1"
+      generic (huge stock, hand-soldered anyway); shunts are BOOMELE `C5305`, one per
+      header, recorded in `REFERENCE.md` — deliberately in **no** BOM, since a
+      designator-less row would leak into the JLC assembly BOM through `make_fab_bom.py`.
+      In the same pass: schematic `MPN` fields added to `J4`/`J7`/`J8`/`J5` (none had one),
+      `J5`'s BOM row got its Samtec MPN and the real `Inkwell` footprint (it listed the
+      stock pin-header footprint), and `sync_mpn.py --apply` cleared the stale `R44`/`R46`
+      MPNs left over from their 100K/10K→0R0 re-pinout identity change. `sync_mpn.py`,
+      `check_bom.py` and `board_query.py bom` all run clean.
 
-- [ ] **`scratch-001-BOM.csv` sourcing re-check before ordering.** Only `J5` (DNP) lacks an
-      `LCSC Part#`, so what is left is verification, not completion: **`L2`**
-      `LQH44PN4R7MPRL` is stock-limited and is the best DCR at that value — order early;
-      **`TH1`** ±0.5 % is thin, with the ±1 % `NCP18XH103F03RB` (C13564) as fallback;
-      **`R2`/`R5`** 1M0 ±0.1 % is near the top of the 0603 thin-film range — ⚠ if
-      unavailable, do **not** silently drop to ±1 %.
-      ⚠ Catalogue stock is JLC *assembly* stock, a different pool from LCSC retail.
+- [x] ✅ **Sourcing re-checked live against LCSC retail 2026-08-18** (catalogue pass via
+      `check_bom.py` plus product pages — re-run both at order time; this is a snapshot).
+      Standing conclusions held: **`L2`** ~2.1k ships-now, order early stands; **`TH1`**
+      ±0.5 % ~1.1k and falling, fallback `NCP18XH103F03RB` (C13564) healthy; precision
+      **`R3`/`R4`/`R6`** low-thousands each, `R2`/`R5` comfortable — the
+      no-silent-drop-to-±1 % rule stands. **`J6`'s `PPPC202LFBN-RC` is dry at both JLC and
+      LCSC retail but active at DigiKey (~32k, ~$2.2)** — hand-soldered, so distributor
+      sourcing is the answer, not a part change; noted in `REFERENCE.md`. `J5` (DNP,
+      Samtec) remains the only row without an `LCSC Part#`, correctly.
 
 - [x] ✅ **`C14`/`C15` verified against the PMIC datasheet 2026-08-17** (`HISTORY.md`).
       Both pins require 4.7 µF ±10 %, X5R or better; fitted 4u7 50 V X7R ±10 % meets all

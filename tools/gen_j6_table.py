@@ -85,7 +85,8 @@ def pi_to_p6(n):
 
 
 def read_j6(board_path):
-    import pcbnew
+    from pcbnew_compat import import_pcbnew
+    pcbnew = import_pcbnew()
     board = pcbnew.LoadBoard(board_path)
     for fp in board.GetFootprints():
         if fp.GetReference() == "J6":

@@ -7536,7 +7536,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -8520,7 +8520,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
