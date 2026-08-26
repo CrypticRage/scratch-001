@@ -191,7 +191,7 @@ silkscreen or firmware generated from it can be recognised as wrong.
 
 The header also changed part twice in between: generic 2×16 vertical → Samtec
 `TSM-110-01-L-DH(-A)` 2×10 horizontal (`HISTORY.md` 2026-08-09/08-10) → and back to a
-**2×16 vertical, `TSM-116-01-L-DV-A`**, which is what is fitted. The 2×10 step retired the
+**2×16 vertical, `TSM-116-01-T-DV`**, which is what is fitted. The 2×10 step retired the
 ground-per-signal row; the revert restored it.
 
 
@@ -297,8 +297,11 @@ low. (Decoupling: `C26`/`C27` + `C29` on the A rail, `C23`/`C25` + `C36` on the 
 
 ## 2. Probe header `J5` — as-built pin map
 
-**Samtec `TSM-116-01-L-DV-A`**, 2×16, 2.54 mm, vertical SMD with two Ø1.73 mm alignment
-posts. **DNP.** Footprint `Inkwell:TSM-116-01-L-DV-A_2x16_P2.54mm_Vertical_SMD`.
+**Samtec `TSM-116-01-T-DV`**, 2×16, 2.54 mm, vertical SMD, matte tin. **DNP** — hand-fitted
+at bring-up. Footprint `Inkwell:TSM-116-01-L-DV-A_2x16_P2.54mm_Vertical_SMD`: the land pattern
+is the `-A` one and keeps its two Ø1.73 mm alignment-post holes, which the plain part simply
+leaves empty. `TSM-116-01-L-DV-A` (gold) and `TSM-116-01-T-DV-A` (tin, alignment posts) are
+therefore drop-in alternates in the same footprint.
 
 Signals on the **odd** row, **all sixteen even pads `GND`** — one return per signal:
 

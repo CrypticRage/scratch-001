@@ -13,7 +13,7 @@ generated.
 
 <!-- BEGIN GENERATED: live-state -- tools/board_status.py, do not hand-edit -->
 
-<!-- board-sha: e18e77b7374a2fe4 -->
+<!-- board-sha: 705e7fc730bb9d42 -->
 
 | | |
 |---|---|

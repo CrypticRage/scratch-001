@@ -26020,6 +26020,7 @@
 			(type solid)
 		)
 		(fill yes)
+		(locked yes)
 		(layer "F.SilkS")
 		(uuid "e85cc81b-1d48-4bfe-ad30-d9bb1031f078")
 	)

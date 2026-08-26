@@ -60,7 +60,7 @@ footprint, and the silk pin-1 marker all use Pi numbering.
 | Replaces | ~~`J4` (`Conn_01x16_Pin`)~~ — **J4 was deleted 2026-07-30.** `J4` is now the *host-side buffer rail selector* (`VDD_BUFF_A`), an unrelated part. There is no populate-one-or-the-other rule any more. |
 
 **Neighbouring designators, as-built** — none of these are free: `J1` USB-C receptacle ·
-`J2` panel FPC · `J4` `VDD_BUFF_A` selector · **`J5` probe tap** (Samtec `TSM-116-01-L-DV-A`
+`J2` panel FPC · `J4` `VDD_BUFF_A` selector · **`J5` probe tap** (Samtec `TSM-116-01-T-DV`
 2×16 vertical SMD) · `J7` input-power selector · `J8` `VDD_BUFF_B` selector.
 ⚠ Earlier revisions of this file called `J5` "the probe-tap header" *and* called it `J3`;
 `J3` no longer exists at all.

@@ -12,7 +12,7 @@ Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the
 
 <!-- BEGIN GENERATED: index -- tools/gen_history_index.py, do not hand-edit -->
 
-**107 entries.** Newest last — this log is append-only. Regenerate this index with `python3 tools/gen_history_index.py --write` after appending.
+**108 entries.** Newest last — this log is append-only. Regenerate this index with `python3 tools/gen_history_index.py --write` after appending.
 
 
 **2026-07-01**
@@ -171,6 +171,9 @@ Entry format: **`### <date> — <title>`**, then the decision, then **Why:** the
 **2026-08-20**
 - [JLC silk marking: order-number text retired for a 2×10 mm serial square](#2026-08-20-jlc-silk-marking-order-number-text-retired-for-a-210-mm-serial-square)
 - [First JLC order placed; CPL rotations are NOT generator-encodable (supersedes 2026-08-04 §Open)](#2026-08-20-first-jlc-order-placed-cpl-rotations-are-not-generator-encodable-supersedes-2026-08-04-open)
+
+**2026-08-21**
+- [`J5` goes matte tin: `TSM-116-01-T-DV`, and why the `-A` land pattern stays](#2026-08-21-j5-goes-matte-tin-tsm-116-01-t-dv-and-why-the--a-land-pattern-stays)
 
 <!-- END GENERATED: index -->
 
@@ -5825,3 +5828,62 @@ need no check at all.
 
 ⚠ `SOD-123F` flips and `SOD-323F` does not. Two similar two-pin diode packages, opposite
 conventions — do not generalise from one diode package to another.
+
+
+## 2026-08-21 — `J5` goes matte tin: `TSM-116-01-T-DV`, and why the `-A` land pattern stays
+
+`J5`'s MPN moves from **`TSM-116-01-L-DV-A`** (10 µ" gold on post, two alignment posts) to
+**`TSM-116-01-T-DV`** (matte tin, no posts). Same series, same `-01` lead style, same `-DV`
+double-row vertical geometry, same 2×16.
+
+**Why.** `J5` is DNP and hand-fitted at bring-up, so the choice is a purchasing question, not
+an electrical one. DigiKey, 2026-08-21, USD:
+
+| Part | Plating | Posts | Availability | Qty 1 | Qty 100 |
+|---|---|---|---|---|---|
+| **`TSM-116-01-T-DV`** | matte tin | no | 18 in stock | **$2.61** | $2.13 |
+| `TSM-116-01-L-DV` | 10 µ" Au | no | 381 in stock | $3.26 | — |
+| `TSM-116-01-F-DV` | Au flash | no | 14 in stock | $3.42 | — |
+| `TSM-116-01-T-DV-A` | matte tin | yes | factory, 4 wk | $3.02 (min 14, tube) | — |
+| `TSM-116-01-L-DV-A` | 10 µ" Au | yes | factory, 4 wk | $3.61 (min 14, tube) | — |
+| `TSM-116-01-F-DV-A` | Au flash | yes | factory, 4 wk | $3.85 (min 14, tube) | — |
+
+The per-unit spread is noise; the **MOQ** is the whole story. Every `-A` variant is a
+factory build on a 4-week lead with a 14-piece tube minimum, so one board's worth of the
+alignment-pin part costs **~$42 and a month** against **$2.61 shipped today** for the plain
+one. That is the entire reason for the swap.
+
+⚠ **`-F` (gold flash) is not the budget gold option** — it prices *above* `-L` at both
+distributors, in both the `-A` and plain families. It is the low-volume code, not the cheap
+one. Do not reach for it to save money.
+
+**Plating does not enter the 40 MHz question.** Every `TSM-116-01-*-DV` is the same
+phosphor-bronze .025" square post on the same 2.54 mm grid — identical geometry, identical
+parasitics. Plating is a contact-resistance and durability spec. What actually carries `XCL`
+cleanly through this header is the pin map already recorded in `SIGNAL_CONDITIONING.md` §2:
+signals on the odd row, **all sixteen even pads `GND`**, one return per signal.
+
+**The durability caveat, recorded so the swap can be reversed knowingly:** tin posts fret
+against a gold `SSW`/`SSQ` socket under repeated mating. For a bring-up tap seeing a handful
+of insertions this is nothing. If `J5` ends up living on a logic analyzer through months of
+insert/remove cycles, `-L` is $0.65 more and is the correct spend. This is the one axis on
+which the decision could go the other way.
+
+**The footprint keeps its `-A` name and its `-A` holes, deliberately.**
+`Inkwell:TSM-116-01-L-DV-A_2x16_P2.54mm_Vertical_SMD` is unchanged: same pads, same two
+Ø1.73 mm alignment-post holes, which the plain part simply leaves empty (Samtec DV
+land-pattern print rev F — the `-A` holes are an addition to the pattern, not a change to
+it). Keeping them means `-T-DV`, `-T-DV-A` and `-L-DV-A` are all drop-in in the same
+footprint, which is what makes the cost decision reversible without a board edit. This
+**departs from the 2026-08-10 precedent** of renaming the footprint to track the MPN
+(`TSM-110-01-L-DH` → `-DH-A`): that rename tracked a part change we intended to keep, this
+one would destroy the option value. ⚠ The consequence is that the footprint name no longer
+names the fitted part — **read the BOM for the MPN, never the footprint name.** Noted at
+both `REFERENCE.md` §Library structure and `SIGNAL_CONDITIONING.md` §2.
+
+Touched: `scratch-001-BOM.csv` (row `J5`), `connectors.kicad_sch` (`J5` `MPN` field, under
+`board_guard.py`), `REFERENCE.md` §Designator map + §Library structure, `HOST_HEADER.md`
+neighbouring-designator list, `SIGNAL_CONDITIONING.md` §2 and the part-history paragraph.
+`fab/scratch-001-BOM-search.csv` carries the new MPN too (it is regenerated by
+`tools/make-fab.sh` on each fab spin). `J5` remains **DNP** and has no `LCSC Part#` —
+correctly, it is a hand-fit part and Samtec is not a JLC line item.

@@ -24,7 +24,7 @@ letter you remember**. Current, read off the schematic:
 | `J1` | USB-C receptacle, `USB_C_Receptacle_PowerOnly_24P` / GCT `USB4085-GF-A` | Power |
 | `J2` | EPD panel FPC, Hirose `FH34SRJ-34S-0.5SH`, 34-pin 0.5 mm | Connectors |
 | `J4` | **`VDD_BUFF_A` selector** (host side), 1×3 header | Power |
-| `J5` | **probe / logic-analyzer tap**, Samtec `TSM-116-01-L-DV-A` 2×16 vertical SMD | Connectors |
+| `J5` | **probe / logic-analyzer tap**, Samtec `TSM-116-01-T-DV` 2×16 vertical SMD (fitted on the `-A` land pattern; posts unfitted) | Connectors |
 | `J6` | host header, 2×20 Pi-format socket on `B.Cu` | Connectors |
 | `J7` | input-power selector (USB-C ‖ host 5 V), 1×3 header | Power |
 | `J8` | **`VDD_BUFF_B` selector** (panel side) — ⚠ the one that can kill the panel | Power |
@@ -168,8 +168,9 @@ pulsed 40 MHz buffer rail). Do not delete them, and do not add a second link bet
     **`Inkwell`**: `RGZ48_4P1X4P1` (PMIC), `DRV0006A` / `DRV0006A_NV` (LDO),
     `FH34SRJ-34S-0.5SH_1x34-2MP_P0.50mm` (EPD FPC), `L_NR4012_4x4mm` / `L_LQH44PN_4x4mm`
     (inductors), and **`TSM-116-01-L-DV-A_2x16_P2.54mm_Vertical_SMD`** (the `J5` probe tap —
-    Samtec 2×16 vertical SMD with two Ø1.73 mm alignment posts; added 2026-08-10, still
-    untracked in git as of this writing). Symbol Footprint fields use the `Inkwell:` prefix;
+    Samtec 2×16 vertical SMD). ⚠ The footprint name still carries the `-A` suffix on purpose:
+    it keeps the two Ø1.73 mm alignment-post holes, so both the `-A` and the plain part drop
+    into it. The fitted MPN is the plain one — read the BOM, not the footprint name. Symbol Footprint fields use the `Inkwell:` prefix;
     plain 0.1" headers use stock `Connector_PinHeader_2.54mm` / `Connector_PinSocket_2.54mm`.
   - **no sibling `.bak` files.** Git supersedes them; `.gitignore` excludes `*.bak*`. Commit
     before a risky library edit rather than leaving a `.bak` beside it.
